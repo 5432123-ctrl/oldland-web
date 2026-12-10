@@ -2,6 +2,8 @@
 
 《奧蘭德：倖存者》的官方網站。獨立專案、獨立版本管理、獨立部署，不依賴也不修改遊戲專案。
 
+- 官方網站：https://5432123-ctrl.github.io/oldland-web/（GitHub Pages，`main` 分支根目錄，推送後約 1 分鐘自動更新）
+- 原始碼：https://github.com/5432123-ctrl/oldland-web
 - 正式遊戲：https://5432123-ctrl.github.io/oldland-survivors/
 - 遊戲專案（唯讀參考）：`../OLDLAND-Survivors`
 
