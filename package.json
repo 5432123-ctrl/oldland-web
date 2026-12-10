@@ -1,0 +1,12 @@
+{
+  "name": "oldland-web",
+  "version": "1.0.0",
+  "description": "OLDLAND Survivors（奧蘭德：倖存者）官方網站",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "sync:news": "node tools/sync-news.mjs",
+    "build:assets": "python tools/build-assets.py"
+  }
+}

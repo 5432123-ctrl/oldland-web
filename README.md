@@ -1,0 +1,77 @@
+# OLDLAND Survivors 官方網站
+
+《奧蘭德：倖存者》的官方網站。獨立專案、獨立版本管理、獨立部署，不依賴也不修改遊戲專案。
+
+- 正式遊戲：https://5432123-ctrl.github.io/oldland-survivors/
+- 遊戲專案（唯讀參考）：`../OLDLAND-Survivors`
+
+## 本機預覽
+
+```
+node server.mjs        # 或 npm start，然後開 http://localhost:5280
+```
+
+沒有相依套件、沒有建置步驟（純 HTML + CSS + JS），任何靜態伺服器都能跑。
+
+## 結構
+
+| 路徑 | 內容 |
+| --- | --- |
+| `index.html` | 首頁：主視覺、特色、職業、副本、養成、世界、最新消息、新手指南 |
+| `news.html` | 遊戲公告（全部版本，可用 `news.html#v1.8.0` 連到指定版本） |
+| `404.html` | 找不到頁面 |
+| `css/main.css` | 全站樣式（899px 以下為手機版面） |
+| `css/sprites.css` | 角色動畫條的尺寸，由素材工具產生，勿手改 |
+| `js/config.js` | **遊戲網址**、即時公告開關等設定 |
+| `js/data.js` | 職業資料（新增職業在這裡加一筆） |
+| `js/main.js` | 導覽、職業切換、公告、燈箱等互動 |
+| `data/news.js` | 公告快照，由 `tools/sync-news.mjs` 從遊戲專案同步 |
+| `assets/` | 已壓縮的美術素材（WebP），由 `tools/build-assets.py` 產生 |
+| `tools/` | 素材與公告的同步工具（只讀取遊戲專案） |
+
+## 日常維護
+
+**遊戲改版後更新公告**
+
+官網會在載入時向遊戲正式站取最新的 `src/news.js`，所以遊戲一發布，官網的公告就會自動跟上，不需要重新部署。
+`data/news.js` 是取不到時的備援；想更新它：
+
+```
+node tools/sync-news.mjs
+```
+
+**遊戲美術更新後重建素材**（需要 Python 與 Pillow）
+
+```
+python tools/build-assets.py
+```
+
+兩個工具都只讀取 `../OLDLAND-Survivors`（也可以把路徑當第一個參數傳入），不會寫入遊戲專案。
+
+**改了 CSS／JS 之後**：把 HTML 裡 `?v=1` 的編號加一，避免玩家拿到舊的快取。
+
+**新增內容**
+
+- 新職業：`js/data.js` 加一筆；動畫條在 `tools/build-assets.py` 的 `strip(...)` 加一行後重建。
+- 新副本：`index.html` 的 `#dungeons` 複製一個 `<article class="dg">`。
+- 新頁面：複製 `news.html` 的外框（導覽列與頁尾）。
+
+## 部署
+
+純靜態網站，可以放在任何靜態主機。以 GitHub Pages 為例：
+
+1. 在 GitHub 建立一個新的 repository（例如 `oldland-web`），把這個專案推上去。
+2. Settings → Pages → Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`。
+3. 幾分鐘後即可從 `https://<帳號>.github.io/oldland-web/` 瀏覽。
+
+站內連結全部使用相對路徑，放在任何子路徑都能運作。
+只有兩個地方寫了完整網址，正式網址確定後請一併更新：`index.html` 與 `news.html` 裡的 `canonical`、`og:image`。
+
+## 素材與授權
+
+美術素材取自遊戲專案，來源與授權狀態見遊戲專案的 `ASSETS.md`（多數為 PixelLab 產生的素材，公開發佈前請確認方案的商業／再散佈條件）。
+字型使用 Google Fonts 的 Noto Serif TC 與 Cinzel（SIL Open Font License）。
+
+## 目前不包含
+
+付費儲值、會員系統、後端服務。網站不蒐集任何使用者資料。
