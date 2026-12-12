@@ -1,0 +1,24 @@
+/* 由 tools/build-assets.py 產生，請勿手動修改 */
+.spr-knight{--w:91;--h:81;--n:17;background-image:url(../../assets/sprites/knight.webp)}
+.spr-mage{--w:98;--h:79;--n:17;background-image:url(../../assets/sprites/mage.webp)}
+.spr-archer{--w:70;--h:73;--n:16;background-image:url(../../assets/sprites/archer.webp)}
+.spr-swordsman{--w:85;--h:81;--n:17;background-image:url(../../assets/sprites/swordsman.webp)}
+.spr-deathknight{--w:73;--h:69;--n:17;background-image:url(../../assets/sprites/deathknight.webp)}
+.spr-slime{--w:45;--h:41;--n:10;background-image:url(../../assets/sprites/slime.webp)}
+.spr-rabbit{--w:48;--h:48;--n:10;background-image:url(../../assets/sprites/rabbit.webp)}
+.spr-goblin{--w:70;--h:53;--n:10;background-image:url(../../assets/sprites/goblin.webp)}
+.spr-goblin-archer{--w:51;--h:55;--n:10;background-image:url(../../assets/sprites/goblin-archer.webp)}
+.spr-goblin-warrior{--w:73;--h:58;--n:10;background-image:url(../../assets/sprites/goblin-warrior.webp)}
+.spr-goblin-king{--w:120;--h:104;--n:10;background-image:url(../../assets/sprites/goblin-king.webp)}
+.spr-skeleton{--w:81;--h:89;--n:16;background-image:url(../../assets/sprites/skeleton.webp)}
+.spr-ghoul{--w:94;--h:92;--n:16;background-image:url(../../assets/sprites/ghoul.webp)}
+.spr-necromancer{--w:90;--h:91;--n:16;background-image:url(../../assets/sprites/necromancer.webp)}
+.spr-guardian{--w:100;--h:107;--n:16;background-image:url(../../assets/sprites/guardian.webp)}
+.spr-lich{--w:190;--h:201;--n:16;background-image:url(../../assets/sprites/lich.webp)}
+.spr-npc-barok{--w:53;--h:61;--n:1;background-image:url(../../assets/sprites/npc-barok.webp)}
+.spr-npc-glen{--w:54;--h:63;--n:1;background-image:url(../../assets/sprites/npc-glen.webp)}
+.spr-npc-lina{--w:40;--h:62;--n:1;background-image:url(../../assets/sprites/npc-lina.webp)}
+.spr-npc-rayne{--w:48;--h:61;--n:1;background-image:url(../../assets/sprites/npc-rayne.webp)}
+.spr-npc-banlo{--w:70;--h:91;--n:8;background-image:url(../../assets/sprites/npc-banlo.webp)}
+.spr-npc-tiger{--w:62;--h:77;--n:8;background-image:url(../../assets/sprites/npc-tiger.webp)}
+.spr-npc-wen{--w:58;--h:69;--n:8;background-image:url(../../assets/sprites/npc-wen.webp)}
