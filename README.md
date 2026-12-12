@@ -21,13 +21,17 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | --- | --- |
 | `index.html` | 首頁：主視覺、特色、職業、副本、養成、世界、最新消息、新手指南 |
 | `news.html` | 遊戲公告（全部版本，可用 `news.html#v1.8.0` 連到指定版本） |
+| `updates/<id>.html` | 大型改版專題頁（例如 `updates/adv2.html`）：只有外框，內容由 `js/feature.js` 從遊戲的 `updates/<id>/feature.json` 讀取 |
 | `404.html` | 找不到頁面 |
 | `css/main.css` | 全站樣式（899px 以下為手機版面） |
 | `css/sprites.css` | 角色動畫條的尺寸，由素材工具產生，勿手改 |
 | `js/config.js` | **遊戲網址**、即時公告開關等設定 |
 | `js/data.js` | 職業資料（新增職業在這裡加一筆） |
-| `js/main.js` | 導覽、職業切換、公告、燈箱等互動 |
-| `data/news.js` | 公告快照，由 `tools/sync-news.mjs` 從遊戲專案同步 |
+| `js/main.js` | 導覽、職業切換、公告（含分級標籤）、大型改版橫幅、燈箱等互動 |
+| `js/updates.js` | 讀取改版專題資料（遊戲站 → 本站快照） |
+| `js/feature.js`、`css/feature.css` | 改版專題頁的排版 |
+| `data/news.js`、`data/features.js` | 公告與改版專題的快照，由 `tools/sync-news.mjs` 從遊戲專案同步（只含已公開的） |
+| `preview/` | 預覽站（`tools/preview.mjs` 產生，只放在 main 分支給使用者驗收；開發分支不提交） |
 | `assets/` | 已壓縮的美術素材（WebP），由 `tools/build-assets.py` 產生 |
 | `tools/` | 素材與公告的同步工具（只讀取遊戲專案） |
 
@@ -57,6 +61,14 @@ python tools/build-assets.py
 - 新職業：`js/data.js` 加一筆；動畫條在 `tools/build-assets.py` 的 `strip(...)` 加一行後重建。
 - 新副本：`index.html` 的 `#dungeons` 複製一個 `<article class="dg">`。
 - 新頁面：複製 `news.html` 的外框（導覽列與頁尾）。
+
+**大型改版與預覽站**（完整流程見遊戲專案的 `AI自我開發/遊戲營運與官網維護Skill/SKILL.md`）
+
+- 改版專題的內容與素材只有一份，放在遊戲專案的 `updates/<id>/feature.json`＋`media/`；遊戲內的大型改版公告和官網專題頁都讀它。
+- 公告的分級寫在遊戲的 `src/news.js`：`tier: 'major' | 'update' | 'fix'`，大型改版再加 `feature: '<id>'`。官網依此顯示標籤、首頁橫幅與職業區的二轉列。
+- 預覽：在預覽分支開發 → `node tools/preview.mjs <main 分支的工作目錄>` → 只提交 main 的 `preview/`。預覽站讀遊戲測試版（`beta/`）與公告草稿，每頁 noindex 並有「預覽版」橫條。
+- 本機：`node server.mjs` 會把 `/__game/` 轉接到本機遊戲伺服器（`GAME_DEV`，預設 `http://localhost:5273`），預覽 `http://localhost:5280/preview/`。
+- 正式發布：遊戲正式版上線後，把預覽分支合併回 main、刪掉 `preview/`、跑一次 `node tools/sync-news.mjs`。
 
 ## 部署
 

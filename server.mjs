@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)))
 const PORT = Number(process.env.PORT) || 5280
+const GAME_DEV = (process.env.GAME_DEV || 'http://localhost:5273').replace(/\/$/, '') + '/'
 const TYPES = {
     '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.svg': 'image/svg+xml',
@@ -15,6 +16,13 @@ const TYPES = {
 createServer(async (req, res) => {
     try {
         let p = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+        // 本機預覽：/__game/… 轉接本機的遊戲伺服器（只在本機用；正式環境官網與遊戲本來就同源）
+        if (p.startsWith('/__game/')) {
+            const r = await fetch(GAME_DEV + req.url.slice(8)).catch(() => null)
+            if (!r) { res.writeHead(502).end('game server offline'); return }
+            res.writeHead(r.status, { 'Content-Type': r.headers.get('content-type') || 'application/octet-stream', 'Cache-Control': 'no-cache' })
+            res.end(Buffer.from(await r.arrayBuffer())); return
+        }
         if (p.endsWith('/')) p += 'index.html'
         let file = normalize(join(ROOT, p))
         if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return }
