@@ -56,9 +56,15 @@
     if (CL && tabs) {
         const info = $('#clsInfo'), spr = $('#clsSpr'), box = $('#cls'), en = $('#clsEn')
         let cur = -1, timer = 0, touched = false
+        // 二轉（來自已公開的改版專題 feature.json 的 lines／classes；沒有就不顯示）
+        const advRow = (c) => {
+            const A = window.OL_ADV; if (!A) return ''
+            const L = A.F.lines.find((l) => l.id === c.id); if (!L) return ''
+            return `<div class="cls-adv"><em>二轉</em>${L.classes.filter((k) => A.F.classes[k]).map((k) => { const a = A.F.classes[k]; return `<a href="${A.page}#c-${k}" style="--ac:${esc(a.c)}"><b>${esc(a.t)}</b><small>${esc(a.role)}</small></a>` }).join('')}</div>`
+        }
         tabs.innerHTML = CL.map((c, i) => `<button class="cls-tab" role="tab" id="clsTab${i}" aria-controls="clsInfo" aria-selected="false" tabindex="-1" style="--cc:${c.color}" data-i="${i}"><b>${esc(c.name)}</b><small>${esc(c.en)}</small></button>`).join('')
         const pick = (i, focus) => {
-            i = (i + CL.length) % CL.length; if (i === cur) return
+            i = (i + CL.length) % CL.length; if (i === cur && focus !== 'redraw') return
             cur = i; const c = CL[i]
             $$('.cls-tab', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus() })
             box.style.setProperty('--cc', c.color)
@@ -71,8 +77,10 @@
                 `<p class="cls-desc">${esc(c.desc)}</p>` +
                 `<ul class="cls-stats">${c.st.map((v, k) => `<li>${window.OL_STATS[k]}<div class="bar" role="img" aria-label="${v} / 5">${[1, 2, 3, 4, 5].map((n) => `<i${n <= v ? ' class="f"' : ''}></i>`).join('')}</div></li>`).join('')}</ul>` +
                 `<ul class="cls-pts">${c.pts.map((p) => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ul>` +
-                `<div class="cls-skills"><span><em>基礎</em>${esc(c.basic)}</span>${c.skills.map((s) => `<span>${esc(s)}</span>`).join('')}<span class="ult"><em>必殺</em>${esc(c.ult)}</span><span class="dash"><em>閃避</em>${esc(c.dash)}</span></div>`
+                `<div class="cls-skills"><span><em>基礎</em>${esc(c.basic)}</span>${c.skills.map((s) => `<span>${esc(s)}</span>`).join('')}<span class="ult"><em>必殺</em>${esc(c.ult)}</span><span class="dash"><em>閃避</em>${esc(c.dash)}</span></div>` +
+                advRow(c)
         }
+        window.OL_CLS_REDRAW = () => pick(cur, 'redraw')
         const stop = () => { touched = true; clearInterval(timer) }
         tabs.addEventListener('click', (e) => { const b = e.target.closest('.cls-tab'); if (b) { stop(); pick(+b.dataset.i) } })
         tabs.addEventListener('keydown', (e) => {
@@ -95,6 +103,11 @@
     const fresh = (d) => (Date.now() - new Date(d + 'T00:00:00').getTime()) / 864e5 <= (CFG.NEW_DAYS || 7)
     const plain = (it) => it.filter((s) => !s.startsWith('## '))
     const fmtItem = (s) => esc(s).replace(/^【([^】]+)】/, '<b>【$1】</b>')
+    // 公告分級：major 大型改版｜update 一般更新｜fix 維護與修正（舊公告沒有 tier 就不顯示）
+    const TIER = { major: '大型改版', update: '更新', fix: '維護' }
+    const tierTag = (n) => (TIER[n.tier] ? `<span class="news-tier t-${n.tier}">${TIER[n.tier]}</span>` : '')
+    const isMajor = (n) => n.tier === 'major' || (!n.tier && /^\d+\.\d+\.0$/.test(n.v))
+    const UPD = window.OL_UPD
 
     function renderNews() {
         const N = window.OL_NEWS; if (!Array.isArray(N) || !N.length) return
@@ -105,7 +118,7 @@
         const list = $('#newsList')
         if (list) list.innerHTML = N.slice(0, 3).map((n) =>
             `<a class="news-card" href="news.html#v${esc(n.v)}">` +
-            `<div class="news-meta"><span class="news-v">v${esc(n.v)}</span><time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div>` +
+            `<div class="news-meta"><span class="news-v">v${esc(n.v)}</span>${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div>` +
             `<h3>${esc(shortTitle(n.title))}</h3>` +
             `<ul>${plain(n.items).slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` +
             `<span class="news-more">閱讀全文 →</span></a>`).join('')
@@ -114,7 +127,7 @@
         if (log) {
             const major = log.dataset.filter === 'major'
             const open = decodeURIComponent(location.hash.slice(1))
-            const rows = N.filter((n) => !major || /^\d+\.\d+\.0$/.test(n.v))
+            const rows = N.filter((n) => !major || isMajor(n))
             log.innerHTML = rows.map((n, i) => {
                 let html = '', inList = false
                 for (const s of n.items) {
@@ -122,12 +135,32 @@
                     else { if (!inList) { html += '<ul>'; inList = true } html += `<li>${fmtItem(s)}</li>` }
                 }
                 if (inList) html += '</ul>'
+                if (n.feature && n.tier === 'major' && UPD) html = `<p class="log-ft"><a class="btn btn-play" href="${UPD.page(n.feature)}">✦ 閱讀改版專題</a></p>` + html
                 return `<details class="log-item" id="v${esc(n.v)}"${open === 'v' + n.v || (!open && i === 0) ? ' open' : ''}>` +
-                    `<summary><div class="news-meta"><span class="news-v">v${esc(n.v)}</span><time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div><h2>${esc(shortTitle(n.title))}</h2></summary>` +
+                    `<summary><div class="news-meta"><span class="news-v">v${esc(n.v)}</span>${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div><h2>${esc(shortTitle(n.title))}</h2></summary>` +
                     `<div class="log-body">${html}</div></details>`
             }).join('')
             const el = open && document.getElementById(open); if (el) el.scrollIntoView()
         }
+        renderMajor(N)
+    }
+    // 首頁的大型改版橫幅＋職業區的二轉（只用公告裡標為 major 且帶有專題的那一筆）
+    let majorId = ''
+    function renderMajor(N) {
+        const box = $('#major'); if (!UPD) return
+        const n = UPD.major(N, 0); if (!n || n.feature === majorId) return // 二轉列不受天數限制；橫幅只在 MAJOR_DAYS 天內顯示
+        const fresh = UPD.major(N, CFG.MAJOR_DAYS) === n
+        majorId = n.feature
+        UPD.load(n.feature).then(({ F, base }) => {
+            window.OL_ADV = { F, base, page: UPD.page(n.feature) }
+            if (window.OL_CLS_REDRAW) window.OL_CLS_REDRAW()
+            if (!box || !fresh) return
+            const H = F.hero || {}
+            box.innerHTML = `<a class="major-in" href="${UPD.page(n.feature)}">` +
+                `<picture><source media="(max-width: 699px)" srcset="${esc(base + (H.tall || H.small))}"><img src="${esc(base + (H.small || H.wide))}" alt="" loading="lazy" decoding="async"></picture>` +
+                `<div class="major-t"><span class="major-tag">v${esc(n.v)}・大型改版</span><strong>${esc(F.theme)}<small>${esc(F.en)}</small></strong><p>${esc(F.tagline)}</p><span class="btn btn-play">閱讀改版專題 →</span></div></a>`
+            box.hidden = false
+        }).catch(() => { majorId = '' })
     }
     renderNews()
     for (const b of $$('.log-filter button')) b.addEventListener('click', () => {
@@ -139,12 +172,14 @@
     if (CFG.LIVE_NEWS && CFG.GAME_URL && location.protocol !== 'file:' && ($('#newsList') || $('#log') || $('#heroNews'))) {
         const snap = window.OL_NEWS
         const s = document.createElement('script')
-        s.src = CFG.GAME_URL + 'src/news.js?t=' + Math.floor(Date.now() / 6e5); s.async = true
+        s.src = CFG.GAME_DATA + 'src/news.js?t=' + Math.floor(Date.now() / 6e5); s.async = true
         s.onload = () => {
+            // 預覽站：待公開的草稿排在最前面（正式站不讀草稿）
+            if (CFG.PREVIEW && Array.isArray(window.OL_NEWS_DRAFT) && Array.isArray(window.OL_NEWS)) window.OL_NEWS = [...window.OL_NEWS_DRAFT, ...window.OL_NEWS]
             const N = window.OL_NEWS
             const ok = Array.isArray(N) && N.length && N.every((n) => n && typeof n.v === 'string' && typeof n.title === 'string' && Array.isArray(n.items))
             if (!ok) { window.OL_NEWS = snap; return }
-            if (!snap || N[0].v !== snap[0].v || N.length !== snap.length) renderNews()
+            if (!snap || N[0].v !== snap[0].v || N.length !== snap.length || N[0].tier !== snap[0].tier) renderNews()
         }
         s.onerror = () => { window.OL_NEWS = snap }
         const go = () => document.head.appendChild(s)

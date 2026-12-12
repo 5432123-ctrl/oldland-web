@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OLDLAND Survivors 奧蘭德：倖存者｜官方網站</title>
-<meta name="description" content="《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
+<meta name="description" content="《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業與九種二轉、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="canonical" href="https://5432123-ctrl.github.io/oldland-web/">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=1">
+<link rel="stylesheet" href="css/main.css?v=2">
 <link rel="stylesheet" href="css/sprites.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -83,11 +83,14 @@
   <a class="hero-scroll" href="#about" aria-label="往下看更多"><span></span></a>
 </section>
 
+<!-- ───────────── 大型改版（公告裡標為 major、帶有改版專題時才出現） ───────────── -->
+<section class="major wrap" id="major" aria-label="大型改版" hidden></section>
+
 <!-- ───────────── 數字 ───────────── -->
 <section class="facts" aria-label="遊戲規模">
   <ul>
-    <li><b>4</b><span>大職業<br>隨時轉職</span></li>
-    <li><b>50</b><span>JOB 等級<br>職業技能樹</span></li>
+    <li><b>4<i>+</i>9</b><span>大職業與二轉<br>隨時轉職</span></li>
+    <li><b>70</b><span>JOB 等級<br>一轉＋二轉技能樹</span></li>
     <li><b>2<i>×</i>3</b><span>章節副本<br>三種難度</span></li>
     <li><b>+15</b><span>裝備強化<br>三階覺醒</span></li>
     <li><b>13</b><span>種魂魄<br>收服與融合</span></li>
@@ -128,8 +131,8 @@
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="eyebrow">CLASSES</p>
-      <h2>四大職業，四種戰鬥節奏</h2>
-      <p class="lead">每個職業都有基礎攻擊、六招技能、專屬閃避與集滿就自動施放的必殺技。初始職業不綁定——隨時到職業公會找雷恩轉職，每個職業各自累積 JOB 等級。</p>
+      <h2>四大職業，九條二轉道路</h2>
+      <p class="lead">每個職業都有基礎攻擊、六招技能、專屬閃避與集滿就自動施放的必殺技。初始職業不綁定——隨時到職業公會找雷恩轉職，每個職業各自累積 JOB 等級。一轉 JOB Lv.50 之後，還能踏上專屬的二轉道路。</p>
     </header>
     <div class="cls reveal" id="cls">
       <div class="cls-tabs" role="tablist" aria-label="選擇職業" id="clsTabs"></div>
@@ -255,7 +258,7 @@
       <article class="grow-card reveal">
         <p class="grow-no">01</p>
         <h3>JOB 等級與技能樹</h3>
-        <p>每個職業各自累積 JOB 等級（上限 50）。升級獲得技能點，替技能學習精通、二選一的分歧與奧義，還有職業專屬被動。點數點不滿整棵樹——同一個職業也能走出不同流派。</p>
+        <p>每個職業各自累積 JOB 等級（一轉上限 50，二轉上限 70）。升級獲得技能點，替技能學習精通、二選一的分歧與奧義，還有職業專屬被動。點數點不滿整棵樹——同一個職業也能走出不同流派。</p>
         <ul class="tree" aria-label="技能樹的組成"><li><b>精通</b>強化已學會的技能</li><li><b>分歧</b>二選一，決定流派</li><li><b>奧義</b>技能的終極型態</li><li><b>被動</b>職業專屬的永久能力</li></ul>
         <p class="fine">出征前從學會的技能中挑最多四招帶進副本。</p>
       </article>
@@ -437,9 +440,11 @@
 
 <a class="mobile-play btn btn-play" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener">立即遊玩</a>
 
-<script src="js/config.js?v=1"></script>
+<script src="js/config.js?v=2"></script>
 <script src="data/news.js?v=1"></script>
 <script src="js/data.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="data/features.js?v=2"></script>
+<script src="js/updates.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
