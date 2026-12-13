@@ -58,7 +58,7 @@
         let cur = -1, timer = 0, touched = false
         // 二轉（來自已公開的改版專題 feature.json 的 lines／classes；沒有就不顯示）
         const advRow = (c) => {
-            const A = window.OL_ADV; if (!A) return ''
+            const A = window.OL_ADV; if (!A || !Array.isArray(A.F.lines)) return ''
             const L = A.F.lines.find((l) => l.id === c.id); if (!L) return ''
             return `<div class="cls-adv"><em>二轉</em>${L.classes.filter((k) => A.F.classes[k]).map((k) => { const a = A.F.classes[k]; return `<a href="${A.page}#c-${k}" style="--ac:${esc(a.c)}"><b>${esc(a.t)}</b><small>${esc(a.role)}</small></a>` }).join('')}</div>`
         }
@@ -145,16 +145,20 @@
         renderMajor(N)
     }
     // 首頁的大型改版橫幅＋職業區的二轉（只用公告裡標為 major 且帶有專題的那一筆）
-    let majorId = ''
+    let majorId = '', advId = ''
     function renderMajor(N) {
         const box = $('#major'); if (!UPD) return
-        const n = UPD.major(N, 0); if (!n || n.feature === majorId) return // 二轉列不受天數限制；橫幅只在 MAJOR_DAYS 天內顯示
-        const fresh = UPD.major(N, CFG.MAJOR_DAYS) === n
+        // 職業區的二轉列：來自帶有職業資料（lines／classes）的大型改版專題，不受天數限制；副本型專題（sections）不提供二轉列
+        const majors = (Array.isArray(N) ? N : []).filter((m) => m && m.tier === 'major' && m.feature)
+        const adv = (i) => { const m = majors[i]; if (!m || m.feature === advId) return; UPD.load(m.feature).then(({ F, base }) => {
+            if (!Array.isArray(F.lines)) return adv(i + 1)
+            advId = m.feature; window.OL_ADV = { F, base, page: UPD.page(m.feature) }; if (window.OL_CLS_REDRAW) window.OL_CLS_REDRAW()
+        }).catch(() => adv(i + 1)) }
+        adv(0)
+        const n = UPD.major(N, CFG.MAJOR_DAYS); if (!n || n.feature === majorId) return // 橫幅：最新一筆大型改版，只在 MAJOR_DAYS 天內顯示
         majorId = n.feature
         UPD.load(n.feature).then(({ F, base }) => {
-            window.OL_ADV = { F, base, page: UPD.page(n.feature) }
-            if (window.OL_CLS_REDRAW) window.OL_CLS_REDRAW()
-            if (!box || !fresh) return
+            if (!box) return
             const H = F.hero || {}
             box.innerHTML = `<a class="major-in" href="${UPD.page(n.feature)}">` +
                 `<picture><source media="(max-width: 699px)" srcset="${esc(base + (H.tall || H.small))}"><img src="${esc(base + (H.small || H.wide))}" alt="" loading="lazy" decoding="async"></picture>` +

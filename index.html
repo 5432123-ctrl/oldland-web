@@ -27,8 +27,8 @@
 <link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=2">
-<link rel="stylesheet" href="css/sprites.css?v=1">
+<link rel="stylesheet" href="css/main.css?v=3">
+<link rel="stylesheet" href="css/sprites.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -91,9 +91,9 @@
   <ul>
     <li><b>4<i>+</i>9</b><span>大職業與二轉<br>隨時轉職</span></li>
     <li><b>70</b><span>JOB 等級<br>一轉＋二轉技能樹</span></li>
-    <li><b>2<i>×</i>3</b><span>章節副本<br>三種難度</span></li>
+    <li><b>3<i>×</i>3</b><span>章節副本<br>三種難度</span></li>
     <li><b>+15</b><span>裝備強化<br>三階覺醒</span></li>
-    <li><b>13</b><span>種魂魄<br>收服與融合</span></li>
+    <li><b>20</b><span>種魂魄<br>收服與融合</span></li>
     <li><b>2–4</b><span>人團隊討伐<br>每週挑戰</span></li>
   </ul>
 </section>
@@ -172,7 +172,7 @@
         <h3>哥布林之夜</h3>
         <p>哥布林王的大軍越過了奧蘭德的邊境。撐過五分鐘的長夜，討伐終焉・哥布林霸王。</p>
         <ul class="dg-list">
-          <li><b>首領</b>哥布林王（2:30）→ 終焉・哥布林霸王（5:00）</li>
+          <li><b>首領</b>哥布林法師（2:30）→ 終焉・哥布林霸王（5:00）</li>
           <li><b>看招</b>暴躁好戰的霸王會觀察你的位置與走位習慣，自己決定下一步；每一招都會先在地上畫出範圍</li>
           <li><b>破綻</b>牠會防禦、會拉開距離、會想辦法回血——每一種行為都有破解的方法，破解成功就會露出破綻</li>
         </ul>
@@ -195,11 +195,34 @@
         <h3>亡骨墓穴</h3>
         <p>霸王倒下之後，邊境墓地的封印鬆動了。亡骨巫妖王在墓穴深處喚醒死者——在牠完成儀式前終結牠。</p>
         <ul class="dg-list">
-          <li><b>首領</b>墓穴守衛長（2:30）→ 亡骨巫妖王（5:00）</li>
+          <li><b>首領</b>喪鐘守墓人（2:30）→ 亡骨巫妖王（5:00）</li>
           <li><b>看招</b>冷靜陰險的施法者，擅長預判與佈置戰場：紅圈會受傷、藍圈是安全區、綠霧帶來凋零</li>
           <li><b>破綻</b>同樣的打法用久了，牠會記住並改變戰術；聽牠說的話，往往就是下一步的線索</li>
         </ul>
         <div class="diffs"><span class="diff d1">普通<small>亡骨長眠</small></span><span class="diff d2">困難<small>冥火之夜</small></span><span class="diff d3">地獄<small>永夜冥府</small></span></div>
+      </div>
+    </article>
+
+    <article class="dg dg-castle reveal">
+      <div class="dg-scene" aria-hidden="true">
+        <span class="spr spr-k-banner" style="--s:1.2;left:6%;bottom:44%;--d:.3s"></span>
+        <span class="spr spr-k-footman" style="--s:1.4;left:14%;bottom:6%"></span>
+        <span class="spr spr-k-shield" style="--s:1.4;left:2%;bottom:14%;--d:.5s"></span>
+        <span class="spr spr-k-crossbow" style="--s:1.3;right:6%;bottom:48%;--d:.2s"></span>
+        <span class="spr spr-k-lancer" style="--s:1.3;right:4%;bottom:6%;--d:.7s"></span>
+        <span class="spr spr-fking dg-boss" style="--s:1.25;--fps:7"></span>
+      </div>
+      <div class="dg-text">
+        <p class="dg-chap">第三章・王城</p>
+        <h3>失落的王城</h3>
+        <p>巫妖王倒下後，冥火流進了一座被遺忘的王城。百年前戴上詛咒王冠的國王，和他的整支軍團，至今仍在城牆裡列隊。</p>
+        <ul class="dg-list">
+          <li><b>首領</b>王城處刑人（2:30）→ 墮落之王（5:00）</li>
+          <li><b>軍團</b>步兵、弩手、突擊槍兵、皇家盾衛與詛咒旗手會列隊、衝鋒、架盾、放箭；以二轉戰力設計的副本</li>
+          <li><b>破綻</b>王會宣告決鬥、召集近衛護駕——躲過他的三招，或打倒兩名近衛，王就會露出破綻</li>
+        </ul>
+        <div class="diffs"><span class="diff d1">普通<small>亡國之夜</small></span><span class="diff d2">困難<small>詛咒加冕</small></span><span class="diff d3">地獄<small>王權煉獄</small></span></div>
+        <p class="dg-more"><a href="updates/castle.html">閱讀〈失落的王城〉改版專題 →</a></p>
       </div>
     </article>
 
@@ -297,10 +320,10 @@
           <span class="soul" style="--r:0" data-q="1"></span>
           <span class="soul" style="--r:3" data-q="2"></span>
           <span class="soul" style="--r:7" data-q="3"></span>
-          <span class="soul" style="--r:9" data-q="4"></span>
-          <span class="soul" style="--r:10" data-q="5"></span>
+          <span class="soul" style="--r:18" data-q="4"></span>
+          <span class="soul" style="--r:19" data-q="5"></span>
         </div>
-        <p class="fine">從史萊姆到亡骨巫妖王，共 13 種魂魄、五種品質。機率可在招魂師介面查閱。</p>
+        <p class="fine">從史萊姆到墮落之王，共 20 種魂魄、五種品質。機率可在招魂師介面查閱。</p>
       </article>
     </div>
   </div>
@@ -441,10 +464,10 @@
 <a class="mobile-play btn btn-play" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener">立即遊玩</a>
 
 <script src="js/config.js?v=2"></script>
-<script src="data/news.js?v=5"></script>
+<script src="data/news.js?v=6"></script>
 <script src="js/data.js?v=1"></script>
-<script src="data/features.js?v=5"></script>
-<script src="js/updates.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="data/features.js?v=6"></script>
+<script src="js/updates.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

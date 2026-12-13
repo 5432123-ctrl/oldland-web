@@ -132,3 +132,18 @@
     .ft-tagline { margin-bottom: 0; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .ft-spr, .ft-cast > span { animation: none; } }
+
+/* 副本型專題（v1.16.0〈失落的王城〉起）：主視覺是實機場景、每章一張大圖或影片＋首領卡片＋重點 */
+.ft-hero-scene .ft-bg img { image-rendering: auto; object-position: center 60%; }
+.ft-hero-scene::after { inset: 0; height: auto; z-index: 1; background: radial-gradient(ellipse 62% 40% at 50% 27%, #0b0a0fd9, #0b0a0f00 72%), linear-gradient(180deg, #0b0a0fa6 0%, #0b0a0f00 32%, #0b0a0f00 70%, var(--bg) 100%); }
+.ft-hero-scene .ft-title { z-index: 2; }
+.ft-media { margin: 0 auto 26px; max-width: 980px; border-radius: 10px; overflow: hidden; border: 1px solid #ffffff1a; background: #000; }
+.ft-media img, .ft-media video { display: block; width: 100%; height: auto; cursor: pointer; }
+.ft-media figcaption { padding: 8px 14px; font-size: 13px; color: #a99f88; background: #0f0d14; letter-spacing: .08em; }
+.ft-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0 0 26px; }
+.ft-cards article { border-radius: 12px; overflow: hidden; background: linear-gradient(#16131d, #0f0d14); border: 1px solid var(--line); }
+.ft-cards img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ft-cards h3 { margin: 16px 20px 6px; font-size: 21px; color: var(--gold-hi); letter-spacing: .08em; }
+.ft-cards p { margin: 0 20px 20px; color: #cfc4a8; font-size: 15px; }
+.ft-pts2 { grid-template-columns: 1fr 1fr; max-width: 980px; margin: 0 auto; }
+@media (max-width: 760px) { .ft-cards, .ft-pts2 { grid-template-columns: 1fr; } }

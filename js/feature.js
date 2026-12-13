@@ -29,12 +29,58 @@
         root.innerHTML = '<section class="ft-miss wrap"><h1>改版專題暫時讀不到</h1><p>這份專題可能尚未公開，或網路暫時不穩。請稍後再試，或到遊戲公告查看最新內容。</p><p><a class="btn btn-ghost" href="../news.html">查看遊戲公告</a></p></section>'
     })
 
+    // 副本型專題（v1.16.0〈失落的王城〉起）：F.sections＝[{ id, en, lead, media: { img | video, poster, cap }, cards: [{ img, t, d }], points: [{ t, d }] }]，章節名取 F.chapters
+    function renderSections(F, u, n, H, ch) {
+        const head = (S) => `<header class="ft-head reveal"><p class="ft-no">CHAPTER ${esc(ch(S.id).no)}<span>${esc(S.en)}</span></p><h2>${esc(S.t || ch(S.id).t)}</h2></header>`
+        const media = (M) => !M ? '' : `<figure class="ft-media reveal">${M.video ? `<video muted playsinline loop preload="none" poster="${esc(u(M.poster))}" data-src="${esc(u(M.video))}" data-auto></video>` : `<img src="${esc(u(M.img))}" alt="${esc(M.cap)}" loading="lazy" decoding="async">`}${M.cap ? `<figcaption>${esc(M.cap)}</figcaption>` : ''}</figure>`
+        root.innerHTML = `
+<section class="ft-hero ft-hero-scene" style="--fc:${esc(F.color || '#ffd77a')}">
+  <picture class="ft-bg"><source media="(max-width: 699px)" srcset="${esc(u(H.tall))}"><img src="${esc(u(H.wide))}" alt="" fetchpriority="high"></picture>
+  <div class="ft-title">
+    <p class="ft-tag">${n ? `v${esc(n.v)}・` : ''}大型改版</p>
+    <h1>${esc(F.theme)}<small>${esc(F.en)}</small></h1>
+    <p class="ft-tagline">${esc(F.tagline)}</p>
+    <a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+  </div>
+</section>
+<nav class="ft-chap" aria-label="專題章節"><div class="wrap">${(F.chapters || []).map((c) => `<a href="#${esc(c.id)}"><b>${esc(c.no)}</b>${esc(c.t)}</a>`).join('')}</div></nav>
+<section class="ft-intro wrap reveal"><p class="ft-sum">${esc(F.summary)}</p>${(F.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div class="wrap">${head(S)}
+  ${S.lead ? `<p class="ft-lead reveal">${esc(S.lead)}</p>` : ''}
+  ${media(S.media)}
+  ${(S.cards || []).length ? `<div class="ft-cards">${S.cards.map((c) => `<article class="reveal">${c.img ? `<img src="${esc(u(c.img))}" alt="${esc(c.t)}" loading="lazy" decoding="async">` : ''}<h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></article>`).join('')}</div>` : ''}
+  ${(S.points || []).length ? `<ul class="ft-pts ft-pts2 reveal">${S.points.map((p) => `<li><b>${esc(p.t)}</b>${esc(p.d)}</li>`).join('')}</ul>` : ''}
+</div></section>`).join('')}
+<section class="ft-end wrap reveal">
+  <ul class="ft-notes">${(F.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="ft-cta"><h2>${esc(F.tagline)}</h2><a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>${n ? `<a class="btn btn-ghost" href="../news.html#v${esc(n.v)}">閱讀完整改版公告</a>` : ''}</div>
+</section>`
+        const jump = (el, smooth) => {
+            const off = () => el.getBoundingClientRect().top + scrollY + (parseFloat(getComputedStyle(el).paddingTop) || 0) - $('.ft-chap', root).getBoundingClientRect().bottom - 18
+            scrollTo({ top: off(), behavior: smooth && !reduced ? 'smooth' : 'auto' })
+            setTimeout(() => scrollTo({ top: off(), behavior: 'auto' }), smooth ? 700 : 50)
+        }
+        $('.ft-chap', root).addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); const el = a && document.getElementById(a.getAttribute('href').slice(1)); if (el) { e.preventDefault(); jump(el, true); history.replaceState(null, '', a.getAttribute('href')) } })
+        const hashEl = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        if (hashEl) setTimeout(() => jump(hashEl, false), 60)
+        // 進到畫面才載入並播放（靜音、可暫停）；省流量或減少動態時只顯示封面，點了才播
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((es) => { for (const e of es) { const v = e.target; if (e.isIntersecting && !lite) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => { }) } else v.pause() } }, { threshold: 0.35 })
+            $$('video[data-auto]', root).forEach((v) => io.observe(v))
+            const rv = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target) } }, { rootMargin: '0px 0px -8% 0px' })
+            if (!reduced) $$('.reveal', root).forEach((el) => rv.observe(el)); else $$('.reveal', root).forEach((el) => el.classList.add('in'))
+        } else $$('.reveal', root).forEach((el) => el.classList.add('in'))
+        $$('video[data-auto]', root).forEach((v) => v.addEventListener('click', () => { if (!v.getAttribute('src')) v.src = v.dataset.src; if (v.paused) v.play().catch(() => { }); else v.pause() }))
+        document.addEventListener('visibilitychange', () => { if (document.hidden) $$('video', root).forEach((v) => v.pause()) })
+    }
+
     function render(F, base, n) {
         const u = (p) => (p ? base + p : '')
         const H = F.hero || {}, C = F.classes || {}
         document.title = `${F.theme}｜${n ? 'v' + n.v + ' ' : ''}大型改版｜OLDLAND Survivors 奧蘭德：倖存者`
         const ch = (k) => (F.chapters || []).find((c) => c.id === k) || { no: '', t: '' }
         const head = (k, en) => `<header class="ft-head reveal"><p class="ft-no">CHAPTER ${esc(ch(k).no)}<span>${esc(en)}</span></p><h2>${esc(ch(k).t)}</h2></header>`
+        if (F.sections) return renderSections(F, u, n, H, ch)
         const all = F.lines.flatMap((l) => l.classes.filter((k) => C[k]))
         const spr = (k, cls = '') => { const s = C[k].spr || {}; return `<i class="ft-spr ${cls}" style="--w:${+s.w || 0}px;--h:${+s.h || 0}px;--n:${+s.n || 1};background-image:url('${esc(u(s.src))}')"></i>` }
         // 主視覺：桌機＝背景＋九位角色（HTML 動畫，原始素材等比放大）；手機＝直式主視覺

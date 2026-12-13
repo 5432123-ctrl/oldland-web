@@ -96,6 +96,10 @@ for n, f, c in [("skeleton", "crypt-skeleton", 124), ("ghoul", "crypt-ghoul", 12
     strip(n, S + f + ".png", c, [(None, IDLE, 8), (None, ATK, 8)])
 # 巫妖王：依動作拆成多張，列 = 方向
 strip("lich", S + "crypt-lich-idle.png", 228, [(None, 0, 8), (S + "crypt-lich-attack.png", 0, 8)])
+# 失落的王城（v1.16.0）
+for n, f, c in [("k-footman", "castle-footman", 100), ("k-crossbow", "castle-crossbow", 132), ("k-lancer", "castle-lancer", 132), ("k-shield", "castle-shield", 132), ("k-banner", "castle-banner", 136), ("k-exec", "castle-executioner", 174)]:
+    strip(n, S + f + ".png", c, [(None, IDLE, 8), (None, ATK, 8)])
+strip("fking", S + "castle-king-idle.png", 254, [(None, 0, 8), (S + "castle-king-attack.png", 0, 8)])
 # NPC
 for n in ("barok", "glen", "lina", "rayne"):
     strip("npc-" + n, f"assets/npc/{n}.png", 64, [(None, 0, 1)])
@@ -122,7 +126,7 @@ for n, f in [
     save_pixel(im.crop(im.getbbox()), f"props/{n}.webp")
 
 # 地面材質（無縫），縮小後當作區塊背景
-for n, f in [("grass", "grass-1.png"), ("crypt", "crypt-2.png")]:
+for n, f in [("grass", "grass-1.png"), ("crypt", "crypt-2.png"), ("castle", "castle-2.png")]:
     im = Image.open(GAME / "assets/ground" / f).convert("RGB").resize((627, 627), Image.LANCZOS)
     save_photo(im, f"ground/{n}.webp", 72)
 

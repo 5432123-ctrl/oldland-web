@@ -2,7 +2,7 @@
 // 官網直接向遊戲站讀取（預覽站讀測試版）；讀不到時改用本站的快照 data/features.js（tools/sync-news.mjs 只同步已公開公告用到的專題），媒體仍指向遊戲站。
 window.OL_UPD = (() => {
     const CFG = window.OL_SITE || {}, cache = {}
-    const ok = (F) => F && typeof F === 'object' && F.classes && Array.isArray(F.lines)
+    const ok = (F) => F && typeof F === 'object' && (Array.isArray(F.sections) || (F.classes && Array.isArray(F.lines))) // 職業型（adv2）或副本型（sections，v1.16.0 起）
     function load(id) {
         if (!/^[a-z0-9-]+$/.test(id)) return Promise.reject(new Error('bad id'))
         if (cache[id]) return cache[id]

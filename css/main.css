@@ -181,6 +181,9 @@ button { font: inherit; color: inherit; }
 .dg-scene .spr { position: absolute; filter: drop-shadow(0 6px 4px #0008); }
 .dg-scene .dg-boss { z-index: 2; left: 50%; top: 50%; translate: -50% -50%; filter: drop-shadow(0 0 26px #ff3d2e66) drop-shadow(0 8px 6px #000a); }
 .dg-crypt .dg-boss { filter: drop-shadow(0 0 30px #5dff8a66) drop-shadow(0 8px 6px #000a); }
+.dg-castle .dg-scene { background: radial-gradient(circle at 50% 55%, #0000 10%, #0b0710e6 85%), url(../assets/ground/castle.webp) center / 520px; }
+.dg-castle .dg-boss { filter: drop-shadow(0 0 30px #ffc85a66) drop-shadow(0 8px 6px #000a); }
+.dg-more { margin: 14px 0 0; } .dg-more a { color: var(--gold-hi); font-size: 14.5px; }
 .dg-raid .dg-scene { background: radial-gradient(circle at 50% 55%, #0000 10%, #1a0708e6 85%), url(../assets/ground/grass.webp) center / 520px; }
 .dg-raid .dg-boss { filter: drop-shadow(0 0 34px #ffb02e88) drop-shadow(0 8px 6px #000a); }
 .dg-text { padding: 40px 42px; display: flex; flex-direction: column; justify-content: center; }

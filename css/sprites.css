@@ -15,6 +15,13 @@
 .spr-necromancer{--w:90;--h:91;--n:16;background-image:url(../assets/sprites/necromancer.webp)}
 .spr-guardian{--w:100;--h:107;--n:16;background-image:url(../assets/sprites/guardian.webp)}
 .spr-lich{--w:190;--h:201;--n:16;background-image:url(../assets/sprites/lich.webp)}
+.spr-k-footman{--w:85;--h:89;--n:16;background-image:url(../assets/sprites/k-footman.webp)}
+.spr-k-crossbow{--w:99;--h:91;--n:16;background-image:url(../assets/sprites/k-crossbow.webp)}
+.spr-k-lancer{--w:115;--h:93;--n:16;background-image:url(../assets/sprites/k-lancer.webp)}
+.spr-k-shield{--w:91;--h:94;--n:16;background-image:url(../assets/sprites/k-shield.webp)}
+.spr-k-banner{--w:112;--h:113;--n:16;background-image:url(../assets/sprites/k-banner.webp)}
+.spr-k-exec{--w:148;--h:158;--n:16;background-image:url(../assets/sprites/k-exec.webp)}
+.spr-fking{--w:248;--h:185;--n:16;background-image:url(../assets/sprites/fking.webp)}
 .spr-npc-barok{--w:53;--h:61;--n:1;background-image:url(../assets/sprites/npc-barok.webp)}
 .spr-npc-glen{--w:54;--h:63;--n:1;background-image:url(../assets/sprites/npc-glen.webp)}
 .spr-npc-lina{--w:40;--h:62;--n:1;background-image:url(../assets/sprites/npc-lina.webp)}
