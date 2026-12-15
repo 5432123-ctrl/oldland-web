@@ -4,3 +4,6 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 preview/
+
+# 跨部門交付文件：只留在本機交給其他部門，不進 Git（本站整個 repo 會公開在 GitHub Pages）
+docs/collab/

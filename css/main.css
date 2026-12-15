@@ -468,3 +468,41 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 600 12px
     .major-in img { aspect-ratio: 896 / 1000; object-position: center 100%; max-height: 62vh; }
     .major-t { padding: 18px 20px 22px; }
 }
+
+/* ───── 隱私權政策、資料刪除說明（privacy.html、data-deletion.html） ───── */
+.legal { width: min(100% - 40px, 860px); margin: 40px auto 100px; }
+.lang-switch { display: flex; justify-content: center; gap: 8px; margin-bottom: 34px; }
+.lang-switch a { border: 1px solid var(--line); border-radius: 99px; padding: 5px 18px; font-size: 14px; color: var(--muted); }
+.lang-switch a[aria-current="true"] { border-color: var(--gold); color: var(--gold-hi); background: #e9c46a14; }
+.legal[data-show="zh"] article[lang="en"], .legal[data-show="en"] article[lang="zh-Hant"] { display: none; }
+.legal article + article { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
+.legal[data-show] article + article { margin-top: 0; padding-top: 0; border-top: 0; }
+.legal .meta { font-size: 13.5px; color: var(--muted); text-align: center; margin-bottom: 28px; }
+.legal .toc { border: 1px solid var(--line); border-radius: 12px; background: #0f0d14; padding: 18px 24px; margin-bottom: 36px; }
+.legal .toc b { display: block; font-family: var(--serif); color: var(--gold); margin-bottom: 6px; }
+.legal .toc ol { list-style: decimal; padding-left: 22px; columns: 2 260px; column-gap: 32px; font-size: 14.5px; }
+.legal .toc li { padding: 2px 0; break-inside: avoid; }
+.legal section { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.legal h2 { font-size: 21px; color: var(--gold-hi); margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #e9c46a30; }
+.legal h3 { font-size: 16.5px; color: var(--gold); margin: 26px 0 8px; }
+.legal p, .legal li, .legal td, .legal th { font-size: 15px; color: #d6cfbf; }
+.legal p + p, .legal p + ul, .legal ul + p, .legal p + ol, .legal ol + p { margin-top: 10px; }
+.legal ul li { padding: 4px 0 4px 18px; position: relative; }
+.legal ul li::before { content: ''; position: absolute; left: 3px; top: 15px; width: 5px; height: 5px; rotate: 45deg; background: var(--gold-lo); }
+.legal ol.steps-list { list-style: decimal; padding-left: 24px; }
+.legal ol.steps-list li { padding: 4px 0 4px 4px; }
+.legal b, .legal strong { color: var(--text); }
+.legal code { font-size: 13px; background: #ffffff0d; border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+.legal .tbl { overflow-x: auto; margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 10px; }
+.legal table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid #ffffff0d; line-height: 1.6; }
+.legal th { font-size: 13.5px; color: var(--gold); background: #e9c46a0d; white-space: nowrap; }
+.legal tr:last-child td { border-bottom: 0; }
+.legal td:first-child { color: var(--text); white-space: nowrap; }
+.legal .note { border-left: 3px solid var(--gold-lo); background: #e9c46a0a; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+@media (max-width: 899px) {
+    .legal { margin-top: 28px; }
+    .legal h2 { font-size: 19px; }
+    .legal p, .legal li, .legal td, .legal th { font-size: 14.5px; }
+    .legal td:first-child { white-space: normal; min-width: 96px; }
+}

@@ -23,6 +23,7 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | `news.html` | 遊戲公告（全部版本，可用 `news.html#v1.8.0` 連到指定版本） |
 | `updates/<id>.html` | 大型改版專題頁（例如 `updates/adv2.html`）：只有外框，內容由 `js/feature.js` 從遊戲的 `updates/<id>/feature.json` 讀取 |
 | `404.html` | 找不到頁面 |
+| `privacy.html`、`data-deletion.html` | 隱私權政策、使用者資料刪除說明（中英雙語，`js/legal.js` 切換語言；Meta／Google 後台填的網址）。遊戲、行銷、營運的資料用法改變時要同步更新內容與「最後更新」日期 |
 | `css/main.css` | 全站樣式（899px 以下為手機版面） |
 | `css/sprites.css` | 角色動畫條的尺寸，由素材工具產生，勿手改 |
 | `js/config.js` | **遊戲網址**、即時公告開關等設定 |
@@ -92,4 +93,4 @@ python tools/build-assets.py
 
 ## 目前不包含
 
-付費儲值、會員系統、後端服務。網站不蒐集任何使用者資料。
+付費儲值、會員系統、後端服務。官網本身不蒐集任何使用者資料（無 Cookie、無分析工具）；遊戲與行銷工具的資料處理見 `privacy.html`。
