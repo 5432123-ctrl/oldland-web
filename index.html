@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OLDLAND Survivors 奧蘭德：倖存者｜官方網站</title>
+<title>OLDLAND Survivors 奧蘭德：倖存者｜七日公開刪檔封測 12/18 開放</title>
 <meta name="description" content="《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業與九種二轉、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="canonical" href="https://5432123-ctrl.github.io/oldland-web/">
@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=4">
+<link rel="stylesheet" href="css/main.css?v=7">
 <link rel="stylesheet" href="css/sprites.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -40,6 +40,7 @@
     <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="主選單">
+    <a href="#beta" class="nav-beta">公開封測</a>
     <a href="#about">遊戲特色</a>
     <a href="#classes">職業</a>
     <a href="#dungeons">副本</a>
@@ -48,7 +49,7 @@
     <a href="#news">最新消息</a>
     <a href="#guide">新手指南</a>
   </nav>
-  <a class="btn btn-play nav-cta" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener">立即遊玩</a>
+  <a class="btn btn-play nav-cta" data-play href="#beta">封測預告</a>
   <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </header>
 
@@ -67,11 +68,11 @@
 
     <div class="hero-panel hero-main">
       <h1 class="sr-only">OLDLAND Survivors 奧蘭德：倖存者</h1>
-      <p class="hero-badge"><i></i>封閉測試進行中</p>
+      <p class="hero-badge"><i></i><span data-when="closed">公開刪檔封測・12/18 開放</span><span data-when="open" hidden>公開刪檔封測進行中</span></p>
       <p class="hero-title">集結勇者<br>守住奧蘭德</p>
-      <p class="hero-sub">韓系 MMORPG 的永久養成 × 倖存者的爽快戰鬥。<br>打寶、強化、招魂、擺攤——在同一個世界裡一起變強。</p>
-      <a class="btn btn-play btn-xl" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
-      <p class="hero-note">電腦與手機皆可遊玩　｜　訪客或 Google 帳號登入</p>
+      <p class="hero-sub"><span data-when="closed">七日公開刪檔封測，12/18（五）20:00 開啟。<br>集結勇者，一同守住奧蘭德。</span><span data-when="open" hidden>韓系 MMORPG 的永久養成 × 倖存者的爽快戰鬥。<br>打寶、強化、招魂、擺攤——在同一個世界裡一起變強。</span></p>
+      <a class="btn btn-play btn-xl" data-play href="#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
+      <p class="hero-note"><span data-countdown-text>距離開放　-- 天 --:--:--</span></p>
     </div>
 
     <a class="hero-panel hero-news" id="heroNews" href="news.html">
@@ -81,6 +82,41 @@
     </a>
   </div>
   <a class="hero-scroll" href="#about" aria-label="往下看更多"><span></span></a>
+</section>
+
+<!-- ───────────── 公開刪檔封測（狀態與活動由 js/config.js 控制） ───────────── -->
+<section class="beta" id="beta" aria-labelledby="betaTitle">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">OPEN BETA</p>
+      <h2 id="betaTitle">七日公開刪檔封測</h2>
+      <p class="lead">2026/12/18（五）20:00 開放，預計 12/25（五）20:00 結束。<br class="br-d">時間皆為台灣時間（UTC+8）。</p>
+    </header>
+
+    <div class="beta-main reveal">
+      <div class="beta-count">
+        <p class="bc-label" data-count-label>距離公開封測開放</p>
+        <div class="cd" data-countdown role="timer" aria-live="off">
+          <div><b>0</b><span>天</span></div><div><b>00</b><span>時</span></div><div><b>00</b><span>分</span></div><div><b>00</b><span>秒</span></div>
+        </div>
+        <p class="bc-note" data-phase-show="before">倒數結束後，實際開放時間仍以官方確認為準；遊戲入口將在確認開放後啟用。</p>
+        <p class="bc-note" data-phase-show="wait" hidden>開放時間已到，遊戲入口將在官方確認後啟用，請留意此頁與遊戲公告。</p>
+        <p class="bc-note" data-phase-show="live" hidden>公開封測進行中，歡迎進入遊戲。預計結束時間以官方公告為準。</p>
+        <p class="bc-note" data-phase-show="ended" hidden>感謝參與，後續消息請留意官方公告。</p>
+        <a class="btn btn-play btn-xl bc-go" data-when="open" href="https://play.oldland.tw/" target="_blank" rel="noopener" hidden><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+        <span class="bc-locked" data-when="closed"><i aria-hidden="true">🔒</i>遊戲入口尚未開放</span>
+      </div>
+
+      <dl class="beta-info">
+        <div><dt>開放時間</dt><dd>2026/12/18（五）20:00</dd></div>
+        <div><dt>預計結束</dt><dd>2026/12/25（五）20:00</dd></div>
+        <div><dt>測試性質</dt><dd>公開刪檔封測，資料處理方式以官方公告為準</dd></div>
+        <div><dt>遊戲入口</dt><dd><b>play.oldland.tw</b><small data-when="closed">　開放前暫不可進入</small><small data-when="open" hidden>　已開放</small></dd></div>
+      </dl>
+    </div>
+
+    <ul class="beta-notes reveal" id="betaNotes"></ul>
+  </div>
 </section>
 
 <!-- ───────────── 大型改版（公告裡標為 major、帶有改版專題時才出現） ───────────── -->
@@ -421,7 +457,7 @@
         <details><summary>訪客和 Google 登入有什麼不同？</summary><p>兩者享有完全相同的遊戲功能與權益，進度都儲存在雲端。訪客可以在「設定」綁定 Google 帳號，原有進度完整保留，之後換手機或電腦也能接著玩。</p></details>
         <details><summary>在 LINE 裡打開遊戲，可以綁定 Google 嗎？</summary><p>可以。在登入畫面或設定按「綁定 Google」，記下 4 位數驗證碼，按「用瀏覽器開啟」並在手機瀏覽器輸入驗證碼，原本的角色會跟過去，再完成 Google 綁定即可；之後請改用手機瀏覽器遊玩。</p></details>
         <details><summary>打到的裝備會不見嗎？背包滿了怎麼辦？</summary><p>每一件裝備都由伺服器保管，只有賣出、強化失敗、擺攤、倉庫與回收這些正常操作會讓裝備離開背包。背包放不下的戰利品會寄到信箱保留 48 小時，記得在期限內領取。</p></details>
-        <details><summary>封閉測試期間，資料會被重置嗎？</summary><p>封測的目的是收集遊玩數據與大家的意見，期間仍可能調整怪物強度、掉落與經驗等數值；若有必要重置角色資料，會提前在公告說明。</p></details>
+        <details><summary>公開刪檔封測的資料會保留嗎？</summary><p>本次為刪檔封測，測試期間仍可能調整怪物強度、掉落與經驗等數值；測試資料的處理方式，以官方公告為準。</p></details>
         <details><summary>遇到問題要怎麼回報？</summary><p>進入遊戲後，從信箱的「BUG 回報」就能把問題或建議直接告訴我們。</p></details>
       </div>
     </div>
@@ -436,9 +472,9 @@
     <span class="spr spr-archer" style="--s:2.6;--d:.9s"></span>
     <span class="spr spr-swordsman" style="--s:2.6;--d:.3s"></span>
   </div>
-  <h2>城門已經打開</h2>
-  <p>到中央村集結，與其他勇者一同出征。</p>
-  <a class="btn btn-play btn-xl" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+  <h2><span data-when="closed">城門即將打開</span><span data-when="open" hidden>城門已經打開</span></h2>
+  <p><span data-when="closed">12/18（五）20:00，七日公開刪檔封測開跑。</span><span data-when="open" hidden>到中央村集結，與其他勇者一同出征。</span></p>
+  <a class="btn btn-play btn-xl" data-play href="#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
 </section>
 
 </main>
@@ -450,26 +486,27 @@
       <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
     </div>
     <nav aria-label="頁尾選單">
-      <a data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener">進入遊戲</a>
+      <a data-play href="#beta">公開封測預告</a>
       <a href="news.html">遊戲公告</a>
       <a href="#guide">新手指南</a>
       <a href="#top">回到頂端</a>
       <a href="privacy.html">隱私權政策</a>
       <a href="data-deletion.html">資料刪除說明</a>
     </nav>
-    <p class="fine">目前為封閉測試階段，遊戲內容與數值可能調整，以遊戲內公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
+    <p class="fine">公開刪檔封測預計 2026/12/18（五）20:00 開放（台灣時間），遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
   </div>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="遊戲畫面"><button type="button" class="lb-x" aria-label="關閉">✕</button><img alt="" id="lbImg"><p id="lbCap"></p></dialog>
 
-<a class="mobile-play btn btn-play" data-play href="https://5432123-ctrl.github.io/oldland-survivors/" target="_blank" rel="noopener">立即遊玩</a>
+<a class="mobile-play btn btn-play" data-play href="#beta">封測預告</a>
 
-<script src="js/config.js?v=2"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/beta.js?v=3"></script>
 <script src="data/news.js?v=10"></script>
 <script src="js/data.js?v=1"></script>
 <script src="data/features.js?v=10"></script>
 <script src="js/updates.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>

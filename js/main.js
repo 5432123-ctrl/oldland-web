@@ -8,7 +8,7 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // ───── 遊戲連結 ─────
-    if (CFG.GAME_URL) for (const a of $$('[data-play]')) a.href = CFG.GAME_URL
+    if (CFG.syncPlay) CFG.syncPlay()
     const y = $('#year'); if (y) y.textContent = new Date().getFullYear()
 
     // ───── 導覽列 ─────
@@ -39,11 +39,11 @@
         $$('.reveal').forEach((el) => io.observe(el))
     } else $$('.reveal').forEach((el) => el.classList.add('in'))
 
-    // ───── 主視覺影片：桌機、非省流量、未要求減少動態時才載入 ─────
+    // ───── 主視覺影片：非省流量、未要求減少動態時才載入（手機用較小的裁切版） ─────
     const vid = $('#heroVideo')
-    if (vid && !reduced && matchMedia('(min-width: 900px)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    if (vid && !reduced && !(navigator.connection && navigator.connection.saveData)) {
         const start = () => {
-            vid.src = 'assets/hero/keyart-720.mp4'
+            vid.src = matchMedia('(min-width: 900px)').matches ? 'assets/hero/login-720.mp4' : 'assets/hero/login-mobile.mp4'
             vid.addEventListener('playing', () => vid.classList.add('on'), { once: true })
             vid.play().catch(() => {})
         }
@@ -173,7 +173,7 @@
     })
     addEventListener('hashchange', () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView() } })
     // 向遊戲正式站取最新公告（和遊戲內的公告是同一份）；失敗就維持本站同步的版本
-    if (CFG.LIVE_NEWS && CFG.GAME_URL && location.protocol !== 'file:' && ($('#newsList') || $('#log') || $('#heroNews'))) {
+    if (CFG.LIVE_NEWS && CFG.DATA_URL && location.protocol !== 'file:' && ($('#newsList') || $('#log') || $('#heroNews'))) {
         const snap = window.OL_NEWS
         const s = document.createElement('script')
         s.src = CFG.GAME_DATA + 'src/news.js?t=' + Math.floor(Date.now() / 6e5); s.async = true

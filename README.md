@@ -4,7 +4,7 @@
 
 - 官方網站：https://5432123-ctrl.github.io/oldland-web/（GitHub Pages，`main` 分支根目錄，推送後約 1 分鐘自動更新）
 - 原始碼：https://github.com/5432123-ctrl/oldland-web
-- 正式遊戲：https://5432123-ctrl.github.io/oldland-survivors/
+- 遊戲入口（公開測試服）：https://play.oldland.tw/（官網所有入口只指向這裡；內測服、Beta 服不在官網公開）
 - 遊戲專案（唯讀參考）：`../OLDLAND-Survivors`
 
 ## 本機預覽
@@ -35,6 +35,15 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | `preview/` | 預覽站（`tools/preview.mjs` 產生，只放在 main 分支給使用者驗收；開發分支不提交） |
 | `assets/` | 已壓縮的美術素材（WebP），由 `tools/build-assets.py` 產生 |
 | `tools/` | 素材與公告的同步工具（只讀取遊戲專案） |
+
+## 公開封測開關（js/config.js）
+
+- `GAME_OPEN: false`：預告模式。所有「立即遊玩」改為「公開封測預告」並導向首頁 `#beta`，不連到遊戲。
+- `GAME_OPEN: true`：開放模式。所有入口指向 `GAME_URL`（`https://play.oldland.tw/`），首頁顯示「封測進行中」與距結束倒數。
+- **倒數歸零不會自動開放**，只有改這個開關才會開。改完把 HTML 裡 `config.js?v=` 編號加一再部署。
+- 封測時間在 `BETA.start / end`（台灣時間 +08:00）；活動內容在 `BETA.activities`、其他公告在 `BETA.notes`，首頁自動顯示（`status: 'pending'` 顯示「內容籌備中」）。
+- 本機測試：`?state=open` 模擬開放、`?now=2026-12-18T19:59:50+08:00` 模擬時間（只在 localhost 有效）。
+- `DATA_URL` 只用來讀取公告資料，不會顯示成連結。
 
 ## 日常維護
 

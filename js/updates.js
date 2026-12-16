@@ -10,7 +10,7 @@ window.OL_UPD = (() => {
         const snap = () => {
             const F = window.OL_FEATURES && window.OL_FEATURES[id]
             if (!ok(F)) throw new Error('no feature ' + id)
-            return { F, base: CFG.GAME_URL + 'updates/' + id + '/' }
+            return { F, base: CFG.DATA_URL + 'updates/' + id + '/' }
         }
         cache[id] = fetch(base + 'feature.json?t=' + Math.floor(Date.now() / 6e5))
             .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))))

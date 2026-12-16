@@ -11,7 +11,7 @@
     const root = $('#ft'), id = root && root.dataset.id
     if (!root || !id || !UPD) return
 
-    if (CFG.GAME_URL) for (const a of $$('[data-play]')) a.href = CFG.GAME_URL
+    if (CFG.syncPlay) CFG.syncPlay()
     const y = $('#year'); if (y) y.textContent = new Date().getFullYear()
     const nav = $('#nav'); addEventListener('scroll', () => nav && nav.classList.toggle('solid', scrollY > 24), { passive: true })
     const toggle = $('#navToggle'), links = $('#navLinks')
@@ -40,7 +40,7 @@
     <p class="ft-tag">${n ? `v${esc(n.v)}・` : ''}大型改版</p>
     <h1>${esc(F.theme)}<small>${esc(F.en)}</small></h1>
     <p class="ft-tagline">${esc(F.tagline)}</p>
-    <a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+    <a class="btn btn-play btn-xl" data-play href="../index.html#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
   </div>
 </section>
 <nav class="ft-chap" aria-label="專題章節"><div class="wrap">${(F.chapters || []).map((c) => `<a href="#${esc(c.id)}"><b>${esc(c.no)}</b>${esc(c.t)}</a>`).join('')}</div></nav>
@@ -53,7 +53,7 @@ ${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div 
 </div></section>`).join('')}
 <section class="ft-end wrap reveal">
   <ul class="ft-notes">${(F.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="ft-cta"><h2>${esc(F.tagline)}</h2><a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>${n ? `<a class="btn btn-ghost" href="../news.html#v${esc(n.v)}">閱讀完整改版公告</a>` : ''}</div>
+  <div class="ft-cta"><h2>${esc(F.tagline)}</h2><a class="btn btn-play btn-xl" data-play href="../index.html#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>${n ? `<a class="btn btn-ghost" href="../news.html#v${esc(n.v)}">閱讀完整改版公告</a>` : ''}</div>
 </section>`
         const jump = (el, smooth) => {
             const off = () => el.getBoundingClientRect().top + scrollY + (parseFloat(getComputedStyle(el).paddingTop) || 0) - $('.ft-chap', root).getBoundingClientRect().bottom - 18
@@ -94,7 +94,7 @@ ${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div 
     <p class="ft-tag">${n ? `v${esc(n.v)}・` : ''}大型改版</p>
     <h1>${esc(F.theme)}<small>${esc(F.en)}</small></h1>
     <p class="ft-tagline">${esc(F.tagline)}</p>
-    <a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+    <a class="btn btn-play btn-xl" data-play href="../index.html#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
   </div>
 </section>
 <nav class="ft-chap" aria-label="專題章節"><div class="wrap">${(F.chapters || []).map((c) => `<a href="#${esc(c.id)}"><b>${esc(c.no)}</b>${esc(c.t)}</a>`).join('')}</div></nav>
@@ -131,7 +131,7 @@ ${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div 
 
 <section class="ft-end wrap reveal">
   <ul class="ft-notes">${(F.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="ft-cta"><h2>${esc(F.tagline)}</h2><a class="btn btn-play btn-xl" data-play href="${esc(CFG.GAME_URL)}" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>${n ? `<a class="btn btn-ghost" href="../news.html#v${esc(n.v)}">閱讀完整改版公告</a>` : ''}</div>
+  <div class="ft-cta"><h2>${esc(F.tagline)}</h2><a class="btn btn-play btn-xl" data-play href="../index.html#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>${n ? `<a class="btn btn-ghost" href="../news.html#v${esc(n.v)}">閱讀完整改版公告</a>` : ''}</div>
 </section>`
 
         // 章節列：捲到章節標題剛好露在章節列下方（媒體延後載入會改變高度，到達後再校正一次）

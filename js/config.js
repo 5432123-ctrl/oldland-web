@@ -1,7 +1,21 @@
 // 官網設定：遊戲網址等會變動的東西集中在這裡。
 window.OL_SITE = {
-    // 正式遊戲網址（所有「立即遊玩」按鈕都會指向這裡）
-    GAME_URL: 'https://5432123-ctrl.github.io/oldland-survivors/',
+    // ═════ 開放狀態開關（封測開始時只要改這一行）═════
+    // false = 預告模式：所有「立即遊玩」入口改為「公開封測預告」，不可進入遊戲。
+    // true  = 開放模式：入口全部指向 GAME_URL。倒數歸零不會自動開放，一定要由這裡切換。
+    GAME_OPEN: false,
+    // 對外唯一的遊戲入口（公開測試服）
+    GAME_URL: 'https://play.oldland.tw/',
+    // 公告與改版專題的資料來源（只讀取資料，不是玩家入口；網站不會顯示、連結這個網址）
+    DATA_URL: 'https://5432123-ctrl.github.io/oldland-survivors/',
+    // ═════ 公開刪檔封測資訊（台灣時間 UTC+8）═════
+    BETA: {
+        name: '七日公開刪檔封測',
+        start: '2026-12-18T20:00:00+08:00',
+        end: '2026-12-25T20:00:00+08:00',
+        // 其他公告（顯示在倒數下方的條列）；沒有就留空陣列
+        notes: []
+    },
     // 即時公告：載入頁面後向遊戲取最新的 src/news.js，讓官網公告自動跟著遊戲更新。
     // 取不到時使用本站的 data/news.js（由 tools/sync-news.mjs 同步的版本）。設為 false 可關閉。
     LIVE_NEWS: true,
@@ -16,5 +30,5 @@ window.OL_SITE = {
 ;(function (S) {
     S.PREVIEW = /\/preview\//.test(location.pathname)
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    S.GAME_DATA = (local ? location.origin + '/__game/' : S.GAME_URL) + (S.PREVIEW ? 'beta/' : '')
+    S.GAME_DATA = (local ? location.origin + '/__game/' : S.DATA_URL) + (S.PREVIEW ? 'beta/' : '')
 })(window.OL_SITE)
