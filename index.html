@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=8">
+<link rel="stylesheet" href="css/main.css?v=9">
 <link rel="stylesheet" href="css/sprites.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -42,6 +42,7 @@
   <nav class="nav-links" id="navLinks" aria-label="主選單">
     <a href="#beta" class="nav-beta">公開封測</a>
     <a href="#about">遊戲特色</a>
+    <a href="#hunt">自動狩獵</a>
     <a href="#classes">職業</a>
     <a href="#dungeons">副本</a>
     <a href="#growth">養成</a>
@@ -160,6 +161,33 @@
         <p>回到中央村，你會看見其他勇者來來去去。在草地上擺攤賣裝備、透過千里魔鏡即時觀看別人的王戰、打到好寶時全服都會收到廣播。</p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ───────────── 自動狩獵（v1.19.0） ───────────── -->
+<section class="sec sec-hunt" id="hunt">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">AUTO HUNT</p>
+      <h2>定好戰法，剩下的路讓劍替你走</h2>
+      <p class="lead">全新自動狩獵：角色會自己走位、閃避紅圈、選升級卡、撿戰利品，打完自動結算、再次出征。每天免費 60 分鐘，所有勇者都能使用，隨時都能親手接管。</p>
+    </header>
+    <div class="hunt-grid reveal">
+      <figure class="hunt-shot">
+        <img src="https://5432123-ctrl.github.io/oldland-survivors/updates/hunt/media/battle.webp" width="1280" height="720" loading="lazy" decoding="async" alt="自動狩獵中的騎士在哥布林群裡作戰，畫面下方顯示自動狩獵狀態列，實機畫面">
+        <figcaption>實機畫面・自動狩獵中</figcaption>
+      </figure>
+      <ul class="hunt-pts">
+        <li><b>每日免費 60 分鐘</b><span>台灣時間 00:00 重置；手動出征完全不受影響</span></li>
+        <li><b>三種戰法</b><span>進攻型、均衡型、迴避型，走位和取捨完全不同</span></li>
+        <li><b>智能走位・紅圈閃避</b><span>避開怪群最密的方向；看到預警先離開，來不及就翻滾穿過</span></li>
+        <li><b>自動選卡與拾取</b><span>升級卡、討伐寶箱的強化自動選擇；寶箱、藥水、金幣自動撿</span></li>
+        <li><b>自動結算・連續出征</b><span>轉討伐寶箱、結算、回城，倒數幾秒後再次出征</span></li>
+        <li><b>隨時接手</b><span>按「接手」或直接移動，立刻改成自己操作</span></li>
+        <li><b>先通關，再自動</b><span>只有親手通關過的副本與難度才能自動狩獵</span></li>
+      </ul>
+    </div>
+    <p class="hunt-more reveal"><a class="btn btn-ghost" href="updates/hunt.html">看自動狩獵改版專題</a></p>
   </div>
 </section>
 
@@ -447,6 +475,7 @@
         <table>
           <tr><th>移動</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　方向鍵　或在畫面上拖曳</td></tr>
           <tr><th>攻擊</th><td>全自動——專心走位就好</td></tr>
+          <tr><th>自動狩獵</th><td>出征之門的「自動狩獵」；戰鬥中按「接手」或直接移動就能自己操作</td></tr>
           <tr><th>閃避</th><td><kbd>空白鍵</kbd>　或畫面上的閃避按鈕</td></tr>
           <tr><th>互動</th><td><kbd>E</kbd>　或畫面上的互動按鈕</td></tr>
           <tr><th>聊天</th><td><kbd>Enter</kbd></td></tr>
@@ -454,6 +483,7 @@
       </div>
       <div class="faq reveal">
         <h3>常見問題</h3>
+        <details><summary>有自動戰鬥（自動狩獵）嗎？</summary><p>有。v1.19.0 起開放自動狩獵：每天免費 60 分鐘（台灣時間 00:00 重置），可以自動狩獵你親手通關過的副本與難度，打完會自動結算並再次出征。自動狩獵需要開著遊戲畫面，切到背景會暫停；不會自動購買補給、出售裝備或調整難度。</p></details>
         <details><summary>需要下載或安裝嗎？</summary><p>不需要。《奧蘭德：倖存者》是網頁遊戲，用電腦或手機的瀏覽器打開就能玩。</p></details>
         <details><summary>手機可以玩嗎？</summary><p>可以。在畫面上拖曳就能移動，攻擊全自動，介面也針對手機的直向與橫向做過調整。</p></details>
         <details><summary>用無痕模式玩訪客，角色會不見嗎？</summary><p>有可能。訪客的登入資訊存在瀏覽器裡，無痕模式在關閉視窗後就會清除，清除瀏覽器資料也一樣，之後可能無法找回角色。請避免用無痕模式進行訪客遊玩，並建議在「設定」綁定 Google 帳號以保留遊戲進度。</p></details>
@@ -496,7 +526,7 @@
       <a href="privacy.html">隱私權政策</a>
       <a href="data-deletion.html">資料刪除說明</a>
     </nav>
-    <p class="fine">公開刪檔封測預計 2026/12/18（五）20:00 開放（台灣時間），遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
+    <p class="fine">七日公開刪檔封測進行中（2026/12/18 20:00～12/25 20:00，台灣時間），遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
   </div>
 </footer>
 
@@ -506,9 +536,9 @@
 
 <script src="js/config.js?v=5"></script>
 <script src="js/beta.js?v=3"></script>
-<script src="data/news.js?v=14"></script>
+<script src="data/news.js?v=15"></script>
 <script src="js/data.js?v=1"></script>
-<script src="data/features.js?v=14"></script>
+<script src="data/features.js?v=15"></script>
 <script src="js/updates.js?v=3"></script>
 <script src="js/main.js?v=5"></script>
 </body>
