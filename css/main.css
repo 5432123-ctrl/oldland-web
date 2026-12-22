@@ -183,6 +183,8 @@ button { font: inherit; color: inherit; }
 .dg-crypt .dg-boss { filter: drop-shadow(0 0 30px #5dff8a66) drop-shadow(0 8px 6px #000a); }
 .dg-castle .dg-scene { background: radial-gradient(circle at 50% 55%, #0000 10%, #0b0710e6 85%), url(../assets/ground/castle.webp) center / 520px; }
 .dg-castle .dg-boss { filter: drop-shadow(0 0 30px #ffc85a66) drop-shadow(0 8px 6px #000a); }
+.dg-forge .dg-scene { background: radial-gradient(circle at 50% 55%, #0000 10%, #060c14e6 85%), url(../assets/ground/forge.webp) center / 520px; }
+.dg-forge .dg-boss { filter: drop-shadow(0 0 30px #ff8a3a66) drop-shadow(0 8px 6px #000a); }
 .dg-more { margin: 14px 0 0; } .dg-more a { color: var(--gold-hi); font-size: 14.5px; }
 .dg-raid .dg-scene { background: radial-gradient(circle at 50% 55%, #0000 10%, #1a0708e6 85%), url(../assets/ground/grass.webp) center / 520px; }
 .dg-raid .dg-boss { filter: drop-shadow(0 0 34px #ffb02e88) drop-shadow(0 8px 6px #000a); }
