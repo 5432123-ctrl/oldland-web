@@ -25,6 +25,7 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | `404.html` | 找不到頁面 |
 | `privacy.html`、`data-deletion.html` | 隱私權政策、使用者資料刪除說明（中英雙語，`js/legal.js` 切換語言；Meta／Google 後台填的網址）。遊戲、行銷、營運的資料用法改變時要同步更新內容與「最後更新」日期 |
 | `css/main.css` | 全站樣式（899px 以下為手機版面） |
+| `assets/icons/social.svg` | 官方社群品牌圖示（Facebook、YouTube、Threads）。連結寫在首頁主視覺與每一頁的頁尾（`.social`），網址變動時要全部一起改 |
 | `css/sprites.css` | 角色動畫條的尺寸，由素材工具產生，勿手改 |
 | `js/config.js` | **遊戲網址**、即時公告開關等設定 |
 | `js/data.js` | 職業資料（新增職業在這裡加一筆） |
