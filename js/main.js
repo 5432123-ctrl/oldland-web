@@ -105,21 +105,30 @@
     const fmtItem = (s) => esc(s).replace(/^【([^】]+)】/, '<b>【$1】</b>')
     // 公告分級：major 大型改版｜update 一般更新｜fix 維護與修正（舊公告沒有 tier 就不顯示）
     const TIER = { major: '大型改版', update: '更新', fix: '維護' }
-    const tierTag = (n) => (TIER[n.tier] ? `<span class="news-tier t-${n.tier}">${TIER[n.tier]}</span>` : '')
+    const tierTag = (n) => (n.ev ? `<span class="news-tier t-event">${esc(n.ev.tag)}</span>` : TIER[n.tier] ? `<span class="news-tier t-${n.tier}">${TIER[n.tier]}</span>` : '')
     const isMajor = (n) => n.tier === 'major' || (!n.tier && /^\d+\.\d+\.0$/.test(n.v))
     const UPD = window.OL_UPD
 
+    // 官網活動（data/events.js）：轉成和遊戲公告相同的格式，依日期併入公告；同一天活動排在改版前面
+    const EV = CFG.EVENTS || {}
+    const events = () => (Array.isArray(window.OL_EVENTS) ? window.OL_EVENTS : []).filter((e) => Date.parse(e.at) <= Date.now()).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    const key = (n) => (n.ev ? n.ev.id : 'v' + n.v)
+    const verTag = (n) => (n.ev ? '' : `<span class="news-v">v${esc(n.v)}</span>`)
+    const merged = (N) => [...events().map((e) => ({ ev: e, date: e.at.slice(0, 10), title: e.title, items: e.items })), ...N].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    const headline = (n) => (n.ev ? n.title : shortTitle(n.title))
+
     function renderNews() {
-        const N = window.OL_NEWS; if (!Array.isArray(N) || !N.length) return
+        const G = window.OL_NEWS; if (!Array.isArray(G) || !G.length) return
+        const N = merged(G)
         // 主視覺的最新消息
         const ht = $('#heroNewsTitle'), hm = $('#heroNewsMeta'), hn = $('#heroNews')
-        if (ht) { ht.textContent = shortTitle(N[0].title); hm.textContent = `v${N[0].v}　${N[0].date}`; hn.href = 'news.html#v' + N[0].v }
+        if (ht) { ht.textContent = headline(N[0]); hm.textContent = `${N[0].ev ? N[0].ev.tag : 'v' + N[0].v}　${N[0].date}`; hn.href = 'news.html#' + key(N[0]) }
         // 首頁：最新三則
         const list = $('#newsList')
         if (list) list.innerHTML = N.slice(0, 3).map((n) =>
-            `<a class="news-card" href="news.html#v${esc(n.v)}">` +
-            `<div class="news-meta"><span class="news-v">v${esc(n.v)}</span>${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div>` +
-            `<h3>${esc(shortTitle(n.title))}</h3>` +
+            `<a class="news-card" href="news.html#${esc(key(n))}">` +
+            `<div class="news-meta">${verTag(n)}${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div>` +
+            `<h3>${esc(headline(n))}</h3>` +
             `<ul>${plain(n.items).slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` +
             `<span class="news-more">閱讀全文 →</span></a>`).join('')
         // 公告頁：全部
@@ -136,16 +145,16 @@
                 }
                 if (inList) html += '</ul>'
                 if (n.feature && n.tier === 'major' && UPD) html = `<p class="log-ft"><a class="btn btn-play" href="${UPD.page(n.feature)}">✦ 閱讀改版專題</a></p>` + html
-                return `<details class="log-item" id="v${esc(n.v)}"${open === 'v' + n.v || (!open && i === 0) ? ' open' : ''}>` +
-                    `<summary><div class="news-meta"><span class="news-v">v${esc(n.v)}</span>${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div><h2>${esc(shortTitle(n.title))}</h2></summary>` +
+                return `<details class="log-item" id="${esc(key(n))}"${open === key(n) || (!open && i === 0) ? ' open' : ''}>` +
+                    `<summary><div class="news-meta">${verTag(n)}${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div><h2>${esc(headline(n))}</h2></summary>` +
                     `<div class="log-body">${html}</div></details>`
             }).join('')
             const el = open && document.getElementById(open); if (el) el.scrollIntoView()
         }
-        renderMajor(N)
+        renderMajor(G)
     }
-    // 首頁的大型改版橫幅＋職業區的二轉（只用公告裡標為 major 且帶有專題的那一筆）
-    let majorId = '', advId = ''
+    // 首頁的活動輪播＋職業區的二轉
+    let advId = ''
     function renderMajor(N) {
         const box = $('#major'); if (!UPD) return
         // 職業區的二轉列：來自帶有職業資料（lines／classes）的大型改版專題，不受天數限制；副本型專題（sections）不提供二轉列
@@ -155,16 +164,75 @@
             advId = m.feature; window.OL_ADV = { F, base, page: UPD.page(m.feature) }; if (window.OL_CLS_REDRAW) window.OL_CLS_REDRAW()
         }).catch(() => adv(i + 1)) }
         adv(0)
-        const n = UPD.major(N, CFG.MAJOR_DAYS); if (!n || n.feature === majorId) return // 橫幅：最新一筆大型改版，只在 MAJOR_DAYS 天內顯示
-        majorId = n.feature
-        UPD.load(n.feature).then(({ F, base }) => {
-            if (!box) return
-            const H = F.hero || {}
-            box.innerHTML = `<a class="major-in" href="${UPD.page(n.feature)}">` +
-                `<picture><source media="(max-width: 699px)" srcset="${esc(base + (H.tall || H.small))}"><img src="${esc(base + (H.small || H.wide))}" alt="" loading="lazy" decoding="async"></picture>` +
-                `<div class="major-t"><span class="major-tag">v${esc(n.v)}・大型改版</span><strong>${esc(F.theme)}<small>${esc(F.en)}</small></strong><p>${esc(F.tagline)}</p><span class="btn btn-play">閱讀改版專題 →</span></div></a>`
-            box.hidden = false
-        }).catch(() => { majorId = '' })
+        if (!box) return
+        // 輪播＝官網活動＋遊戲的大型改版專題，依發布時間由新到舊取前幾則；先顯示活動，專題讀到後再併入
+        const max = EV.max || 3
+        const evs = events().filter((e) => !e.until || Date.parse(e.until) > Date.now()).map((e) => ({ id: e.id, t: Date.parse(e.at), e }))
+        const recent = majors.filter((m) => (Date.now() - Date.parse(m.date + 'T00:00:00+08:00')) / 864e5 <= (CFG.MAJOR_DAYS || 45)).slice(0, max)
+        const top = (list) => list.sort((a, b) => b.t - a.t).slice(0, max)
+        if (evs.length) carousel(box, top([...evs]))
+        const turn = ++majorTurn
+        Promise.all(recent.map((n) => UPD.load(n.feature).then(({ F, base }) => ({ id: n.feature, t: Date.parse(n.date + 'T00:00:00+08:00'), n, F, base })).catch(() => null)))
+            .then((ms) => { if (turn === majorTurn) carousel(box, top([...evs, ...ms.filter(Boolean)])) })
+    }
+    const playBtn = (cls) => `<a class="btn ${cls}" data-play href="#beta">立即遊玩</a>`
+    function slide(s) {
+        const v = s.e ? { href: 'news.html#' + s.e.id, img: s.e.img, tall: s.e.tall, alt: s.e.alt, tag: s.e.tag, title: s.e.title, en: s.e.en, text: s.e.tagline }
+            : { href: UPD.page(s.n.feature), img: s.base + (s.F.hero.small || s.F.hero.wide), tall: s.base + (s.F.hero.tall || s.F.hero.small), alt: s.F.theme, tag: `v${s.n.v}・大型改版`, title: s.F.theme, en: s.F.en, text: s.F.tagline, px: true }
+        const b = s.e && s.e.btn
+        const btns = !b ? `<a class="btn btn-play" href="${esc(v.href)}">${s.e ? '查看公告' : '閱讀改版專題'} →</a>`
+            : b.play ? playBtn('btn-play') + `<a class="btn btn-ghost" href="${esc(v.href)}">查看公告</a>`
+            : `<a class="btn btn-play" href="${esc(b.href)}">${esc(b.t)}</a>` + playBtn('btn-ghost')
+        return `<a class="major-img" href="${esc(v.href)}" tabindex="-1" draggable="false"><picture><source media="(max-width: 699px)" srcset="${esc(v.tall || v.img)}"><img${v.px ? ' class="px"' : ''} src="${esc(v.img)}" alt="${esc(v.alt || '')}" decoding="async" draggable="false"></picture></a>` +
+            `<div class="major-t"><span class="major-tag">${esc(v.tag)}</span><strong>${esc(v.title)}<small>${esc(v.en || '')}</small></strong><p>${esc(v.text)}</p><div class="major-btns">${btns}</div></div>`
+    }
+    // 輪播：每 5 秒換一則、循環；滑鼠移入、鍵盤操作、看不到或分頁在背景時暫停；手機左右滑動。「減少動態」的使用者不自動播放
+    let majorTurn = 0, carKeys = '', carCur = '', carTimer = 0, carGo = null
+    const carHold = { hover: false, away: false }
+    const carPlay = () => {
+        clearInterval(carTimer)
+        if (carGo && !reduced && !carHold.hover && !carHold.away && !document.hidden && !$('#major :focus-visible')) carTimer = setInterval(() => carGo(1), EV.ms || 5000)
+    }
+    function carousel(box, list) {
+        const keys = list.map((s) => s.id).join()
+        if (keys === carKeys) return
+        const first = !carKeys; carKeys = keys
+        box.hidden = !list.length
+        const many = list.length > 1
+        box.innerHTML = `<div class="major-in">${list.map((s, i) => `<article class="major-s" role="group" aria-roledescription="投影片" aria-label="${i + 1} / ${list.length}">${slide(s)}</article>`).join('')}` +
+            (many ? '<button type="button" class="major-ar prev" aria-label="上一則"></button><button type="button" class="major-ar next" aria-label="下一則"></button>' : '') + '</div>' +
+            (many ? `<div class="major-dots">${list.map((s, i) => `<button type="button" aria-label="第 ${i + 1} 則：${esc(s.e ? s.e.title : s.F.theme)}"></button>`).join('')}</div>` : '')
+        if (CFG.syncPlay) CFG.syncPlay()
+        const S = $$('.major-s', box), D = $$('.major-dots button', box)
+        let cur = Math.max(0, list.findIndex((s) => s.id === carCur))
+        const show = (i) => {
+            cur = (i + list.length) % list.length; carCur = list[cur].id
+            S.forEach((el, k) => { el.classList.toggle('on', k === cur); el.inert = k !== cur })
+            D.forEach((el, k) => (k === cur ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current')))
+        }
+        show(cur)
+        carGo = many ? (d) => show(cur + d) : null
+        const move = (i) => { show(i); carPlay() }
+        if (many) {
+            $('.prev', box).onclick = () => move(cur - 1)
+            $('.next', box).onclick = () => move(cur + 1)
+            D.forEach((el, k) => { el.onclick = () => move(k) })
+            const inn = $('.major-in', box); let x = 0, y0 = 0
+            inn.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y0 = e.touches[0].clientY; clearInterval(carTimer) }, { passive: true })
+            inn.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y0
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) move(cur + (dx < 0 ? 1 : -1)); else carPlay()
+            }, { passive: true })
+            inn.addEventListener('touchcancel', carPlay, { passive: true })
+        }
+        if (first) {
+            box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { carHold.hover = true; carPlay() } })
+            box.addEventListener('pointerleave', () => { carHold.hover = false; carPlay() })
+            box.addEventListener('focusin', carPlay); box.addEventListener('focusout', () => setTimeout(carPlay))
+            document.addEventListener('visibilitychange', carPlay)
+            if ('IntersectionObserver' in window) new IntersectionObserver((es) => { carHold.away = !es[0].isIntersecting; carPlay() }, { threshold: 0.2 }).observe(box)
+        }
+        carPlay()
     }
     renderNews()
     for (const b of $$('.log-filter button')) b.addEventListener('click', () => {

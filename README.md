@@ -32,6 +32,7 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | `js/main.js` | 導覽、職業切換、公告（含分級標籤）、大型改版橫幅、燈箱等互動 |
 | `js/updates.js` | 讀取改版專題資料（遊戲站 → 本站快照） |
 | `js/feature.js`、`css/feature.css` | 改版專題頁的排版 |
+| `data/events.js` | **官網活動與重大消息**（手動維護）：加一筆就會自動出現在首頁活動輪播、最新消息與公告頁，欄位說明在檔案開頭 |
 | `data/news.js`、`data/features.js` | 公告與改版專題的快照，由 `tools/sync-news.mjs` 從遊戲專案同步（只含已公開的） |
 | `preview/` | 預覽站（`tools/preview.mjs` 產生，只放在 main 分支給使用者驗收；開發分支不提交） |
 | `assets/` | 已壓縮的美術素材（WebP），由 `tools/build-assets.py` 產生 |
@@ -66,6 +67,13 @@ python tools/build-assets.py
 兩個工具都只讀取 `../OLDLAND-Survivors`（也可以把路徑當第一個參數傳入），不會寫入遊戲專案。
 
 **改了 CSS／JS 之後**：把 HTML 裡 `?v=1` 的編號加一，避免玩家拿到舊的快取。
+
+**新增活動（首頁輪播）**
+
+1. 圖片放 `assets/events/`：橫圖 1200×600、手機直圖 896×1000（WebP）。
+2. `data/events.js` 加一筆，並把 `index.html`、`news.html` 的 `events.js?v=` 加一。
+
+輪播依發布時間取最新三則，每 5 秒切換（`js/config.js` 的 `EVENTS`）。遊戲的大型改版（`tier: 'major'`＋`feature`）會自動加入，不用另外寫。
 
 **新增內容**
 
