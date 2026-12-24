@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8">
+<!-- 活動宣傳圖的原稿：?k=extend|pet&t=1（直圖）。橫圖 1200×600、直圖 896×1000，用瀏覽器截圖後轉成 WebP 放到 assets/events/。寵物正式美術完成後改用正式素材。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Noto+Serif+TC:wght@900&display=block"><style>
+*{box-sizing:border-box;margin:0}body{width:100vw;height:100vh;overflow:hidden;background:#07060a;position:relative;font-family:'Noto Serif TC',serif;font-weight:900}
+body::after{content:'';position:absolute;inset:14px;border:1px solid #e9c46a88;box-shadow:0 0 0 4px #0008,inset 0 0 0 4px #0006;pointer-events:none}
+.bg{position:absolute;inset:0;background:url(../../assets/hero/keyart-1920.webp) no-repeat}
+.gold{background:linear-gradient(#fff6d0,#f0c65e 48%,#a8701e 56%,#ffe79c);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a1a05) drop-shadow(0 0 18px #000)}
+.x .bg{background-size:1560px;background-position:-10px -190px}
+.x .sh{position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,#0a0508e8 82%),linear-gradient(transparent 60%,#07060acc)}
+.x .tx{position:absolute;right:44px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;text-align:center}
+.x .a{font-size:46px;letter-spacing:.14em}.x .n{font:800 190px/1 Cinzel,'Noto Serif TC';letter-spacing:-.02em}.x .b{font-size:38px;letter-spacing:.2em;padding-left:.2em}
+.x .d{margin-top:20px;padding:8px 22px;font-size:23px;letter-spacing:.06em;color:#fff4d6;background:linear-gradient(#c8323f,#6d101c);border:1px solid #f0c66a}
+.x.t .bg{background-size:1500px;background-position:-160px -30px}
+.x.t .sh{background:linear-gradient(transparent 38%,#0a0508f2 72%)}
+.x.t .tx{right:0;left:0;top:auto;bottom:52px;display:block}.x.t .n{font-size:200px}.x.t .a{font-size:54px}.x.t .d{display:inline-block;font-size:30px}
+.p{background:radial-gradient(ellipse at 50% 55%,#1c4f9c,#0a1a3c 45%,#05060f 80%)}
+.p .bg{opacity:.2;filter:blur(5px) saturate(.4);background-size:cover;background-position:100% 0;mix-blend-mode:screen}
+.p svg{position:absolute;inset:0;width:100%;height:100%}
+.p .tx{position:absolute;left:0;right:0;bottom:44px;text-align:center}.p .a{font-size:50px;letter-spacing:.12em;white-space:nowrap}
+.p.t .tx{bottom:64px}.p.t .a{font-size:58px;letter-spacing:.04em}
+</style>
+<body><div class="bg"></div><script>
+const q=new URLSearchParams(location.search),t=q.has('t');document.body.className=(q.get('k')==='pet'?'p':'x')+(t?' t':'')
+if(q.get('k')!=='pet')document.body.insertAdjacentHTML('beforeend','<div class="sh"></div><div class="tx"><div class="a gold">封測加碼</div><div class="n gold">48H</div><div class="b gold">再戰 48 小時</div><div class="d">延長至 12/27（日）20:00</div></div>')
+else{
+ const W=t?896:1200,H=t?1000:600,cx=W/2,base=t?760:448,k=t?1.42:1.08,dx=t?200:215
+ let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647
+ let sp='';for(let i=0;i<70;i++){const x=R()*W,y=R()*H*.86,s=1.5+R()*4.5;sp+=`<path d="M${x} ${y-s*2}L${x+s*.5} ${y-s*.5}L${x+s*2} ${y}L${x+s*.5} ${y+s*.5}L${x} ${y+s*2}L${x-s*.5} ${y+s*.5}L${x-s*2} ${y}L${x-s*.5} ${y-s*.5}Z" fill="#bfe0ff" opacity="${.2+R()*.65}"/>`}
+ let ray='';for(let i=0;i<18;i++){const a=i/18*6.283,b=a+.13;ray+=`<path d="M${cx} ${base-150}L${cx+1100*Math.cos(a)} ${base-150+1100*Math.sin(a)}L${cx+1100*Math.cos(b)} ${base-150+1100*Math.sin(b)}Z"/>`}
+ // 坐姿正面剪影，原點在腳底中央
+ const dog=`<path d="M52-40C96-44 118-78 104-112C100-122 88-118 90-108C94-84 76-66 48-70Z"/><path d="M-62 0C-84-2-82-30-64-46C-62-100-44-134 0-134C44-134 62-100 64-46C82-30 84-2 62 0Z"/><ellipse cx="-24" cy="-5" rx="22" ry="12"/><ellipse cx="24" cy="-5" rx="22" ry="12"/><path d="M0-268C42-268 66-242 68-206C70-166 42-132 0-132C-42-132-70-166-68-206C-66-242-42-268 0-268Z"/><path d="M-40-262C-76-274-104-240-108-196C-110-164-96-142-80-146C-62-152-60-196-48-226Z"/><path d="M40-262C76-274 104-240 108-196C110-164 96-142 80-146C62-152 60-196 48-226Z"/>`
+ const cat=`<path d="M48-14C104-8 132-46 118-92C112-114 122-128 134-138C142-146 132-158 120-150C98-136 92-112 98-86C104-58 86-42 54-46Z"/><path d="M-54 0C-74-2-72-28-58-44C-54-98-38-132 0-132C38-132 54-98 58-44C72-28 74-2 54 0Z"/><ellipse cx="-20" cy="-5" rx="19" ry="11"/><ellipse cx="20" cy="-5" rx="19" ry="11"/><path d="M0-248C46-248 76-222 76-186C76-150 44-126 0-126C-44-126-76-150-76-186C-76-222-46-248 0-248Z"/><path d="M-74-190C-80-232-78-266-70-286C-68-292-62-292-58-288C-42-274-26-260-16-246Z"/><path d="M74-190C80-232 78-266 70-286C68-292 62-292 58-288C42-274 26-260 16-246Z"/>`
+ const pet=(x,b)=>`<g transform="translate(${x} ${base}) scale(${k})"><ellipse cy="2" rx="130" ry="20" fill="#5aa8ff" opacity=".45" filter="url(#bl)"/><g fill="#050b1c" filter="url(#glow)">${b}</g><text y="-36" text-anchor="middle" font-size="76" font-family="Cinzel" font-weight="800" fill="#9fd3ff" filter="url(#tg)">?</text></g>`
+ document.body.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c1a36"/><stop offset="1" stop-color="#03060f"/></linearGradient><radialGradient id="au"><stop stop-color="#8cc8ff" stop-opacity=".85"/><stop offset=".45" stop-color="#3d8cf0" stop-opacity=".45"/><stop offset="1" stop-color="#2060c0" stop-opacity="0"/></radialGradient><radialGradient id="rf"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="rm"><circle cx="${cx}" cy="${base-150}" r="${t?620:600}" fill="url(#rf)"/></mask>
+ <filter id="bl"><feGaussianBlur stdDeviation="10"/></filter><filter id="tg" x="-1" y="-1" width="3" height="3"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#5aa8ff"/></filter>
+ <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#cfeaff"/><feComposite in2="d" operator="in" result="rim"/><feGaussianBlur in="rim" stdDeviation="5" result="g1"/><feGaussianBlur in="rim" stdDeviation="18" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <g mask="url(#rm)" fill="#7fc0ff" opacity=".22">${ray}</g><circle cx="${cx-dx}" cy="${base-150*k}" r="${270*k}" fill="url(#au)"/><circle cx="${cx+dx}" cy="${base-150*k}" r="${270*k}" fill="url(#au)"/>${sp}${pet(cx-dx,dog)}${pet(cx+dx,cat)}</svg><div class="tx"><div class="a gold">神秘萌寵・即將揭曉</div></div>`)
+}
+</script>
