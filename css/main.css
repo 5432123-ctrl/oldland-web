@@ -463,6 +463,7 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 600 12px
 .major-s.on { opacity: 1; visibility: visible; }
 .major-img, .major-s picture { display: block; width: 100%; height: 100%; }
 .major-s img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 2 / 1; }
+.major-s img:not(.px) { object-position: 100% 50%; } /* 官網宣傳圖的字在右側，較窄的畫面只裁左邊 */
 .major-s img.px { image-rendering: pixelated; }
 .major-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .major-ar { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid #e9c46a77; border-radius: 50%; background: #0b0a0fcc; cursor: pointer; transition: background .15s, border-color .15s; }
