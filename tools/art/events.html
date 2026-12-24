@@ -8,11 +8,11 @@ body::after{content:'';position:absolute;inset:14px;border:1px solid #e9c46a88;b
 .x .bg{background-size:1560px;background-position:-10px -190px}
 .x .sh{position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,#0a0508e8 82%),linear-gradient(transparent 60%,#07060acc)}
 .x .tx{position:absolute;right:44px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;text-align:center}
-.x .a{font-size:46px;letter-spacing:.14em}.x .n{font:800 190px/1 Cinzel,'Noto Serif TC';letter-spacing:-.02em}.x .b{font-size:38px;letter-spacing:.2em;padding-left:.2em}
+.x .a{font-size:46px;letter-spacing:.14em}.x .n{font-size:140px;line-height:1.12;letter-spacing:.06em;margin-right:-.06em}.x .b{font-size:38px;letter-spacing:.2em;padding-left:.2em}
 .x .d{margin-top:20px;padding:8px 22px;font-size:23px;letter-spacing:.06em;color:#fff4d6;background:linear-gradient(#c8323f,#6d101c);border:1px solid #f0c66a}
 .x.t .bg{background-size:1500px;background-position:-160px -30px}
 .x.t .sh{background:linear-gradient(transparent 38%,#0a0508f2 72%)}
-.x.t .tx{right:0;left:0;top:auto;bottom:52px;display:block}.x.t .n{font-size:200px}.x.t .a{font-size:54px}.x.t .d{display:inline-block;font-size:30px}
+.x.t .tx{right:0;left:0;top:auto;bottom:52px;display:block}.x.t .n{font-size:170px}.x.t br{display:none}.x.t .a{font-size:54px}.x.t .d{display:inline-block;font-size:30px}
 .p{background:radial-gradient(ellipse at 50% 55%,#1c4f9c,#0a1a3c 45%,#05060f 80%)}
 .p .bg{opacity:.2;filter:blur(5px) saturate(.4);background-size:cover;background-position:100% 0;mix-blend-mode:screen}
 .p svg{position:absolute;inset:0;width:100%;height:100%}
@@ -21,7 +21,7 @@ body::after{content:'';position:absolute;inset:14px;border:1px solid #e9c46a88;b
 </style>
 <body><div class="bg"></div><script>
 const q=new URLSearchParams(location.search),t=q.has('t');document.body.className=(q.get('k')==='pet'?'p':'x')+(t?' t':'')
-if(q.get('k')!=='pet')document.body.insertAdjacentHTML('beforeend','<div class="sh"></div><div class="tx"><div class="a gold">封測加碼</div><div class="n gold">48H</div><div class="b gold">再戰 48 小時</div><div class="d">延長至 12/27（日）22:00</div></div>')
+if(q.get('k')!=='pet')document.body.insertAdjacentHTML('beforeend','<div class="sh"></div><div class="tx"><div class="a gold">封測加碼</div><div class="n gold">再戰<br>兩天</div><div class="d">延長至 12/27（日）22:00</div></div>')
 else{
  const W=t?896:1200,H=t?1000:600,cx=W/2,base=t?760:448,k=t?1.42:1.08,dx=t?200:215
  let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647

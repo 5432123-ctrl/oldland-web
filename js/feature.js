@@ -29,6 +29,10 @@
         root.innerHTML = '<section class="ft-miss wrap"><h1>改版專題暫時讀不到</h1><p>這份專題可能尚未公開，或網路暫時不穩。請稍後再試，或到遊戲公告查看最新內容。</p><p><a class="btn btn-ghost" href="../news.html">查看遊戲公告</a></p></section>'
     })
 
+    // 更正說明（data/events.js 的 OL_NOTICES）
+    const nt = (window.OL_NOTICES || {})[id]
+    const notice = nt ? `<div class="wrap"><p class="notice">${esc(nt.text)}<a href="../news.html#${esc(nt.href)}">查看公告 →</a></p></div>` : ''
+
     // 副本型專題（v1.16.0〈失落的王城〉起）：F.sections＝[{ id, en, lead, media: { img | video, poster, cap }, cards: [{ img, t, d }], points: [{ t, d }] }]，章節名取 F.chapters
     function renderSections(F, u, n, H, ch) {
         const head = (S) => `<header class="ft-head reveal"><p class="ft-no">CHAPTER ${esc(ch(S.id).no)}<span>${esc(S.en)}</span></p><h2>${esc(S.t || ch(S.id).t)}</h2></header>`
@@ -44,7 +48,7 @@
   </div>
 </section>
 <nav class="ft-chap" aria-label="專題章節"><div class="wrap">${(F.chapters || []).map((c) => `<a href="#${esc(c.id)}"><b>${esc(c.no)}</b>${esc(c.t)}</a>`).join('')}</div></nav>
-<section class="ft-intro wrap reveal"><p class="ft-sum">${esc(F.summary)}</p>${(F.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+${notice}<section class="ft-intro wrap reveal"><p class="ft-sum">${esc(F.summary)}</p>${(F.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div class="wrap">${head(S)}
   ${S.lead ? `<p class="ft-lead reveal">${esc(S.lead)}</p>` : ''}
   ${media(S.media)}
@@ -98,7 +102,7 @@ ${(F.sections || []).map((S) => `<section class="ft-sec" id="${esc(S.id)}"><div 
   </div>
 </section>
 <nav class="ft-chap" aria-label="專題章節"><div class="wrap">${(F.chapters || []).map((c) => `<a href="#${esc(c.id)}"><b>${esc(c.no)}</b>${esc(c.t)}</a>`).join('')}</div></nav>
-<section class="ft-intro wrap reveal"><p class="ft-sum">${esc(F.summary)}</p>${(F.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+${notice}<section class="ft-intro wrap reveal"><p class="ft-sum">${esc(F.summary)}</p>${(F.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 
 <section class="ft-sec" id="classes">
   <div class="wrap">${head('classes', 'NINE PATHS')}

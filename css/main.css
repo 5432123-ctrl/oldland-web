@@ -454,6 +454,8 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 600 12px
 .news-tier.t-update { color: #9fd3ff; border-color: #4c7aa877; }
 .news-tier.t-event { color: #ffd9a0; border-color: #c8323f; background: #9c1f2e55; }
 .news-tier.t-fix { color: var(--muted); border-color: #5a524277; }
+.notice { margin: 16px 0; padding: 12px 16px; border: 1px solid #c8323f; border-left-width: 3px; border-radius: 6px; background: #9c1f2e2e; color: #ffe6c8; font-size: 14.5px; line-height: 1.7; }
+.notice a { margin-left: .6em; white-space: nowrap; font-weight: 700; }
 .log-ft { margin: 4px 0 14px; }
 .log-ft .btn { padding: 9px 22px; font-size: 15px; }
 .major { padding: 28px 0 18px; }

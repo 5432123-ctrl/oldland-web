@@ -110,7 +110,7 @@
     const UPD = window.OL_UPD
 
     // 官網活動（data/events.js）：轉成和遊戲公告相同的格式，依日期併入公告；同一天活動排在改版前面
-    const EV = CFG.EVENTS || {}
+    const EV = CFG.EVENTS || {}, NOTE = window.OL_NOTICES || {} // NOTE：更正說明，顯示在公告與專題最上方
     const events = () => (Array.isArray(window.OL_EVENTS) ? window.OL_EVENTS : []).filter((e) => Date.parse(e.at) <= Date.now()).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
     const key = (n) => (n.ev ? n.ev.id : 'v' + n.v)
     const verTag = (n) => (n.ev ? '' : `<span class="news-v">v${esc(n.v)}</span>`)
@@ -145,6 +145,8 @@
                 }
                 if (inList) html += '</ul>'
                 if (n.feature && n.tier === 'major' && UPD) html = `<p class="log-ft"><a class="btn btn-play" href="${UPD.page(n.feature)}">✦ 閱讀改版專題</a></p>` + html
+                const nt = n.feature && NOTE[n.feature]
+                if (nt) html = `<p class="notice">${esc(nt.text)}<a href="#${esc(nt.href)}">查看公告 →</a></p>` + html
                 return `<details class="log-item" id="${esc(key(n))}"${open === key(n) || (!open && i === 0) ? ' open' : ''}>` +
                     `<summary><div class="news-meta">${verTag(n)}${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div><h2>${esc(headline(n))}</h2></summary>` +
                     `<div class="log-body">${html}</div></details>`
@@ -167,7 +169,7 @@
         if (!box) return
         // 輪播＝官網活動＋遊戲的大型改版專題，依發布時間由新到舊取前幾則；先顯示活動，專題讀到後再併入
         const max = EV.max || 3
-        const evs = events().filter((e) => !e.until || Date.parse(e.until) > Date.now()).map((e) => ({ id: e.id, t: Date.parse(e.at), e }))
+        const evs = events().filter((e) => e.carousel !== false && (!e.until || Date.parse(e.until) > Date.now())).map((e) => ({ id: e.id, t: Date.parse(e.at), e }))
         const recent = majors.filter((m) => (Date.now() - Date.parse(m.date + 'T00:00:00+08:00')) / 864e5 <= (CFG.MAJOR_DAYS || 45)).slice(0, max)
         const top = (list) => list.sort((a, b) => b.t - a.t).slice(0, max)
         if (evs.length) carousel(box, top([...evs]))
@@ -178,7 +180,7 @@
     const playBtn = (cls) => `<a class="btn ${cls}" data-play href="#beta">立即遊玩</a>`
     function slide(s) {
         const v = s.e ? { href: 'news.html#' + s.e.id, img: s.e.img, tall: s.e.tall, alt: s.e.alt, tag: s.e.tag, title: s.e.title, en: s.e.en, text: s.e.tagline }
-            : { href: UPD.page(s.n.feature), img: s.base + (s.F.hero.small || s.F.hero.wide), tall: s.base + (s.F.hero.tall || s.F.hero.small), alt: s.F.theme, tag: `v${s.n.v}・大型改版`, title: s.F.theme, en: s.F.en, text: s.F.tagline, px: true }
+            : { href: UPD.page(s.n.feature), img: s.base + (s.F.hero.small || s.F.hero.wide), tall: s.base + (s.F.hero.tall || s.F.hero.small), alt: s.F.theme, tag: `v${s.n.v}・大型改版`, title: s.F.theme, en: s.F.en, text: s.F.tagline + ((NOTE[s.n.feature] || {}).short || ''), px: true }
         const b = s.e && s.e.btn
         const btns = !b ? `<a class="btn btn-play" href="${esc(v.href)}">${s.e ? '查看公告' : '閱讀改版專題'} →</a>`
             : b.play ? playBtn('btn-play') + `<a class="btn btn-ghost" href="${esc(v.href)}">查看公告</a>`

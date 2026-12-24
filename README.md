@@ -73,7 +73,8 @@ python tools/build-assets.py
 1. 圖片放 `assets/events/`：橫圖 1200×600、手機直圖 896×1000（WebP）。
 2. `data/events.js` 加一筆，並把 `index.html`、`news.html` 的 `events.js?v=` 加一。
 
-輪播依發布時間取最新三則，每 5 秒切換（`js/config.js` 的 `EVENTS`）。遊戲的大型改版（`tier: 'major'`＋`feature`）會自動加入，不用另外寫。
+輪播依發布時間取最新三則，每 5 秒切換（`js/config.js` 的 `EVENTS`）。遊戲公告或專題的內容有變動、但遊戲端還沒改時，用同一個檔案的 `OL_NOTICES` 在該則公告與專題頁上方加更正說明。
+遊戲的大型改版（`tier: 'major'`＋`feature`）會自動加入，不用另外寫。
 寵物宣傳圖目前是剪影示意，正式美術完成後替換 `assets/events/beta-pet*.webp`。
 
 **新增內容**
