@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OLDLAND Survivors 奧蘭德：倖存者｜九日公開刪檔封測 12/18～12/27</title>
-<meta name="description" content="《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業與九種二轉、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
+<title>OLDLAND Survivors 奧蘭德：倖存者｜預計 2026/12/31（四）12:00 正式開服</title>
+<meta name="description" content="預計正式開服：2026/12/31（四）中午 12:00。《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業與九種二轉、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="canonical" href="https://5432123-ctrl.github.io/oldland-web/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OLDLAND Survivors 奧蘭德：倖存者">
 <meta property="og:title" content="OLDLAND Survivors 奧蘭德：倖存者｜官方網站">
-<meta property="og:description" content="永久養成決定你能挑戰什麼，戰場成長決定你如何完成挑戰。免下載，打開瀏覽器就能玩。">
+<meta property="og:description" content="預計正式開服：2026/12/31（四）中午 12:00。永久養成決定你能挑戰什麼，戰場成長決定你如何完成挑戰。免下載，打開瀏覽器就能玩。">
 <meta property="og:image" content="https://5432123-ctrl.github.io/oldland-web/assets/hero/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=14">
+<link rel="stylesheet" href="css/main.css?v=15">
 <link rel="stylesheet" href="css/sprites.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -40,7 +40,7 @@
     <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="主選單">
-    <a href="#beta" class="nav-beta">公開封測</a>
+    <a href="#beta" class="nav-beta">開服倒數</a>
     <a href="#about">遊戲特色</a>
     <a href="#hunt">自動狩獵</a>
     <a href="#classes">職業</a>
@@ -50,7 +50,7 @@
     <a href="#news">最新消息</a>
     <a href="#guide">新手指南</a>
   </nav>
-  <a class="btn btn-play nav-cta" data-play href="#beta">封測預告</a>
+  <a class="btn btn-play nav-cta" data-play href="#beta">預計正式開服</a>
   <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </header>
 
@@ -69,11 +69,13 @@
 
     <div class="hero-panel hero-main">
       <h1 class="sr-only">OLDLAND Survivors 奧蘭德：倖存者</h1>
-      <p class="hero-badge"><i></i><span data-when="closed">公開刪檔封測・12/18 開放</span><span data-when="open" hidden>公開刪檔封測進行中</span></p>
-      <p class="hero-title">集結勇者<br>守住奧蘭德</p>
-      <p class="hero-sub"><span data-when="closed">九日公開刪檔封測，12/18（五）20:00 開啟。<br>集結勇者，一同守住奧蘭德。</span><span data-when="open" hidden>韓系 MMORPG 的永久養成 × 倖存者的爽快戰鬥。<br>打寶、強化、招魂、擺攤——在同一個世界裡一起變強。</span></p>
-      <a class="btn btn-play btn-xl" data-play href="#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
-      <p class="hero-note"><span data-countdown-text>距離開放　-- 天 --:--:--</span></p>
+      <p class="hero-badge"><i></i><span data-phase-show="live closing soon wait">預計正式開服</span><span data-phase-show="open" hidden>正式開服</span></p>
+      <p class="hero-title hero-date" data-phase-show="live closing soon wait"><span>12/31（四）</span><br>中午 12:00</p>
+      <p class="hero-title" data-phase-show="open" hidden>集結勇者<br>守住奧蘭德</p>
+      <div class="cd hero-cd" data-countdown data-phase-show="live closing soon" role="timer" aria-live="off" aria-label="距離預計正式開服"><div><b>0</b><span>天</span></div><div><b>00</b><span>時</span></div><div><b>00</b><span>分</span></div><div><b>00</b><span>秒</span></div></div>
+      <p class="hero-sub" data-phase-show="wait" hidden>預計開服時間已到，開服準備中，請留意官方公告。</p>
+      <a class="btn btn-play btn-xl" data-play href="#beta"><span>預計正式開服</span><small>12/31（四）12:00</small></a>
+      <p class="hero-note"><span data-phase-show="live">刪檔封測進行中，到 12/27（日）22:00</span><span data-phase-show="closing" hidden>刪檔封測收尾中</span><span data-phase-show="soon wait" hidden>刪檔封測已結束，感謝每一位冒險者</span></p>
     </div>
 
     <a class="hero-panel hero-news" id="heroNews" href="news.html">
@@ -96,31 +98,34 @@
 <section class="beta" id="beta" aria-labelledby="betaTitle">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">OPEN BETA</p>
-      <h2 id="betaTitle">九日公開刪檔封測</h2>
-      <p class="lead">2026/12/18（五）20:00 開放，加碼延長兩天，預計 12/27（日）22:00 結束。<br class="br-d">時間皆為台灣時間（UTC+8）。</p>
+      <p class="eyebrow">GRAND OPENING</p>
+      <h2 id="betaTitle">預計正式開服</h2>
+      <p class="lead launch-day">2026/12/31（四）中午 12:00<small>台灣時間（UTC+8）</small></p>
     </header>
 
     <div class="beta-main reveal">
       <div class="beta-count">
-        <p class="bc-label" data-count-label>距離公開封測開放</p>
-        <div class="cd" data-countdown role="timer" aria-live="off">
+        <p class="bc-label" data-phase-show="live closing soon">距離預計正式開服</p>
+        <p class="bc-label" data-phase-show="wait" hidden>開服準備中</p>
+        <p class="bc-label" data-phase-show="open" hidden>正式開服</p>
+        <div class="cd" data-countdown data-phase-show="live closing soon" role="timer" aria-live="off">
           <div><b>0</b><span>天</span></div><div><b>00</b><span>時</span></div><div><b>00</b><span>分</span></div><div><b>00</b><span>秒</span></div>
         </div>
-        <p class="bc-note" data-phase-show="before">倒數結束後，實際開放時間仍以官方確認為準；遊戲入口將在確認開放後啟用。</p>
-        <p class="bc-note" data-phase-show="wait" hidden>開放時間已到，遊戲入口將在官方確認後啟用，請留意此頁與遊戲公告。</p>
-        <p class="bc-note" data-phase-show="live" hidden>公開封測進行中，歡迎進入遊戲。預計結束時間以官方公告為準。</p>
-        <p class="bc-note" data-phase-show="ended" hidden>感謝參與，後續消息請留意官方公告。</p>
+        <p class="bc-note" data-phase-show="live">刪檔封測進行中，到 12/27（日）22:00 結束。還沒綁定 Google 的訪客，請在結束前完成綁定。</p>
+        <p class="bc-note" data-phase-show="closing" hidden>刪檔封測收尾中，感謝每一位參與的冒險者。</p>
+        <p class="bc-note" data-phase-show="soon" hidden>刪檔封測已結束，感謝每一位參與的冒險者。遊戲入口將在正式開服時啟用；開服時間如有調整，會在這裡公告。</p>
+        <p class="bc-note" data-phase-show="wait" hidden>預計開服時間已到，遊戲入口將在官方確認後啟用，請留意此頁與官方社群。</p>
+        <p class="bc-note" data-phase-show="open" hidden>奧蘭德的城門已經打開，歡迎進入遊戲。</p>
         <a class="btn btn-play btn-xl bc-go" data-when="open" href="https://play.oldland.tw/" target="_blank" rel="noopener" hidden><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
         <span class="bc-locked" data-when="closed"><i aria-hidden="true">🔒</i>遊戲入口尚未開放</span>
         <p class="guest-tip guest-tip-sm"><i aria-hidden="true">⚠</i><span>訪客遊玩請避免使用<b>無痕模式</b>。關閉無痕視窗或清除瀏覽器資料，可能導致無法找回角色；建議綁定 Google 帳號以保留遊戲進度。</span></p>
       </div>
 
       <dl class="beta-info">
-        <div><dt>開放時間</dt><dd>2026/12/18（五）20:00</dd></div>
-        <div><dt>預計結束</dt><dd>2026/12/27（日）22:00<small>　加碼延長兩天</small></dd></div>
-        <div><dt>測試性質</dt><dd>公開刪檔封測，資料處理方式以官方公告為準</dd></div>
-        <div><dt>遊戲入口</dt><dd><b>play.oldland.tw</b><small data-when="closed">　開放前暫不可進入</small><small data-when="open" hidden>　已開放</small></dd></div>
+        <div><dt>預計正式開服</dt><dd>2026/12/31（四）中午 12:00</dd></div>
+        <div><dt>刪檔封測</dt><dd>12/18（五）20:00～12/27（日）22:00</dd></div>
+        <div><dt>封測資料</dt><dd>封測結束後刪除，帳號與寵物獎勵資格保留</dd></div>
+        <div><dt>遊戲入口</dt><dd><b>play.oldland.tw</b><small data-when="closed">　正式開服時開放</small><small data-when="open" hidden>　已開放</small></dd></div>
       </dl>
     </div>
 
@@ -520,6 +525,7 @@
         <details><summary>訪客和 Google 登入有什麼不同？</summary><p>兩者享有完全相同的遊戲功能與權益，進度都儲存在雲端。訪客可以在「設定」綁定 Google 帳號，原有進度完整保留，之後換手機或電腦也能接著玩。</p></details>
         <details><summary>在 LINE 裡打開遊戲，可以綁定 Google 嗎？</summary><p>可以。在登入畫面或設定按「綁定 Google」，記下 4 位數驗證碼，按「用瀏覽器開啟」並在手機瀏覽器輸入驗證碼，原本的角色會跟過去，再完成 Google 綁定即可；之後請改用手機瀏覽器遊玩。</p></details>
         <details><summary>打到的裝備會不見嗎？背包滿了怎麼辦？</summary><p>每一件裝備都由伺服器保管，只有賣出、強化失敗、擺攤、倉庫與回收這些正常操作會讓裝備離開背包。背包放不下的戰利品會寄到信箱保留 48 小時，記得在期限內領取。</p></details>
+        <details><summary>什麼時候正式開服？</summary><p>預計正式開服時間是 2026/12/31（四）中午 12:00（台灣時間）。刪檔封測在 12/27（日）22:00 結束後，伺服器進入維護，到正式開服前無法進入遊戲。開服時間如有調整，會在官網公告。</p></details>
         <details><summary>公開刪檔封測的資料會保留嗎？</summary><p>本次為刪檔封測，測試期間仍可能調整怪物強度、掉落與經驗等數值。12/27 22:00 封測與聖誕節活動一起結束後，除了帳號與寵物獎勵資格，遊戲資料會全部重置；已取得的聖誕寵物與未開的寵物箱於正式開服後重新發放（需綁定 Google 帳號），詳見<a href="news.html#xmas-end">公告</a>。</p></details>
         <details><summary>封測限定寵物要怎麼領？</summary><p>參與本次公開刪檔封測並完成 Google 帳號綁定，正式開服後用同一個帳號登入，即可獲贈藍色品質寵物一隻，每個帳號限領一次。請在 12/27 22:00 前完成綁定，沒有綁定的訪客不具備資格。刪檔不影響領取資格，和聖誕寵物的重新發放分開計算。詳見<a href="news.html#beta-pet">活動辦法</a>。</p></details>
         <details><summary>遇到問題要怎麼回報？</summary><p>進入遊戲後，從信箱的「BUG 回報」就能把問題或建議直接告訴我們。</p></details>
@@ -537,8 +543,8 @@
     <span class="spr spr-swordsman" style="--s:2.6;--d:.3s"></span>
   </div>
   <h2><span data-when="closed">城門即將打開</span><span data-when="open" hidden>城門已經打開</span></h2>
-  <p><span data-when="closed">12/18（五）20:00，九日公開刪檔封測開跑。</span><span data-when="open" hidden>到中央村集結，與其他勇者一同出征。</span></p>
-  <a class="btn btn-play btn-xl" data-play href="#beta"><span>公開封測預告</span><small>12/18（五）20:00 開放</small></a>
+  <p><span data-when="closed">預計正式開服：2026/12/31（四）中午 12:00。</span><span data-when="open" hidden>到中央村集結，與其他勇者一同出征。</span></p>
+  <a class="btn btn-play btn-xl" data-play href="#beta"><span>預計正式開服</span><small>12/31（四）12:00</small></a>
 </section>
 
 </main>
@@ -550,7 +556,7 @@
       <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
     </div>
     <nav aria-label="頁尾選單">
-      <a data-play href="#beta">公開封測預告</a>
+      <a data-play href="#beta">預計正式開服</a>
       <a href="news.html">遊戲公告</a>
       <a href="#guide">新手指南</a>
       <a href="#top">回到頂端</a>
@@ -563,21 +569,21 @@
       <a href="https://www.youtube.com/@OldlandTW/shorts" target="_blank" rel="noopener" title="YouTube" aria-label="OLDLAND 官方 YouTube（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#youtube"></use></svg></a>
       <a href="https://www.threads.com/@oldlandtw" target="_blank" rel="noopener" title="Threads" aria-label="OLDLAND 官方 Threads（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#threads"></use></svg></a>
     </div>
-    <p class="fine">九日公開刪檔封測進行中（2026/12/18 20:00～12/27 22:00，台灣時間），遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
+    <p class="fine">預計正式開服：2026/12/31（四）中午 12:00。公開刪檔封測：2026/12/18 20:00～12/27 22:00（皆為台灣時間）。遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
   </div>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="遊戲畫面"><button type="button" class="lb-x" aria-label="關閉">✕</button><img alt="" id="lbImg"><p id="lbCap"></p></dialog>
 
-<a class="mobile-play btn btn-play" data-play href="#beta">封測預告</a>
+<a class="mobile-play btn btn-play" data-play href="#beta">預計正式開服</a>
 
-<script src="js/config.js?v=9"></script>
-<script src="js/beta.js?v=3"></script>
-<script src="data/news.js?v=32"></script>
-<script src="data/events.js?v=4"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/beta.js?v=4"></script>
+<script src="data/news.js?v=33"></script>
+<script src="data/events.js?v=5"></script>
 <script src="js/data.js?v=1"></script>
-<script src="data/features.js?v=32"></script>
+<script src="data/features.js?v=33"></script>
 <script src="js/updates.js?v=3"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

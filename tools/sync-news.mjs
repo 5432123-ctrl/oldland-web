@@ -22,7 +22,7 @@ if (!Array.isArray(news) || !news.length) throw new Error('讀不到 OL_NEWS')
 
 const TIERS = ['major', 'update', 'fix']
 const clean = news.map((n) => Object.assign({ v: String(n.v), date: String(n.date), title: String(n.title), items: (n.items || []).map(String) },
-    TIERS.includes(n.tier) ? { tier: n.tier } : {}, n.feature ? { feature: String(n.feature) } : {}, n.popup ? { popup: true } : {}, n.popupDays ? { popupDays: +n.popupDays } : {}))
+    TIERS.includes(n.tier) ? { tier: n.tier } : {}, n.label ? { label: String(n.label) } : {}, n.feature ? { feature: String(n.feature) } : {}, n.popup ? { popup: true } : {}, n.popupDays ? { popupDays: +n.popupDays } : {}))
 const out = '// 由 tools/sync-news.mjs 從遊戲公告同步產生，請勿手動修改。\n' +
     '// 格式與遊戲的 src/news.js 相同：{ v, date, title, items }，最新的在最前面。\n' +
     'window.OL_NEWS = ' + JSON.stringify(clean, null, 1) + '\n'

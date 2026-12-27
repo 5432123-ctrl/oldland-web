@@ -105,7 +105,7 @@
     const fmtItem = (s) => esc(s).replace(/^【([^】]+)】/, '<b>【$1】</b>')
     // 公告分級：major 大型改版｜update 一般更新｜fix 維護與修正（舊公告沒有 tier 就不顯示）
     const TIER = { major: '大型改版', update: '更新', fix: '維護' }
-    const tierTag = (n) => (n.ev ? `<span class="news-tier t-event">${esc(n.ev.tag)}</span>` : TIER[n.tier] ? `<span class="news-tier t-${n.tier}">${TIER[n.tier]}</span>` : '')
+    const tierTag = (n) => (n.ev ? `<span class="news-tier t-event">${esc(n.ev.tag)}</span>` : TIER[n.tier] ? `<span class="news-tier t-${n.tier}">${esc(n.label || TIER[n.tier])}</span>` : '')
     const isMajor = (n) => n.tier === 'major' || (!n.tier && /^\d+\.\d+\.0$/.test(n.v))
     const UPD = window.OL_UPD
 

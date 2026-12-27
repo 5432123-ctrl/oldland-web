@@ -603,3 +603,23 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 600 12px
     .foot-social { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .social a { transition: none; } .social a:hover { transform: none; } }
+
+/* 預計正式開服（2026-12-27）：主視覺的日期與倒數、開服區塊 */
+[data-phase-show][hidden], [data-when][hidden] { display: none !important; }
+.hero-badge { font-size: max(12px, .95cqw); }
+.hero-date { font-size: 2.45cqw; letter-spacing: .04em; line-height: 1.16; white-space: nowrap; }
+.hero-cd { gap: .5cqw; }
+.hero-cd div { min-width: 4.3cqw; padding: .35cqw .2cqw .3cqw; border-radius: 5px; }
+.hero-cd b { font-size: 1.75cqw; } .hero-cd span { margin-top: .2cqw; font-size: max(10px, .66cqw); }
+@media (min-width: 900px) { html:not([data-phase="open"]) .hero-main { gap: .7cqw; } html:not([data-phase="open"]) .hero-main .btn-xl { padding: .5cqw 2.4cqw; } }
+.nav-links a, .nav-cta { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1120px) { .nav-links { gap: 0; } .nav-links a { padding: 8px 6px; font-size: 13px; letter-spacing: 0; } .nav-cta { font-size: 13px; padding: 8px 12px; } }
+.launch-day { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 38px); font-weight: 900; color: var(--gold-hi); }
+.launch-day small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); }
+@media (max-width: 899px) {
+    .hero-badge { font-size: 14px; }
+    .launch-day { text-align: center; }
+    .hero-date { font-size: clamp(30px, 10vw, 46px); }
+    .hero-cd { gap: 6px; width: 100%; }
+    .hero-cd div { min-width: 0; padding: 9px 4px 7px; } .hero-cd b { font-size: 26px; } .hero-cd span { margin-top: 5px; font-size: 12px; }
+}
