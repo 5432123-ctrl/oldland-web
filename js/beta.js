@@ -14,7 +14,16 @@
     // 本機測試用：?opened=1 模擬已正式開服、?now=2026-12-28T10:00:00+08:00 模擬時間。正式網域無效。
     const L = CFG.LAUNCH || {}, OPENED = local && q.has('opened') ? q.get('opened') === '1' : !!L.OPENED
     const fake = local && q.get('now') ? Date.parse(q.get('now')) : NaN
-    const skew = isNaN(fake) ? 0 : fake - Date.now()
+    let skew = isNaN(fake) ? 0 : fake - Date.now()
+    // 時間以伺服器為準（網站回應的 Date 標頭）：訪客的電腦時鐘不準或被改過，入口與倒數還是同一刻切換。取不到就用本機時間。
+    //   這裡只影響官網畫面；能不能進遊戲由遊戲伺服器決定。
+    const syncTime = async () => {
+        if (!isNaN(fake)) return
+        try {
+            const t0 = Date.now(), r = await fetch((HOME || '') + 'robots.txt?t=' + t0, { method: 'HEAD', cache: 'no-store' }), d = Date.parse(r.headers.get('date'))
+            if (d && Date.now() - t0 < 8000) { const s = d + 500 - (t0 + Date.now()) / 2; skew = Math.abs(s) < 2000 ? 0 : s; tick() } // Date 只到秒：差 2 秒內當成準的
+        } catch (_) { }
+    }
     const now = () => Date.now() + skew
     const T1 = Date.parse(B.end), TC = Date.parse(B.close || B.end), TL = Date.parse(L.at)
 
@@ -87,6 +96,8 @@
     renderNotes()
     tick()
     setInterval(tick, 1000)
+    syncTime(); setInterval(syncTime, 600000)
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncTime() })
     // 專題頁等動態產生的入口按鈕也要同步
     if ('MutationObserver' in window) new MutationObserver((ms) => {
         if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches('[data-play]') || n.querySelector('[data-play]'))))) CFG.syncPlay()

@@ -50,8 +50,9 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 ## 正式開服（js/config.js 的 `LAUNCH`）
 
 - 預計正式開服 2026/12/31（四）中午 12:00（台灣時間）。對外一律寫「預計正式開服」。
-- 階段自動切換：封測中 → 收尾（22:00）→ 等待開服（`BETA.close` 22:30 起，遊戲入口改成開服時間）→ 時間到但還沒確認。
+- 階段自動切換：封測中 → 等待開服（`BETA.close` 12/27 22:00，和伺服器自動關服同一刻；遊戲入口改成開服時間）→ 時間到但還沒確認。
 - **倒數歸零不會自動開放。** 伺服器真的開放之後，把 `LAUNCH.OPENED` 改成 `true`，HTML 的 `config.js?v=` 加一再部署。
+- 時間以網站伺服器回應的時間為準（`js/beta.js` 的 `syncTime`），訪客改電腦時鐘不影響。
 - 改時間：`LAUNCH` 的 `at`、`day`、`short`，加上 `index.html`、`data/events.js`、各頁頁尾與 `assets/events/launch*.webp`；遊戲的 `src/launch.js` 也要同步。
 - 本機測試：`?now=2026-12-28T10:00:00%2B08:00`、`?opened=1`（只在 localhost 有效）。
 
