@@ -39,16 +39,19 @@
         $$('.reveal').forEach((el) => io.observe(el))
     } else $$('.reveal').forEach((el) => el.classList.add('in'))
 
-    // ───── 主視覺影片：非省流量、未要求減少動態時才載入（手機用較小的裁切版） ─────
+    // ───── 主視覺影片：非省流量、未要求減少動態時才載入（手機用較小的裁切版）；播不了就退回原本的主視覺圖 ─────
     const vid = $('#heroVideo')
     if (vid && !reduced && !(navigator.connection && navigator.connection.saveData)) {
-        const start = () => {
-            vid.src = matchMedia('(min-width: 900px)').matches ? 'assets/hero/login-720.mp4' : 'assets/hero/login-mobile.mp4'
-            vid.addEventListener('playing', () => vid.classList.add('on'), { once: true })
-            vid.play().catch(() => {})
-        }
+        const hero = vid.closest('.hero'), wide = matchMedia('(min-width: 900px)')
+        let dead = false
+        const fallback = () => { dead = true; vid.classList.remove('on'); hero.classList.add('no-video') }
+        const play = () => vid.play().catch((e) => { if (e.name === 'NotAllowedError') fallback() })
+        const start = () => { if (dead) return; vid.classList.remove('on'); vid.muted = true; vid.src = wide.matches ? 'assets/hero/party-720.mp4' : 'assets/hero/party-mobile.mp4'; play() }
+        vid.addEventListener('playing', () => vid.classList.add('on'))
+        vid.addEventListener('error', fallback)
+        wide.addEventListener('change', () => { if (vid.src) start() })
         if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300))
-        document.addEventListener('visibilitychange', () => { if (!vid.src) return; if (document.hidden) vid.pause(); else vid.play().catch(() => {}) })
+        document.addEventListener('visibilitychange', () => { if (!vid.src || dead) return; if (document.hidden) vid.pause(); else play() })
     }
 
     // ───── 職業 ─────
@@ -66,7 +69,7 @@
         const pick = (i, focus) => {
             i = (i + CL.length) % CL.length; if (i === cur && focus !== 'redraw') return
             cur = i; const c = CL[i]
-            $$('.cls-tab', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus() })
+            $$('.cls-tab', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus === true) b.focus() })
             box.style.setProperty('--cc', c.color)
             spr.className = 'spr cls-spr spr-' + c.id; void spr.offsetWidth; spr.classList.add('swap')
             en.textContent = c.en

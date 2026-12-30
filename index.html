@@ -24,11 +24,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/hero/keyart-mobile.webp" media="(max-width: 899px)">
-<link rel="preload" as="image" href="assets/hero/keyart-1920.webp" media="(min-width: 900px)">
+<link rel="preload" as="image" href="assets/hero/party-mobile.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="assets/hero/party-720.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
 <link rel="stylesheet" href="css/main.css?v=15">
 <link rel="stylesheet" href="css/sprites.css?v=3">
+<link rel="stylesheet" href="css/hero.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -57,15 +58,24 @@
 <main id="main">
 
 <!-- ───────────── 主視覺 ───────────── -->
-<section class="hero" id="top">
+<section class="hero no-video" id="top">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.getElementById('top').classList.remove('no-video')</script>
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width: 899px)" srcset="assets/hero/party-mobile.webp" width="800" height="600">
+      <img src="assets/hero/party-720.webp" width="1280" height="720" alt="法師、弓手、騎士與王族站在山丘上，眺望血月下的奧蘭德王城" fetchpriority="high">
+    </picture>
+    <video class="hero-video" id="heroVideo" muted autoplay loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+  </div>
   <div class="hero-stage">
     <picture class="hero-art">
       <source media="(max-width: 899px)" srcset="assets/hero/keyart-mobile.webp" width="984" height="864">
       <source media="(max-width: 1400px)" srcset="assets/hero/keyart-1280.webp" width="1280" height="720">
-      <img src="assets/hero/keyart-1920.webp" width="1920" height="1080" alt="OLDLAND Survivors 奧蘭德：倖存者——王族、騎士、弓手與法師站在奧蘭德城門前" fetchpriority="high">
+      <img src="assets/hero/keyart-1920.webp" width="1920" height="1080" alt="OLDLAND Survivors 奧蘭德：倖存者——王族、騎士、弓手與法師站在奧蘭德城門前" loading="lazy">
     </picture>
-    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <img class="hero-frame" src="assets/hero/hero-frame.webp" width="582" height="816" alt="">
+    <img class="hero-logo" src="assets/hero/hero-logo.webp" width="520" height="220" alt="OLDLAND 奧蘭德：倖存者">
 
     <div class="hero-panel hero-main">
       <h1 class="sr-only">OLDLAND Survivors 奧蘭德：倖存者</h1>
@@ -584,6 +594,6 @@
 <script src="js/data.js?v=1"></script>
 <script src="data/features.js?v=33"></script>
 <script src="js/updates.js?v=3"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
