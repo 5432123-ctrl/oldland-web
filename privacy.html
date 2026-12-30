@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=15">
+<link rel="stylesheet" href="css/legal.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -62,7 +62,7 @@
 
     <!-- ═════════════ 繁體中文 ═════════════ -->
     <article lang="zh-Hant" id="zh">
-      <p class="meta">最後更新：2026 年 12 月 15 日</p>
+      <p class="meta">版本 <span id="version">2026-12-31</span>｜最後更新：2026 年 12 月 30 日</p>
 
       <div class="toc">
         <b>目錄</b>
@@ -111,6 +111,7 @@
           <li><b>Google 登入</b>：您選擇以 Google 帳號登入時，Google 會將您的 Google 帳號識別碼與<b>電子郵件地址</b>提供給我們的帳號驗證服務（Supabase Auth），Google 也可能依其設定一併提供您的姓名與大頭貼網址，這些資料由驗證服務保存。遊戲本身只使用<b>帳號編號與電子郵件</b>；電子郵件不會公開顯示給其他玩家，只供帳號辨識、客服及管理人員處理帳號問題時使用。</li>
           <li><b>遊客（訪客）帳號</b>：不需要提供任何個人資料，系統只建立一組匿名帳號編號。遊客帳號之後可以綁定 Google 帳號。</li>
           <li><b>換瀏覽器登入</b>：當您把遊客帳號帶到另一個瀏覽器（例如從 LINE 內建瀏覽器改用一般瀏覽器）時，登入憑證會先加密再暫存在伺服器，供新瀏覽器取回，保存期間為 30 天（見第 7 節）。</li>
+          <li><b>條款同意紀錄</b>：您同意服務條款與玩家管理規章時，伺服器會記錄帳號編號、您看到的服務條款／玩家管理規章／隱私權政策版本、「已滿十五歲，未滿十八歲者已由法定代理人閱讀、瞭解並同意」的聲明，以及同意時間。用途是確認契約成立，並讓您換裝置時不必重複同意。我們不會為此蒐集您的生日、姓名、身分證件或法定代理人的個人資料。</li>
           <li>我們<b>目前沒有使用 Facebook 登入</b>或其他社群帳號登入。</li>
         </ul>
 
@@ -125,9 +126,9 @@
 
         <h3>2.4 聊天與語音</h3>
         <ul>
-          <li><b>大廳與城鎮文字聊天、角色位置</b>：為了即時顯示其他玩家，這些訊息（包含您的角色名稱）會透過<b>公開的 MQTT 訊息中繼服務</b>（EMQX、HiveMQ 提供）傳送給同場景的玩家。訊息有簽章防偽造，但<b>沒有加密</b>，理論上第三方也能接收。我們的伺服器<b>不保存聊天內容</b>。請勿在聊天中透露真實姓名、聯絡方式等個人資料。</li>
+          <li><b>大廳與城鎮文字聊天、角色位置</b>：為了即時顯示其他玩家，這些訊息（包含您的角色名稱）會透過<b>我們自行架設的訊息中繼伺服器</b>傳送給同場景的玩家，登入遊戲後才能連線。聊天是公開的，<b>其他玩家看得到，也可能截圖或保存</b>。我們的伺服器<b>不保存一般聊天內容</b>；只有玩家檢舉聊天時，被檢舉的訊息會隨檢舉紀錄保存作為證據。請勿在聊天中透露真實姓名、聯絡方式等個人資料。</li>
           <li><b>語音聊天「冒險者酒館」</b>：透過我們自行架設的語音伺服器即時轉送。<b>不錄音、不保存任何語音內容</b>；麥克風預設關閉，由您自行開啟。伺服器會記錄進入語音所需的連線識別資料、語音檢舉與禁言紀錄。各玩家的音量與靜音設定只存在您的裝置。</li>
-          <li><b>檢舉</b>：當您檢舉其他玩家的文字或語音行為時，我們會保存檢舉人、被檢舉人、原因、說明，文字檢舉另附被檢舉的訊息作為證據；證據的保存期間為檢舉處理完成後 30 天（見第 7 節）。</li>
+          <li><b>檢舉</b>：當您檢舉其他玩家的文字或語音行為時，我們會保存檢舉人、被檢舉人、原因、說明，文字檢舉另附被檢舉的訊息（一次最多 6 則）作為證據。保存期間見第 7 節。</li>
         </ul>
 
         <h3>2.5 問題回報</h3>
@@ -192,8 +193,7 @@
             <tr><td>Google（Gmail）</td><td>接收並保存轉寄來的客服郵件</td><td>您寄給客服的郵件內容、寄件地址與附件</td><td>依 Google 的服務政策，可能在 Google 位於世界各地的資料中心處理</td></tr>
             <tr><td>Google</td><td>Google 登入、官網字型</td><td>登入資訊、連線資料</td><td>依 Google 政策</td></tr>
             <tr><td>GitHub Pages</td><td>官網與遊戲網頁主機</td><td>連線資料</td><td>依 GitHub 政策</td></tr>
-            <tr><td>Hostinger（虛擬主機）</td><td>語音伺服器、加密的資料庫異地備份</td><td>語音連線資料、資料庫備份</td><td>馬來西亞（吉隆坡）</td></tr>
-            <tr><td>EMQX、HiveMQ</td><td>大廳即時訊息中繼</td><td>角色名稱、位置、聊天訊息</td><td>依各服務商</td></tr>
+            <tr><td>Hostinger（虛擬主機）</td><td>語音伺服器、大廳訊息中繼、加密的資料庫異地備份</td><td>語音連線資料；角色名稱、位置與聊天訊息（即時轉送，一般聊天不保存）；資料庫備份</td><td>馬來西亞（吉隆坡）</td></tr>
             <tr><td>Meta、YouTube、X</td><td>官方帳號發文與成效數字</td><td>官方帳號的貼文與彙總數字</td><td>依各平台政策</td></tr>
             <tr><td>Anthropic</td><td>AI 輔助營運</td><td>公開資訊與彙總統計（不含個人資料）</td><td>美國</td></tr>
             <tr><td>Telegram</td><td>傳送系統與安全警示給營運者（例如備份結果、疑似作弊等安全異常）</td><td>系統訊息；安全警示含相關玩家的角色名稱、部分帳號編號與異常摘要</td><td>依 Telegram 政策</td></tr>
@@ -208,14 +208,16 @@
         <div class="tbl"><table>
           <thead><tr><th>資料</th><th>保存期間</th></tr></thead>
           <tbody>
-            <tr><td>每日遊玩／登入日期紀錄</td><td>400 天</td></tr>
-            <tr><td>戰鬥觀測紀錄</td><td>120 天</td></tr>
-            <tr><td>一般道具異動紀錄</td><td>90 天（重要異動依營運安全需要保存）</td></tr>
-            <tr><td>團隊副本房間紀錄</td><td>14 天</td></tr>
+            <tr><td>每日登入日期紀錄</td><td>帳號存續期間；刪除帳號時一併刪除</td></tr>
+            <tr><td>每日遊玩統計、裝備異動紀錄、鑽石收支紀錄、每日資源收支</td><td>長期保存，目前沒有固定期限，用於查詢、處理爭議與防止作弊</td></tr>
+            <tr><td>戰鬥場次、自動狩獵場次與戰鬥觀測紀錄</td><td>至少 180 天，之後由系統例行清理</td></tr>
+            <tr><td>團隊副本房間紀錄</td><td>至少 180 天，之後由系統例行清理</td></tr>
             <tr><td>戰鬥暫存資料</td><td>3 天</td></tr>
             <tr><td>聊天簽章金鑰</td><td>失效後 3 天</td></tr>
-            <tr><td>檢舉附帶的訊息證據</td><td>檢舉處理完成後 30 天</td></tr>
+            <tr><td>檢舉附帶的訊息證據</td><td>檢舉處理完成滿 30 天後，在系統下次清理時刪除；處理完成前會持續保存</td></tr>
+            <tr><td>問題回報的文字與截圖</td><td>帳號存續期間，目前沒有自動刪除；刪除帳號時一併刪除，也可以來信申請刪除</td></tr>
             <tr><td>換瀏覽器登入的加密憑證</td><td>30 天</td></tr>
+            <tr><td>條款同意紀錄</td><td>帳號存續期間；刪除帳號時一併刪除</td></tr>
             <tr><td>存檔備份</td><td>每個帳號保留最近 12 份，較舊的自動覆蓋</td></tr>
             <tr><td>資料庫異地備份（加密）</td><td>每日備份保留 7 份、每週備份 4 份、改版前備份 10 份，依序輪替覆蓋</td></tr>
             <tr><td>瀏覽器內的行銷來源暫存</td><td>7 天</td></tr>
@@ -257,7 +259,8 @@
 
       <section id="zh-minors">
         <h2>11. 未成年人</h2>
-        <p>本遊戲目前未設最低年齡限制，也沒有年齡驗證機制。依中華民國民法，未滿 18 歲的未成年人使用本服務並提供個人資料，應先經法定代理人（父母或監護人）同意；未滿 7 歲者應由法定代理人代為。法定代理人可代為行使第 8 節的權利，包括要求刪除未成年人的資料。</p>
+        <p>本遊戲適用台灣《遊戲軟體分級管理辦法》輔導十五歲級（輔15級）規範，<b>未滿十五歲者不得使用本遊戲</b>。我們目前沒有年齡驗證機制，也不會為此蒐集身分證件或出生日期，請父母、監護人或其他照顧者協助兒童及少年遵守。</p>
+        <p>依中華民國民法，已滿十五歲、未滿十八歲的未成年人使用本服務並提供個人資料，應先經法定代理人（父母或監護人）同意。法定代理人可代為行使第 8 節的權利，包括要求刪除未成年人的資料。</p>
       </section>
 
       <section id="zh-changes">
@@ -278,7 +281,7 @@
 
     <!-- ═════════════ English ═════════════ -->
     <article lang="en" id="en">
-      <p class="meta">Last updated: December 15, 2026</p>
+      <p class="meta">Version 2026-12-31 | Last updated: December 30, 2026</p>
 
       <div class="toc">
         <b>Contents</b>
@@ -327,6 +330,7 @@
           <li><b>Google Sign-In</b>: if you sign in with Google, Google provides your Google account identifier and <b>email address</b> to our authentication service (Supabase Auth). Depending on your Google settings, Google may also provide your name and profile picture URL, which the authentication service stores. The game itself only uses your <b>account ID and email address</b>. Your email is never shown to other players; it is used only to identify your account, for support, and by administrators handling account issues.</li>
           <li><b>Guest accounts</b>: no personal data is required; only an anonymous account ID is created. A guest account can later be linked to Google.</li>
           <li><b>Moving to another browser</b>: when you carry a guest account to another browser (for example, from LINE's in-app browser to a regular browser), your sign-in credential is encrypted and stored temporarily on our server so the new browser can retrieve it. It is kept for 30 days (see section 7).</li>
+          <li><b>Consent record</b>: when you agree to the Terms of Service and the Player Rules, our server records your account ID, the versions of the Terms, Player Rules and Privacy Policy shown to you, your statement that you are at least 15 (and, if under 18, that your legal guardian has read, understood and agreed), and the time. We use it to confirm the agreement and so that you do not have to agree again on another device. We do not collect your date of birth, name, identity documents or your guardian's personal data for this purpose.</li>
           <li>We <b>do not currently offer Facebook Login</b> or any other social sign-in.</li>
         </ul>
 
@@ -341,9 +345,9 @@
 
         <h3>2.4 Chat and voice</h3>
         <ul>
-          <li><b>Lobby and town text chat, character positions</b>: to show other players in real time, these messages (including your character name) are relayed to players in the same area through <b>public MQTT relay services</b> operated by EMQX and HiveMQ. Messages are signed against forgery but <b>not encrypted</b>, so third parties could in principle receive them. Our servers <b>do not store chat content</b>. Please do not share your real name, contact details or other personal data in chat.</li>
+          <li><b>Lobby and town text chat, character positions</b>: to show other players in real time, these messages (including your character name) are relayed to players in the same area through <b>a message relay server we run ourselves</b>, which requires signing in to the game. Chat is public: <b>other players can see it and may take screenshots or keep copies</b>. Our servers <b>do not store ordinary chat</b>; only when a player reports a chat are the reported messages kept with the report as evidence. Please do not share your real name, contact details or other personal data in chat.</li>
           <li><b>Voice chat ("Adventurers' Tavern")</b>: relayed in real time through our own voice server. <b>We do not record or store any voice content.</b> Your microphone is off by default until you turn it on. The server records the connection identifiers needed to join, plus voice reports and mutes. Per-player volume and mute settings are stored only on your device.</li>
-          <li><b>Reports</b>: when you report another player's text or voice behaviour, we store the reporter, the reported player, the reason and your note. Text reports also include the reported messages as evidence, which is kept for 30 days after the report is closed (see section 7).</li>
+          <li><b>Reports</b>: when you report another player's text or voice behaviour, we store the reporter, the reported player, the reason and your note. Text reports also include the reported messages (up to 6 at a time) as evidence. See section 7 for how long they are kept.</li>
         </ul>
 
         <h3>2.5 Bug reports</h3>
@@ -408,8 +412,7 @@
             <tr><td>Google (Gmail)</td><td>Receiving and storing forwarded support emails</td><td>Content, sender address and attachments of emails you send to support</td><td>Per Google's service policies, may be processed in Google data centers around the world</td></tr>
             <tr><td>Google</td><td>Google Sign-In, website fonts</td><td>Sign-in information, connection data</td><td>Per Google's policy</td></tr>
             <tr><td>GitHub Pages</td><td>Hosting for the website and game</td><td>Connection data</td><td>Per GitHub's policy</td></tr>
-            <tr><td>Hostinger (VPS)</td><td>Voice server, encrypted off-site database backups</td><td>Voice connection data, database backups</td><td>Malaysia (Kuala Lumpur)</td></tr>
-            <tr><td>EMQX, HiveMQ</td><td>Real-time lobby message relay</td><td>Character names, positions, chat messages</td><td>Per each provider</td></tr>
+            <tr><td>Hostinger (VPS)</td><td>Voice server, lobby message relay, encrypted off-site database backups</td><td>Voice connection data; character names, positions and chat messages (relayed in real time; ordinary chat is not stored); database backups</td><td>Malaysia (Kuala Lumpur)</td></tr>
             <tr><td>Meta, YouTube, X</td><td>Publishing to official accounts, performance figures</td><td>Official account posts and aggregated figures</td><td>Per each platform's policy</td></tr>
             <tr><td>Anthropic</td><td>AI-assisted operations</td><td>Public information and aggregated statistics (no personal data)</td><td>United States</td></tr>
             <tr><td>Telegram</td><td>System and security alerts to the operator (e.g. backup results, suspected cheating or other security anomalies)</td><td>System messages; security alerts include the player's character name, part of the account ID and a summary of the anomaly</td><td>Per Telegram's policy</td></tr>
@@ -424,14 +427,16 @@
         <div class="tbl"><table>
           <thead><tr><th>Data</th><th>Retention</th></tr></thead>
           <tbody>
-            <tr><td>Daily play / sign-in date records</td><td>400 days</td></tr>
-            <tr><td>Battle observation records</td><td>120 days</td></tr>
-            <tr><td>Routine item transaction logs</td><td>90 days (significant transactions are kept as needed for security)</td></tr>
-            <tr><td>Raid room records</td><td>14 days</td></tr>
+            <tr><td>Daily sign-in date records</td><td>For as long as the account exists; deleted with the account</td></tr>
+            <tr><td>Daily play statistics, equipment history, diamond transactions and daily resource totals</td><td>Kept long term with no fixed period at present, for enquiries, dispute handling and anti-cheat</td></tr>
+            <tr><td>Battle sessions, auto-hunt sessions and battle observation records</td><td>At least 180 days, then removed by routine system clean-ups</td></tr>
+            <tr><td>Raid room records</td><td>At least 180 days, then removed by routine system clean-ups</td></tr>
             <tr><td>Temporary battle data</td><td>3 days</td></tr>
             <tr><td>Chat signing keys</td><td>3 days after expiry</td></tr>
-            <tr><td>Message evidence attached to reports</td><td>30 days after the report is closed</td></tr>
+            <tr><td>Message evidence attached to reports</td><td>Deleted at the next system clean-up once 30 days have passed since the report was closed; kept until then, including while the report is open</td></tr>
+            <tr><td>Bug report text and screenshots</td><td>For as long as the account exists, with no automatic deletion at present; deleted with the account, or on request by email</td></tr>
             <tr><td>Encrypted credentials for moving browsers</td><td>30 days</td></tr>
+            <tr><td>Consent records</td><td>For as long as the account exists; deleted with the account</td></tr>
             <tr><td>Save backups</td><td>The 12 most recent per account; older ones are overwritten</td></tr>
             <tr><td>Off-site database backups (encrypted)</td><td>7 daily, 4 weekly and 10 pre-release backups, overwritten on rotation</td></tr>
             <tr><td>Marketing attribution codes in your browser</td><td>7 days</td></tr>
@@ -473,7 +478,8 @@
 
       <section id="en-minors">
         <h2>11. Minors</h2>
-        <p>The game currently has no minimum age and no age verification. Under Taiwan's Civil Code, a minor under 18 should have the consent of a parent or legal guardian before using our services and providing personal data, and for a child under 7 the parent or guardian should act on the child's behalf. A parent or guardian may exercise the rights in section 8 for the minor, including requesting deletion of the minor's data.</p>
+        <p>The game is rated for ages 15 and over (輔15級) under Taiwan's Game Software Rating Management Regulations. <b>Persons under the age of 15 may not use the game.</b> We currently have no age verification and do not collect identity documents or dates of birth for this purpose, so we ask parents, guardians and other carers to help children follow this rule.</p>
+        <p>Under Taiwan's Civil Code, a minor aged 15 to 17 should have the consent of a parent or legal guardian before using our services and providing personal data. A parent or guardian may exercise the rights in section 8 for the minor, including requesting deletion of the minor's data.</p>
       </section>
 
       <section id="en-changes">
@@ -504,6 +510,8 @@
       <a data-play href="index.html#beta">預計正式開服</a>
       <a href="index.html">官網首頁</a>
       <a href="news.html">遊戲公告</a>
+      <a href="terms.html">服務條款</a>
+      <a href="rules.html">玩家管理規章</a>
       <a href="privacy.html" aria-current="page">隱私權政策</a>
       <a href="data-deletion.html">資料刪除說明</a>
     </nav>
@@ -513,13 +521,16 @@
       <a href="https://www.youtube.com/@OldlandTW/shorts" target="_blank" rel="noopener" title="YouTube" aria-label="OLDLAND 官方 YouTube（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#youtube"></use></svg></a>
       <a href="https://www.threads.com/@oldlandtw" target="_blank" rel="noopener" title="Threads" aria-label="OLDLAND 官方 Threads（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#threads"></use></svg></a>
     </div>
-    <p class="fine">預計正式開服：2026/12/31（四）中午 12:00。公開刪檔封測：2026/12/18 20:00～12/27 22:00（皆為台灣時間）。遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
+<p class="fine">本遊戲尚未上市，分級級別評定中。</p>
+    <!-- terms-note -->
+    <p class="fine">本遊戲採免費制。未滿十八歲者，須經法定代理人閱讀、瞭解並同意<a href="terms.html">遊戲服務條款</a>的所有內容後，才能使用本遊戲。</p>
+    <p class="fine"><span data-when="closed">預計正式開服：2026/12/31（四）中午 12:00。</span><span data-when="open" hidden>正式開服：2026/12/31（四）中午 12:00。</span>公開刪檔封測：2026/12/18 20:00～12/27 22:00（皆為台灣時間）。遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
   </div>
 </footer>
 
 <script src="js/config.js?v=11"></script>
 <script src="js/beta.js?v=5"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
 <script src="js/legal.js?v=1"></script>
 </body>
 </html>
