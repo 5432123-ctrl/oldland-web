@@ -25,3 +25,6 @@
     .hero-logo { left: 23.4%; top: calc(var(--nav-h) + .8vw); width: 43.5%; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .hero-media { aspect-ratio: 4 / 3; } }
+
+/* 較窄或較矮的電腦視窗：收緊右側卡片的行距，最下面一行才不會壓到金框 */
+@media (min-width: 900px) { @container (max-width: 1320px) { .hero-main { gap: .55cqw; } } @container (max-width: 1000px) { .hero-main { gap: .35cqw; } .hero-main .btn-xl { padding: .4cqw 2.4cqw; } } }
