@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/sprites.css?v=3">
 <link rel="stylesheet" href="css/hero.css?v=2">
 <link rel="stylesheet" href="css/v2.css?v=2">
+<link rel="stylesheet" href="css/ip.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="v2">
@@ -42,8 +43,9 @@
     <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="主選單">
+    <a href="anime.html" class="nav-ani">動畫連載</a>
     <a href="#about">遊戲特色</a>
-    <a href="#classes">職業</a>
+    <a href="#classes">角色</a>
     <a href="#dungeons">副本</a>
     <a href="#coop">多人合作</a>
     <a href="#trade">交易</a>
@@ -114,6 +116,24 @@
     <li><b>4<i>+</i>9</b><span><strong>四大職業・九種二轉</strong>隨時轉職，各自累積</span></li>
     <li><b>0<i>MB</i></b><span><strong>免下載</strong>電腦、手機瀏覽器直接玩</span></li>
   </ul>
+</section>
+
+<!-- ───────────── 原創動畫入口（最新一集由 data/anime.js 帶入；下面是沒有 JavaScript 時的內容） ───────────── -->
+<section class="ani" id="anime" aria-labelledby="aniTitle">
+  <div class="wrap ani-in reveal">
+    <a class="ani-thumb" id="aniThumb" href="anime.html" aria-label="觀看原創動畫《奧蘭德：創造者》">
+      <img id="aniImg" src="https://i.ytimg.com/vi/rWhugjLApS0/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <span class="ani-play" aria-hidden="true"></span>
+      <span class="ani-ep" id="aniEp">EP01</span>
+    </a>
+    <div class="ani-txt">
+      <p class="ani-tag">ORIGINAL ANIMATION<b>連載中</b></p>
+      <h2 id="aniTitle">《奧蘭德：創造者》</h2>
+      <p class="ani-latest"><em>最新一集</em><span id="aniLatest">EP01｜明天還要上班啊！</span></p>
+      <p class="ani-desc">2050 年，一名普通的上班族用 AI 做出了自己的遊戲，卻被困在自己創造的世界裡？！動畫裡的奧蘭德，就是你現在能走進去的奧蘭德。</p>
+      <p class="ani-btns"><a class="btn btn-play" href="anime.html">觀看動畫</a><a class="btn btn-ghost" href="https://www.youtube.com/@OldlandTW" target="_blank" rel="noopener">訂閱 YouTube 頻道</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ───────────── 開服資訊（id="beta" 是所有入口按鈕在開服前的落點） ───────────── -->
@@ -231,25 +251,35 @@
   </div>
 </section>
 
-<!-- ───────────── 職業 ───────────── -->
-<section class="sec sec-classes" id="classes">
+<!-- ───────────── 角色（立繪＋遊戲中的像素角色；資料在 js/data.js，立繪由 tools/build-portraits.py 產生） ───────────── -->
+<section class="sec sec-chars sec-classes" id="classes">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">CLASSES</p>
-      <h2>四大職業，九條二轉道路</h2>
-      <p class="lead">初始職業不綁定，隨時回職業公會轉職，每個職業各自累積 JOB 等級。一轉 JOB Lv.50 之後，踏上二轉。</p>
+      <p class="eyebrow">CHARACTERS</p>
+      <h2>從動畫走進遊戲的四位勇者</h2>
+      <p class="lead">動畫裡的身影，就是遊戲裡的四大職業。初始職業不綁定，隨時回職業公會轉職，每個職業各自累積 JOB 等級；一轉 JOB Lv.50 之後，踏上九條二轉道路。</p>
     </header>
-    <div class="cls reveal" id="cls">
-      <div class="cls-tabs" role="tablist" aria-label="選擇職業" id="clsTabs"></div>
-      <div class="cls-body">
-        <div class="cls-stage" id="clsStage" aria-hidden="true">
-          <div class="cls-ring"></div>
-          <span class="spr cls-spr" id="clsSpr"></span>
-          <div class="cls-en" id="clsEn"></div>
-        </div>
-        <div class="cls-info" id="clsInfo" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <div class="chr reveal" id="chr">
+    <div class="chr-bg" aria-hidden="true"><i class="chr-dots"></i><i class="chr-slash" id="chrSlash"></i><b class="chr-word" id="chrWord"></b></div>
+    <div class="chr-in">
+      <div class="chr-stage">
+        <img class="chr-img" id="chrImg" alt="" loading="lazy" decoding="async">
+        <p class="chr-vname" id="chrName" aria-hidden="true"><b id="chrV"></b><i id="chrEn"></i></p>
+        <div class="chr-game" aria-hidden="true"><span class="chr-tile"><span class="spr" id="chrSpr"></span></span><small>IN GAME<b>遊戲中的模樣</b><span>同一位角色，<br>進到遊戲就是這個樣子</span></small></div>
+      </div>
+      <div class="chr-side">
+        <p class="chr-no" aria-hidden="true"><b id="chrNo">01</b><i id="chrOf">/ 04</i></p>
+        <div class="chr-info" id="chrInfo" role="tabpanel" aria-live="polite"></div>
       </div>
     </div>
+    <div class="chr-pick">
+      <button type="button" class="chr-arrow" id="chrPrev" aria-label="上一位角色">◀</button>
+      <div role="tablist" aria-label="選擇角色" id="chrTabs" style="display:contents"></div>
+      <button type="button" class="chr-arrow" id="chrNext" aria-label="下一位角色">▶</button>
+    </div>
+  </div>
+  <div class="wrap">
     <noscript><p class="lead">騎士（前線坦克）、法師（遠程法術砲台）、弓手（遠程機動射手）、武士（近戰高速連擊）。</p></noscript>
 
     <div class="adv reveal" id="adv" hidden>
@@ -578,11 +608,11 @@
 
 <!-- ───────────── 結尾 ───────────── -->
 <section class="cta">
-  <div class="cta-art" aria-hidden="true">
-    <span class="spr spr-knight" style="--s:2.6"></span>
-    <span class="spr spr-mage" style="--s:2.6;--d:.5s"></span>
-    <span class="spr spr-archer" style="--s:2.6;--d:.9s"></span>
-    <span class="spr spr-swordsman" style="--s:2.6;--d:.3s"></span>
+  <div class="cta-cast" aria-hidden="true">
+    <img src="assets/chars/swordsman-m.webp" width="506" height="820" alt="" loading="lazy" decoding="async">
+    <img src="assets/chars/knight-m.webp" width="536" height="820" alt="" loading="lazy" decoding="async">
+    <img src="assets/chars/mage-m.webp" width="530" height="820" alt="" loading="lazy" decoding="async">
+    <img src="assets/chars/archer-m.webp" width="550" height="820" alt="" loading="lazy" decoding="async">
   </div>
   <h2><span>城門已經打開</span></h2>
   <p><span>到中央村集結，與其他勇者一同出征。完全免費。</span></p>
@@ -599,6 +629,7 @@
     </div>
     <nav aria-label="頁尾選單">
       <a data-play href="https://play.oldland.tw/" target="_blank" rel="noopener">進入遊戲</a>
+      <a href="anime.html">動畫連載</a>
       <a href="news.html">遊戲公告</a>
       <a href="guide.html">新手指南</a>
       <a href="guide.html#faq">常見問題</a>
@@ -640,10 +671,11 @@
 <script src="js/beta.js?v=6"></script>
 <script src="data/news.js?v=34"></script>
 <script src="data/events.js?v=6"></script>
-<script src="js/data.js?v=1"></script>
+<script src="js/data.js?v=2"></script>
+<script src="data/anime.js?v=1"></script>
 <script src="data/features.js?v=34"></script>
 <script src="js/updates.js?v=3"></script>
-<script src="js/main.js?v=13"></script>
+<script src="js/main.js?v=14"></script>
 <script src="js/home.js?v=1"></script>
 </body>
 </html>

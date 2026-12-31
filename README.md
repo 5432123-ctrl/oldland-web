@@ -23,6 +23,9 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 | `guide.html` | 新手指南與常見問題（第一個小時、操作、必知規則、FAQ） |
 | `news.html` | 遊戲公告（全部版本，可用 `news.html#v1.8.0` 連到指定版本） |
 | `updates/<id>.html` | 大型改版專題頁（例如 `updates/adv2.html`）：只有外框，內容由 `js/feature.js` 從遊戲的 `updates/<id>/feature.json` 讀取 |
+| `anime.html` | **原創動畫連載頁**（《奧蘭德：創造者》）：YouTube 嵌入播放器（不自動播放）、集數列表、故事、登場角色。集數寫在 `data/anime.js`，`js/anime.js` 負責切換；`anime.html#ep02` 可直接連到指定集數 |
+| `css/ip.css` | IP 改版樣式：首頁動畫入口（`#anime`）、角色展示區（`#classes`）、結尾的四人立繪、動畫連載頁 |
+| `assets/chars/` | 角色立繪（`<職業>.webp` 電腦、`-m` 手機、`-face` 選角頭像），由 `tools/build-portraits.py` 從遊戲專案的 `素材包/角色/立繪` 產生（唯讀） |
 | `404.html` | 找不到頁面 |
 | `privacy.html`、`data-deletion.html` | 隱私權政策、使用者資料刪除說明（中英雙語，`js/legal.js` 切換語言；Meta／Google 後台填的網址）。遊戲、行銷、營運的資料用法改變時要同步更新內容與「最後更新」日期 |
 | `css/main.css` | 全站樣式（899px 以下為手機版面） |
@@ -102,6 +105,14 @@ python tools/build-assets.py
 輪播依發布時間取最新三則，每 5 秒切換（`js/config.js` 的 `EVENTS`）。遊戲公告或專題的內容有變動、但遊戲端還沒改時，用同一個檔案的 `OL_NOTICES` 在該則公告與專題頁上方加更正說明。
 遊戲的大型改版（`tier: 'major'`＋`feature`）會自動加入，不用另外寫。
 寵物宣傳圖目前是剪影示意，正式美術完成後替換 `assets/events/beta-pet*.webp`。
+
+**動畫新的一集上線**
+
+`data/anime.js` 的 `episodes` 最前面加一筆（集數、標題、YouTube 影片 ID、日期、片長），再把 `index.html`、`anime.html` 的 `anime.js?v=` 加一。首頁入口與動畫頁會自動換成最新一集。
+
+**角色展示區**
+
+主視覺是立繪，像素角色只用接近遊戲內的大小（電腦 1.5 倍、手機 1 倍，`css/ip.css` 的 `.chr-game .spr`），不要再放大。換立繪或新增角色：改 `tools/build-portraits.py` 的 `CHARS` 後執行，並在 `js/data.js` 補上 `art` 尺寸。
 
 **新增內容**
 

@@ -54,10 +54,12 @@
         document.addEventListener('visibilitychange', () => { if (!vid.src || dead) return; if (document.hidden) vid.pause(); else play() })
     }
 
-    // ───── 職業 ─────
-    const CL = window.OL_CLASSES, tabs = $('#clsTabs')
+    // ───── 角色（立繪＋遊戲中的像素角色） ─────
+    const CL = window.OL_CLASSES, tabs = $('#chrTabs')
     if (CL && tabs) {
-        const info = $('#clsInfo'), spr = $('#clsSpr'), box = $('#cls'), en = $('#clsEn')
+        const info = $('#chrInfo'), spr = $('#chrSpr'), box = $('#chr'), img = $('#chrImg'), small = matchMedia('(max-width: 899px)')
+        const art = (c) => `assets/chars/${c.id}${small.matches ? '-m' : ''}.webp`
+        const again = (el) => { if (reduced || !el) return; el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap') }
         let cur = -1, timer = 0, touched = false
         // 二轉（來自已公開的改版專題 feature.json 的 lines／classes；沒有就不顯示）
         const advRow = (c) => {
@@ -65,15 +67,23 @@
             const L = A.F.lines.find((l) => l.id === c.id); if (!L) return ''
             return `<div class="cls-adv"><em>二轉</em>${L.classes.filter((k) => A.F.classes[k]).map((k) => { const a = A.F.classes[k]; return `<a href="${A.page}#c-${k}" style="--ac:${esc(a.c)}"><b>${esc(a.t)}</b><small>${esc(a.role)}</small></a>` }).join('')}</div>`
         }
-        tabs.innerHTML = CL.map((c, i) => `<button class="cls-tab" role="tab" id="clsTab${i}" aria-controls="clsInfo" aria-selected="false" tabindex="-1" style="--cc:${c.color}" data-i="${i}"><b>${esc(c.name)}</b><small>${esc(c.en)}</small></button>`).join('')
+        tabs.innerHTML = CL.map((c, i) => `<button type="button" class="chr-tab" role="tab" id="chrTab${i}" aria-controls="chrInfo" aria-selected="false" tabindex="-1" style="--cc:${c.color}" data-i="${i}" aria-label="${esc(c.name)}"><img src="assets/chars/${c.id}-face.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span>${esc(c.name)}</span></button>`).join('')
+        $('#chrOf').textContent = '/ ' + String(CL.length).padStart(2, '0')
+        const show = (c) => { img.src = art(c); img.width = c.art.w; img.height = c.art.h; img.alt = `${c.name}的角色立繪`; again(img) }
         const pick = (i, focus) => {
-            i = (i + CL.length) % CL.length; if (i === cur && focus !== 'redraw') return
-            cur = i; const c = CL[i]
-            $$('.cls-tab', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus === true) b.focus() })
-            box.style.setProperty('--cc', c.color)
-            spr.className = 'spr cls-spr spr-' + c.id; void spr.offsetWidth; spr.classList.add('swap')
-            en.textContent = c.en
-            info.setAttribute('aria-labelledby', 'clsTab' + i)
+            i = (i + CL.length) % CL.length; const redraw = focus === 'redraw'; if (i === cur && !redraw) return
+            const first = cur < 0; cur = i; const c = CL[i]
+            $$('.chr-tab', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus === true) b.focus() })
+            if (!redraw) {
+                box.style.setProperty('--cc', c.color)
+                spr.className = 'spr spr-' + c.id
+                $('#chrV').textContent = c.name; $('#chrEn').textContent = c.en; $('#chrWord').textContent = c.en; $('#chrNo').textContent = String(i + 1).padStart(2, '0')
+                // 第一張交給瀏覽器延後載入（捲到附近才抓）；之後切換先把圖抓完再換，避免閃一下空白
+                if (first) show(c)
+                else { const pre = new Image(); pre.src = art(c); (pre.decode ? pre.decode().catch(() => {}) : Promise.resolve()).then(() => { if (cur === i) show(c) }) }
+                again($('#chrSlash')); again($('#chrName')); again(info)
+            }
+            info.setAttribute('aria-labelledby', 'chrTab' + i)
             info.innerHTML =
                 `<span class="cls-role">${esc(c.role)}</span>` +
                 `<h3>${esc(c.name)}<span class="cls-diff">上手難度 <i>${'★'.repeat(c.diff)}${'☆'.repeat(3 - c.diff)}</i></span></h3>` +
@@ -85,20 +95,37 @@
         }
         window.OL_CLS_REDRAW = () => pick(cur, 'redraw')
         const stop = () => { touched = true; clearInterval(timer) }
-        tabs.addEventListener('click', (e) => { const b = e.target.closest('.cls-tab'); if (b) { stop(); pick(+b.dataset.i) } })
+        tabs.addEventListener('click', (e) => { const b = e.target.closest('.chr-tab'); if (b) { stop(); pick(+b.dataset.i) } })
         tabs.addEventListener('keydown', (e) => {
             const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
             if (d) { e.preventDefault(); stop(); pick(cur + d, true) }
         })
-        pick(0)
+        $('#chrPrev').addEventListener('click', () => { stop(); pick(cur - 1) })
+        $('#chrNext').addEventListener('click', () => { stop(); pick(cur + 1) })
+        // 手機：在立繪上左右滑動換角色
+        let sx = null
+        const stage = $('.chr-stage', box)
+        stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX }, { passive: true })
+        stage.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { stop(); pick(cur + (dx < 0 ? 1 : -1)) } }, { passive: true })
+        const want = CL.findIndex((c) => c.id === new URLSearchParams(location.search).get('c'))
+        pick(want < 0 ? 0 : want); if (want >= 0) touched = true
         // 還沒操作過時自動輪播（只在看得到的時候）
         if (!reduced && 'IntersectionObserver' in window) {
             new IntersectionObserver((es) => {
                 clearInterval(timer)
-                if (es[0].isIntersecting && !touched) timer = setInterval(() => pick(cur + 1), 6000)
+                if (es[0].isIntersecting && !touched) timer = setInterval(() => pick(cur + 1), 7000)
             }, { threshold: 0.3 }).observe(box)
             box.addEventListener('pointerenter', () => clearInterval(timer))
         }
+    }
+
+    // ───── 首頁：原創動畫入口帶入最新一集 ─────
+    const AN = window.OL_ANIME, aniEp = $('#aniEp')
+    if (AN && AN.episodes && AN.episodes[0] && aniEp) {
+        const e = AN.episodes[0], no = 'EP' + String(e.ep).padStart(2, '0')
+        aniEp.textContent = no; $('#aniLatest').textContent = `${no}｜${e.title}`
+        $('#aniImg').src = `https://i.ytimg.com/vi/${encodeURIComponent(e.yt)}/maxresdefault.jpg`
+        $('#aniTitle').textContent = `《${AN.series}》`
     }
 
     // ───── 公告 ─────
