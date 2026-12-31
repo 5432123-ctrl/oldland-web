@@ -19,12 +19,16 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 
 | 路徑 | 內容 |
 | --- | --- |
-| `index.html` | 首頁：主視覺、特色、職業、副本、養成、世界、最新消息、新手指南 |
+| `index.html` | 首頁（v2.0.0 改版）：主視覺、三項承諾、開服資訊、特色、五分鐘戰鬥、自動狩獵、職業與二轉、副本、多人合作、交易、養成、村莊、**開放進度**（已開放／1/4 開始／尚未開放／未來展望）、最新消息、開始遊玩 |
+| `guide.html` | 新手指南與常見問題（第一個小時、操作、必知規則、FAQ） |
 | `news.html` | 遊戲公告（全部版本，可用 `news.html#v1.8.0` 連到指定版本） |
 | `updates/<id>.html` | 大型改版專題頁（例如 `updates/adv2.html`）：只有外框，內容由 `js/feature.js` 從遊戲的 `updates/<id>/feature.json` 讀取 |
 | `404.html` | 找不到頁面 |
 | `privacy.html`、`data-deletion.html` | 隱私權政策、使用者資料刪除說明（中英雙語，`js/legal.js` 切換語言；Meta／Google 後台填的網址）。遊戲、行銷、營運的資料用法改變時要同步更新內容與「最後更新」日期 |
 | `css/main.css` | 全站樣式（899px 以下為手機版面） |
+| `css/v2.css` | v2.0.0 改版新增的區塊樣式（首頁與 `guide.html`，疊在 `main.css` 之上） |
+| `js/home.js` | 首頁互動：圖片／影片燈箱（`data-zoom`、`data-video`，影片直接讀遊戲站的 `updates/*/media`，不另存一份）、章節分頁、二轉影片牆 |
+| `assets/v2/` | 改版用的實機畫面（取自遊戲已公開的改版專題素材，不含測試帳號名稱） |
 | `assets/icons/social.svg` | 官方社群品牌圖示（Facebook、YouTube、Threads）。連結寫在首頁主視覺與每一頁的頁尾（`.social`），網址變動時要全部一起改 |
 | `css/sprites.css` | 角色動畫條的尺寸，由素材工具產生，勿手改 |
 | `js/config.js` | **遊戲網址**、即時公告開關等設定 |
@@ -52,9 +56,22 @@ node server.mjs        # 或 npm start，然後開 http://localhost:5280
 - 預計正式開服 2026/12/31（四）中午 12:00（台灣時間）。對外一律寫「預計正式開服」。
 - 階段自動切換：封測中 → 等待開服（`BETA.close` 12/27 22:00，和伺服器自動關服同一刻；遊戲入口改成開服時間）→ 時間到但還沒確認。
 - **倒數歸零不會自動開放。** 伺服器真的開放之後，把 `LAUNCH.OPENED` 改成 `true`，HTML 的 `config.js?v=` 加一再部署。
+- 開服公告可以先同步進 `data/news.js`：`OPENED` 為 `false` 時，`js/main.js` 不顯示開服當天（含）之後的公告，不會提前露出。
+- 與工程線 `launch-2.0.0` 的整合方式與開服當下的步驟：`docs/collab/2026-12-30-官網v2與開服切換整合.md`。
 - 時間以網站伺服器回應的時間為準（`js/beta.js` 的 `syncTime`），訪客改電腦時鐘不影響。
 - 改時間：`LAUNCH` 的 `at`、`day`、`short`，加上 `index.html`、`data/events.js`、各頁頁尾與 `assets/events/launch*.webp`；遊戲的 `src/launch.js` 也要同步。
 - 本機測試：`?now=2026-12-28T10:00:00%2B08:00`、`?opened=1`（只在 localhost 有效）。
+
+## 遊戲分級標示（輔15級）
+
+- 級別、情節、警語只改 `tools/rating.mjs` 的 `RATING`，再執行 `node tools/rating.mjs` 寫入所有頁面；`--check` 檢查各頁是否一致。HTML 裡 `<!-- rating:… -->` 之間的內容不要手改。
+- 標識 `assets/rating/tw-rating-15.png` 裁自數位產業署的官方圖檔，不可改色、變形或加效果；顯示不得小於 45×45（本站一律 60 以上）。情節名稱以官方評量結果為準。
+
+## 開放進度的寫法（首頁 `#roadmap`、`guide.html`）
+
+- 只有**正式服已開放**的功能可以寫成現在式。有明確日期的寫日期（每週活躍任務 2027/1/4 開始）；重新調整中的寫「尚未開放」（世界首領、真人 PVP）；只有方向的放「未來展望」，不寫日期、不寫成已上線。
+- 功能開放後，把該項從「尚未開放／未來展望」搬到「已開放」，`guide.html` 的常見問題一起改。
+- 開服當下**只需要**把 `LAUNCH.OPENED` 改成 `true`：首頁與指南頁的開服前／開服後文案都已經寫好（`data-when`、`data-phase-show`、`data-play`）。
 
 ## 日常維護
 
@@ -123,3 +140,11 @@ python tools/build-assets.py
 ## 目前不包含
 
 付費儲值、會員系統、後端服務。官網本身不蒐集任何使用者資料（無 Cookie、無分析工具）；遊戲與行銷工具的資料處理見 `privacy.html`。
+
+## 服務條款與玩家管理規章
+
+- `terms.html`、`rules.html` 依《網路連線遊戲服務定型化契約應記載及不得記載事項》撰寫，兩份要一起改。限制遊戲每次最長 7 日、變更要公告並通知，這些是法定上限，不可自行放寬。
+- 待確認欄位用 `<mark class="tbc">〔待確認：…〕</mark>`。**發布前執行 `node tools/legal-check.mjs`，沒通過不能發布。**
+- 頁尾的條款連結與法定代理人說明每頁都要有（同一支工具檢查）。
+- 版本：`terms.html`、`rules.html`、`privacy.html` 的 `id="version"` 要和遊戲伺服器設定 `game_config.terms`（工程線 `supabase/launch/cfg-t.sql`）一致，玩家的同意紀錄存的就是這個版本。開服日調整時三頁、生效日期、伺服器設定一起改。
+- 條款先行發布（不等開服）：`node tools/early-legal.mjs <main 的工作資料夾>`，只放四份文件與頁尾連結，不動開服狀態；檢查沒過會停止。之後合併翻新版要用 `git merge -X theirs redesign-2.0.0`（一般合併會衝突），合併後刪掉 `css/legal.css`。

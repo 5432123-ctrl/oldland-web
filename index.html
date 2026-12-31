@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OLDLAND Survivors 奧蘭德：倖存者｜預計 2026/12/31（四）12:00 正式開服</title>
-<meta name="description" content="預計正式開服：2026/12/31（四）中午 12:00。《奧蘭德：倖存者》是結合韓系 MMORPG 永久養成與倖存者戰鬥的多人線上 RPG。四大職業與九種二轉、裝備強化與覺醒、招魂、玩家市集、即時觀戰——免下載，打開瀏覽器就能玩，電腦與手機皆可遊玩。">
+<title>OLDLAND Survivors 奧蘭德：倖存者｜完全免費的多人線上 RPG・官方網站</title>
+<meta name="description" content="《奧蘭德：倖存者》是完全免費的多人線上 RPG：沒有商城、沒有月卡，自動狩獵不限時。四大職業與九種二轉、四章副本與四人團本、裝備強化與招魂、玩家即時交易與擺攤——免下載，電腦與手機打開瀏覽器就能玩。">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="canonical" href="https://5432123-ctrl.github.io/oldland-web/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OLDLAND Survivors 奧蘭德：倖存者">
 <meta property="og:title" content="OLDLAND Survivors 奧蘭德：倖存者｜官方網站">
-<meta property="og:description" content="預計正式開服：2026/12/31（四）中午 12:00。永久養成決定你能挑戰什麼，戰場成長決定你如何完成挑戰。免下載，打開瀏覽器就能玩。">
+<meta property="og:description" content="完全免費、沒有商城、自動狩獵不限時。免下載，電腦與手機打開瀏覽器就能玩。">
 <meta property="og:image" content="https://5432123-ctrl.github.io/oldland-web/assets/hero/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,12 +27,13 @@
 <link rel="preload" as="image" href="assets/hero/party-mobile.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="assets/hero/party-720.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap">
-<link rel="stylesheet" href="css/main.css?v=15">
+<link rel="stylesheet" href="css/main.css?v=17">
 <link rel="stylesheet" href="css/sprites.css?v=3">
 <link rel="stylesheet" href="css/hero.css?v=1">
+<link rel="stylesheet" href="css/v2.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="v2">
 <a class="skip" href="#main">跳到主要內容</a>
 
 <header class="nav" id="nav">
@@ -41,23 +42,23 @@
     <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
   </a>
   <nav class="nav-links" id="navLinks" aria-label="主選單">
-    <a href="#beta" class="nav-beta">開服倒數</a>
     <a href="#about">遊戲特色</a>
-    <a href="#hunt">自動狩獵</a>
     <a href="#classes">職業</a>
     <a href="#dungeons">副本</a>
+    <a href="#coop">多人合作</a>
+    <a href="#trade">交易</a>
     <a href="#growth">養成</a>
-    <a href="#world">世界</a>
+    <a href="#roadmap">開放進度</a>
     <a href="#news">最新消息</a>
-    <a href="#guide">新手指南</a>
+    <a href="guide.html">新手指南</a>
   </nav>
-  <a class="btn btn-play nav-cta" data-play href="#beta">預計正式開服</a>
+  <a class="btn btn-play nav-cta" data-play href="https://play.oldland.tw/" target="_blank" rel="noopener">立即遊玩</a>
   <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </header>
 
 <main id="main">
 
-<!-- ───────────── 主視覺 ───────────── -->
+<!-- ───────────── 主視覺（開服狀態由 js/config.js 的 LAUNCH.OPENED 控制，這裡不必改） ───────────── -->
 <section class="hero no-video" id="top">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.getElementById('top').classList.remove('no-video')</script>
   <div class="hero-bg" aria-hidden="true"></div>
@@ -78,15 +79,16 @@
     <img class="hero-logo" src="assets/hero/hero-logo.webp" width="520" height="220" alt="OLDLAND 奧蘭德：倖存者">
 
     <div class="hero-panel hero-main">
-      <h1 class="sr-only">OLDLAND Survivors 奧蘭德：倖存者</h1>
-      <p class="hero-badge"><i></i><span data-phase-show="live closing soon wait">預計正式開服</span><span data-phase-show="open" hidden>正式開服</span></p>
-      <p class="hero-title hero-date" data-phase-show="live closing soon wait"><span>12/31（四）</span><br>中午 12:00</p>
-      <p class="hero-title" data-phase-show="open" hidden>集結勇者<br>守住奧蘭德</p>
-      <div class="cd hero-cd" data-countdown data-phase-show="live closing soon" role="timer" aria-live="off" aria-label="距離預計正式開服"><div><b>0</b><span>天</span></div><div><b>00</b><span>時</span></div><div><b>00</b><span>分</span></div><div><b>00</b><span>秒</span></div></div>
-      <p class="hero-sub" data-phase-show="wait" hidden>預計開服時間已到，開服準備中，請留意官方公告。</p>
-      <a class="btn btn-play btn-xl" data-play href="#beta"><span>預計正式開服</span><small>12/31（四）12:00</small></a>
-      <p class="hero-note"><span data-phase-show="live">刪檔封測進行中，到 12/27（日）22:00</span><span data-phase-show="closing" hidden>刪檔封測收尾中</span><span data-phase-show="soon wait" hidden>刪檔封測已結束，感謝每一位冒險者</span></p>
+      <h1 class="sr-only">OLDLAND Survivors 奧蘭德：倖存者——完全免費的多人線上 RPG</h1>
+      <p class="hero-badge"><i></i><span>正式營運中・不刪檔</span></p>
+      <p class="hero-title">集結勇者<br>守住奧蘭德</p>
+      <p class="hero-sub">打寶、強化、組隊、交易——<br>在同一個世界裡一起變強。</p>
+      <a class="btn btn-play btn-xl" data-play href="https://play.oldland.tw/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+      <p class="hero-free">完全免費<i></i>沒有商城<i></i>自動狩獵不限時</p>
     </div>
+<!-- rating:entry -->
+<div class="rating-s" role="note" aria-label="遊戲分級"><img src="assets/rating/tw-rating-15.png" width="72" height="72" alt="遊戲軟體分級：輔15級"><p><b>輔15級</b>涉及暴力、恐怖、牌類及益智娛樂情節<br>請注意使用時間，避免沉迷</p></div>
+<!-- /rating -->
 
     <a class="hero-panel hero-news" id="heroNews" href="news.html">
       <span class="hn-tag">最新消息</span>
@@ -104,112 +106,128 @@
   <a class="hero-scroll" href="#about" aria-label="往下看更多"><span></span></a>
 </section>
 
-<!-- ───────────── 公開刪檔封測（狀態與活動由 js/config.js 控制） ───────────── -->
-<section class="beta" id="beta" aria-labelledby="betaTitle">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="eyebrow">GRAND OPENING</p>
-      <h2 id="betaTitle">預計正式開服</h2>
-      <p class="lead launch-day">2026/12/31（四）中午 12:00<small>台灣時間（UTC+8）</small></p>
-    </header>
-
-    <div class="beta-main reveal">
-      <div class="beta-count">
-        <p class="bc-label" data-phase-show="live closing soon">距離預計正式開服</p>
-        <p class="bc-label" data-phase-show="wait" hidden>開服準備中</p>
-        <p class="bc-label" data-phase-show="open" hidden>正式開服</p>
-        <div class="cd" data-countdown data-phase-show="live closing soon" role="timer" aria-live="off">
-          <div><b>0</b><span>天</span></div><div><b>00</b><span>時</span></div><div><b>00</b><span>分</span></div><div><b>00</b><span>秒</span></div>
-        </div>
-        <p class="bc-note" data-phase-show="live">刪檔封測進行中，到 12/27（日）22:00 結束。還沒綁定 Google 的訪客，請在結束前完成綁定。</p>
-        <p class="bc-note" data-phase-show="closing" hidden>刪檔封測收尾中，感謝每一位參與的冒險者。</p>
-        <p class="bc-note" data-phase-show="soon" hidden>刪檔封測已結束，感謝每一位參與的冒險者。遊戲入口將在正式開服時啟用；開服時間如有調整，會在這裡公告。</p>
-        <p class="bc-note" data-phase-show="wait" hidden>預計開服時間已到，遊戲入口將在官方確認後啟用，請留意此頁與官方社群。</p>
-        <p class="bc-note" data-phase-show="open" hidden>奧蘭德的城門已經打開，歡迎進入遊戲。</p>
-        <a class="btn btn-play btn-xl bc-go" data-when="open" href="https://play.oldland.tw/" target="_blank" rel="noopener" hidden><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
-        <span class="bc-locked" data-when="closed"><i aria-hidden="true">🔒</i>遊戲入口尚未開放</span>
-        <p class="guest-tip guest-tip-sm"><i aria-hidden="true">⚠</i><span>訪客遊玩請避免使用<b>無痕模式</b>。關閉無痕視窗或清除瀏覽器資料，可能導致無法找回角色；建議綁定 Google 帳號以保留遊戲進度。</span></p>
-      </div>
-
-      <dl class="beta-info">
-        <div><dt>預計正式開服</dt><dd>2026/12/31（四）中午 12:00</dd></div>
-        <div><dt>刪檔封測</dt><dd>12/18（五）20:00～12/27（日）22:00</dd></div>
-        <div><dt>封測資料</dt><dd>封測結束後刪除，帳號與寵物獎勵資格保留</dd></div>
-        <div><dt>遊戲入口</dt><dd><b>play.oldland.tw</b><small data-when="closed">　正式開服時開放</small><small data-when="open" hidden>　已開放</small></dd></div>
-      </dl>
-    </div>
-
-    <ul class="beta-notes reveal" id="betaNotes"></ul>
-  </div>
-</section>
-
-<!-- ───────────── 活動輪播（內容自動來自 data/events.js 與遊戲公告的大型改版，不必改這裡） ───────────── -->
-<section class="major wrap" id="major" aria-roledescription="輪播" aria-label="最新活動與重大消息" hidden></section>
-
-<!-- ───────────── 數字 ───────────── -->
-<section class="facts" aria-label="遊戲規模">
+<!-- ───────────── 三個承諾 ───────────── -->
+<section class="pledge" aria-label="奧蘭德的三個承諾">
   <ul>
-    <li><b>4<i>+</i>9</b><span>大職業與二轉<br>隨時轉職</span></li>
-    <li><b>70</b><span>JOB 等級<br>一轉＋二轉技能樹</span></li>
-    <li><b>4<i>×</i>3</b><span>章節副本<br>三種難度</span></li>
-    <li><b>+15</b><span>裝備強化<br>三階覺醒</span></li>
-    <li><b>27</b><span>種魂魄<br>收服與融合</span></li>
-    <li><b>2–4</b><span>人團隊討伐<br>每週挑戰</span></li>
+    <li><b>0<i>元</i></b><span><strong>完全免費</strong>沒有商城、沒有月卡</span></li>
+    <li><b>24<i>h</i></b><span><strong>自動狩獵不限時</strong>沒有每日時間限制</span></li>
+    <li><b>4<i>+</i>9</b><span><strong>四大職業・九種二轉</strong>隨時轉職，各自累積</span></li>
+    <li><b>0<i>MB</i></b><span><strong>免下載</strong>電腦、手機瀏覽器直接玩</span></li>
   </ul>
 </section>
 
-<!-- ───────────── 遊戲特色 ───────────── -->
+<!-- ───────────── 開服資訊（id="beta" 是所有入口按鈕在開服前的落點） ───────────── -->
+<section class="beta launch" id="beta" aria-labelledby="betaTitleOpen">
+  <div class="wrap">
+    <div class="launch-open reveal">
+      <div>
+        <p class="eyebrow">NOW OPEN</p>
+        <h2 id="betaTitleOpen">奧蘭德的城門已經打開</h2>
+        <p class="lead">正式不刪檔營運中。你打到的每一件裝備、練起來的每一級，從現在起都會一直留著。</p>
+      </div>
+      <a class="btn btn-play btn-xl" href="https://play.oldland.tw/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+    </div>
+
+<!-- rating:entry -->
+<div class="rating-s" role="note" aria-label="遊戲分級"><img src="assets/rating/tw-rating-15.png" width="72" height="72" alt="遊戲軟體分級：輔15級"><p><b>輔15級</b>涉及暴力、恐怖、牌類及益智娛樂情節<br>請注意使用時間，避免沉迷</p></div>
+<!-- /rating -->
+    <details class="cbt reveal">
+      <summary>參加過封測的冒險者，請看這裡</summary>
+      <ul id="betaNotes"></ul>
+    </details>
+  </div>
+</section>
+
+<!-- ───────────── 遊戲特色：承諾＋一場戰鬥 ───────────── -->
 <section class="sec" id="about">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">ABOUT THE GAME</p>
-      <h2>永久養成決定你能挑戰什麼<br>戰場成長決定你如何完成挑戰</h2>
-      <p class="lead">《奧蘭德：倖存者》把韓系 MMORPG 的角色養成、打寶與經濟，裝進一場節奏緊湊的倖存者戰鬥裡。每一次出征都會留下些什麼——經驗、裝備、金幣，還有下一次能走得更遠的自己。</p>
+      <p class="eyebrow">WHY OLDLAND</p>
+      <h2>不必儲值，也不必趕時間</h2>
+      <p class="lead">奧蘭德把韓系 MMORPG 的打寶、強化與交易，裝進一場五分鐘的倖存者戰鬥。變強的方法只有一種：出征。</p>
     </header>
-    <div class="pillars">
-      <article class="pillar reveal">
-        <div class="pillar-art"><span class="spr spr-knight" style="--s:2.4"></span><span class="spr spr-slime" style="--s:2"></span><span class="spr spr-goblin" style="--s:2;--d:.4s"></span></div>
-        <h3>一場五分鐘的生死戰</h3>
-        <p>攻擊全自動，你只需要專心走位與閃避。怪潮一波波湧來，2:30 王降臨，5:00 迎戰會自己思考的終局首領。每次升級從卡片中做選擇，讓技能長成這一場獨有的樣子。</p>
+
+    <div class="vows">
+      <article class="vow reveal">
+        <span class="vow-ico" aria-hidden="true"><img src="assets/items/coin.webp" alt="" width="64" height="64" loading="lazy"></span>
+        <h3>完全免費</h3>
+        <p>沒有商城，沒有月卡。裝備從首領身上掉，鑽石從每週活躍任務、村莊小瑪莉和玩家之間的交易來。</p>
       </article>
-      <article class="pillar reveal">
-        <div class="pillar-art"><span class="loot" style="--i:48;--s:2.2" data-q="5"></span><span class="loot" style="--i:19;--s:2.2" data-q="4"></span><span class="loot" style="--i:16;--s:2.2" data-q="3"></span><span class="loot" style="--i:12;--s:2.2" data-q="2"></span></div>
-        <h3>打到的寶物永遠是你的</h3>
-        <p>精英與首領掉落五種品質的裝備，鐵匠能把它強化到 +15 並喚醒隱藏的力量。JOB 等級、技能樹、魂魄收藏全部永久保留在雲端，換裝置登入接著玩。</p>
+      <article class="vow reveal">
+        <span class="vow-ico" aria-hidden="true"><span class="spr spr-knight" style="--s:1"></span></span>
+        <h3>自動狩獵不限時</h3>
+        <p>親手通關過的副本，就能交給角色自己打。沒有每日時間限制，想接手時動一下搖桿就行。</p>
       </article>
-      <article class="pillar reveal">
-        <div class="pillar-art"><span class="spr spr-npc-tiger" style="--s:2;--fps:7"></span><span class="prop prop-stall"></span><span class="spr spr-npc-wen" style="--s:2;--fps:7"></span></div>
-        <h3>不是一個人的冒險</h3>
-        <p>回到中央村，你會看見其他勇者來來去去。在草地上擺攤賣裝備、透過千里魔鏡即時觀看別人的王戰、打到好寶時全服都會收到廣播。</p>
+      <article class="vow reveal">
+        <span class="vow-ico" aria-hidden="true"><span class="loot" style="--i:48;--s:2" data-q="5"></span></span>
+        <h3>打到的就是你的</h3>
+        <p>正式不刪檔。裝備、等級、魂魄都存在雲端，換一台電腦或手機登入，接著玩。</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ───────────── 自動狩獵（v1.19.0） ───────────── -->
-<section class="sec sec-hunt" id="hunt">
+<!-- ───────────── 一場戰鬥 ───────────── -->
+<section class="sec sec-battle" id="battle">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">AUTO HUNT</p>
-      <h2>定好戰法，剩下的路讓劍替你走</h2>
-      <p class="lead">全新自動狩獵：角色會自己走位、閃避紅圈、選升級卡、撿戰利品，打完自動結算、再次出征。每天免費 60 分鐘，所有勇者都能使用，隨時都能親手接管。</p>
+      <p class="eyebrow">THE BATTLE</p>
+      <h2>五分鐘，一場生死戰</h2>
+      <p class="lead">攻擊全自動，你只管走位與翻滾。怪潮一波波湧來，最後迎戰會自己思考的首領。</p>
     </header>
-    <div class="hunt-grid reveal">
-      <figure class="hunt-shot">
-        <img src="https://5432123-ctrl.github.io/oldland-survivors/updates/hunt/media/battle.webp" width="1280" height="720" loading="lazy" decoding="async" alt="自動狩獵中的騎士在哥布林群裡作戰，畫面下方顯示自動狩獵狀態列，實機畫面">
-        <figcaption>實機畫面・自動狩獵中</figcaption>
-      </figure>
-      <ul class="hunt-pts">
-        <li><b>每日免費 60 分鐘</b><span>台灣時間 00:00 重置；手動出征完全不受影響</span></li>
-        <li><b>三種戰法</b><span>進攻型、均衡型、迴避型，走位和取捨完全不同</span></li>
-        <li><b>智能走位・紅圈閃避</b><span>避開怪群最密的方向；看到預警先離開，來不及就翻滾穿過</span></li>
-        <li><b>自動選卡與拾取</b><span>升級卡、討伐寶箱的強化自動選擇；寶箱、藥水、金幣自動撿</span></li>
-        <li><b>自動結算・連續出征</b><span>轉討伐寶箱、結算、回城，倒數幾秒後再次出征</span></li>
-        <li><b>隨時接手</b><span>按「接手」或直接移動，立刻改成自己操作</span></li>
-        <li><b>先通關，再自動</b><span>只有親手通關過的副本與難度才能自動狩獵</span></li>
-      </ul>
+
+    <div class="battle reveal">
+      <button type="button" class="shot shot-video" data-video="updates/castle/media/king.mp4" data-poster="assets/v2/castle-poster.webp" data-cap="實機影片・第三章終局首領「墮落之王」">
+        <img src="assets/v2/castle-king.webp" width="960" height="456" alt="墮落之王在王城大殿揮出巨大的紫色斬擊，地面畫出紅色的攻擊範圍" loading="lazy" decoding="async">
+        <span class="shot-play" aria-hidden="true"></span>
+        <span class="shot-cap">實機影片・墮落之王</span>
+      </button>
+      <ol class="beats">
+        <li><time>0:00</time><div><h3>怪潮</h3><p>踏出城門就開打。升級時三選一，同一招技能每一場都長成不同的樣子。</p></div></li>
+        <li><time>2:30</time><div><h3>首領降臨</h3><p>第一位首領現身。每一招都先在地上畫出範圍，看懂了才躲得掉。</p></div></li>
+        <li><time>5:00</time><div><h3>終局首領</h3><p>牠會觀察你的走位、防禦、拉開距離。破解牠的行為，牠就會露出破綻。</p></div></li>
+      </ol>
     </div>
-    <p class="hunt-more reveal"><a class="btn btn-ghost" href="updates/hunt.html">看自動狩獵改版專題</a></p>
+
+    <div class="tri reveal">
+      <figure class="shot" data-zoom>
+        <img src="assets/v2/hunt-card.webp" width="960" height="540" alt="升級畫面：冰凍斬、保護罩、烈火斬三張技能卡" loading="lazy" decoding="async">
+        <figcaption><b>升級選卡</b>傷害、範圍、冷卻、質變——每場的組合都不同</figcaption>
+      </figure>
+      <figure class="shot" data-zoom>
+        <img src="assets/v2/hunt-boss.webp" width="960" height="540" alt="騎士在哥布林法師的紅圈預警之間走位" loading="lazy" decoding="async">
+        <figcaption><b>看招走位</b>紅圈是預警，來不及走開就翻滾穿過去</figcaption>
+      </figure>
+      <figure class="shot" data-zoom>
+        <img src="assets/v2/forge-giant.webp" width="960" height="456" alt="熔心巨人的大範圍招式與安全區" loading="lazy" decoding="async">
+        <figcaption><b>地獄難度</b>首領更快、出招更密，靠近還會追身重擊</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 自動狩獵 ───────────── -->
+<section class="sec sec-hunt" id="hunt">
+  <div class="wrap hunt2">
+    <div class="hunt2-t reveal">
+      <p class="eyebrow">AUTO HUNT</p>
+      <h2>自動狩獵，<em>不限時</em></h2>
+      <p class="lead">定好戰法，剩下的路讓劍替你走。角色會自己走位、躲紅圈、選卡、撿寶，打完自動結算再出征。</p>
+      <ul class="chips">
+        <li>沒有每日時間限制</li>
+        <li>三種戰法</li>
+        <li>收益與手動相同</li>
+        <li>隨時接手</li>
+        <li>電腦切到背景也繼續</li>
+      </ul>
+      <p class="fine">只能自動狩獵你親手通關過的副本與難度；倒下或背包滿了會停下來。四人團本不能自動狩獵。</p>
+      <p class="hunt2-more"><a class="btn btn-ghost" href="updates/hunt.html">自動狩獵怎麼運作</a></p>
+    </div>
+    <button type="button" class="shot shot-video reveal" data-video="updates/hunt/media/hunt.mp4" data-poster="assets/v2/hunt-poster.webp" data-cap="實機影片・自動狩獵對上哥布林法師">
+      <img src="assets/v2/hunt-battle.webp" width="1280" height="720" alt="自動狩獵中的騎士在哥布林群裡作戰，畫面下方顯示自動狩獵狀態列" loading="lazy" decoding="async">
+      <span class="shot-play" aria-hidden="true"></span>
+      <span class="shot-cap">實機影片・自動狩獵中</span>
+    </button>
   </div>
 </section>
 
@@ -219,7 +237,7 @@
     <header class="sec-head reveal">
       <p class="eyebrow">CLASSES</p>
       <h2>四大職業，九條二轉道路</h2>
-      <p class="lead">每個職業都有基礎攻擊、六招技能、專屬閃避與集滿就自動施放的必殺技。初始職業不綁定——隨時到職業公會找雷恩轉職，每個職業各自累積 JOB 等級。一轉 JOB Lv.50 之後，還能踏上專屬的二轉道路。</p>
+      <p class="lead">初始職業不綁定，隨時回職業公會轉職，每個職業各自累積 JOB 等級。一轉 JOB Lv.50 之後，踏上二轉。</p>
     </header>
     <div class="cls reveal" id="cls">
       <div class="cls-tabs" role="tablist" aria-label="選擇職業" id="clsTabs"></div>
@@ -233,6 +251,12 @@
       </div>
     </div>
     <noscript><p class="lead">騎士（前線坦克）、法師（遠程法術砲台）、弓手（遠程機動射手）、武士（近戰高速連擊）。</p></noscript>
+
+    <div class="adv reveal" id="adv" hidden>
+      <h3 class="sub-h">九種二轉・必殺技實機影片<small>點一下播放</small></h3>
+      <div class="adv-grid" id="advGrid"></div>
+      <p class="center"><a class="btn btn-ghost" href="updates/adv2.html">看完整二轉專題</a></p>
+    </div>
   </div>
 </section>
 
@@ -241,139 +265,142 @@
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="eyebrow">DUNGEONS</p>
-      <h2>踏出城門，討伐正在逼近的威脅</h2>
-      <p class="lead">副本依章節解鎖，每一章都有普通、困難、地獄三種難度。難度越高，怪物越強悍，通關收益與掉落的裝備品質也越好。</p>
+      <h2>四個章節，一路打到極北</h2>
+      <p class="lead">每一章都有普通、困難、地獄三種難度，各有專屬的怪物、首領與裝備。</p>
     </header>
 
-    <article class="dg dg-goblin reveal">
-      <div class="dg-scene" aria-hidden="true">
-        <span class="spr spr-slime" style="--s:2;left:5%;bottom:12%"></span>
-        <span class="spr spr-rabbit" style="--s:2;left:15%;bottom:48%;--d:.3s"></span>
-        <span class="spr spr-goblin" style="--s:2;left:26%;bottom:5%;--d:.5s"></span>
-        <span class="spr spr-goblin-archer" style="--s:2;right:8%;bottom:50%;--d:.2s"></span>
-        <span class="spr spr-goblin-warrior" style="--s:2.2;right:4%;bottom:8%;--d:.7s"></span>
-        <span class="spr spr-goblin-king dg-boss" style="--s:2.3;--fps:7"></span>
+    <div class="chap reveal" id="chap">
+      <div class="chap-tabs" role="tablist" aria-label="選擇章節">
+        <button role="tab" aria-selected="true" aria-controls="chap0" id="chapT0"><img src="assets/v2/chap-goblin.webp" alt="" width="64" height="64"><span><small>第一章・邊境</small>哥布林之夜</span></button>
+        <button role="tab" aria-selected="false" aria-controls="chap1" id="chapT1" tabindex="-1"><img src="assets/v2/chap-crypt.webp" alt="" width="64" height="64"><span><small>第二章・地底</small>亡骨墓穴</span></button>
+        <button role="tab" aria-selected="false" aria-controls="chap2" id="chapT2" tabindex="-1"><img src="assets/v2/chap-castle.webp" alt="" width="64" height="64"><span><small>第三章・王城</small>失落的王城</span></button>
+        <button role="tab" aria-selected="false" aria-controls="chap3" id="chapT3" tabindex="-1"><img src="assets/v2/chap-forge.webp" alt="" width="64" height="64"><span><small>第四章・極北</small>凜冬熔爐</span></button>
       </div>
-      <div class="dg-text">
-        <p class="dg-chap">第一章・邊境</p>
-        <h3>哥布林之夜</h3>
-        <p>哥布林王的大軍越過了奧蘭德的邊境。撐過五分鐘的長夜，討伐終焉・哥布林霸王。</p>
-        <ul class="dg-list">
-          <li><b>首領</b>哥布林法師（2:30）→ 終焉・哥布林霸王（5:00）</li>
-          <li><b>看招</b>暴躁好戰的霸王會觀察你的位置與走位習慣，自己決定下一步；每一招都會先在地上畫出範圍</li>
-          <li><b>破綻</b>牠會防禦、會拉開距離、會想辦法回血——每一種行為都有破解的方法，破解成功就會露出破綻</li>
-        </ul>
-        <div class="diffs"><span class="diff d1">普通<small>邊境之夜</small></span><span class="diff d2">困難<small>血月之夜</small></span><span class="diff d3">地獄<small>煉獄深淵</small></span></div>
-      </div>
-    </article>
 
-    <article class="dg dg-crypt reveal">
-      <div class="dg-scene" aria-hidden="true">
-        <span class="prop prop-angel" style="left:20%;top:6%"></span>
-        <span class="prop prop-brazier" style="right:22%;top:8%"></span>
-        <span class="spr spr-skeleton" style="--s:1.6;left:14%;bottom:6%"></span>
-        <span class="spr spr-ghoul" style="--s:1.5;left:3%;bottom:44%;--d:.4s"></span>
-        <span class="spr spr-necromancer" style="--s:1.6;right:3%;bottom:42%;--d:.2s"></span>
-        <span class="spr spr-guardian" style="--s:1.7;right:10%;bottom:4%;--d:.6s"></span>
-        <span class="spr spr-lich dg-boss" style="--s:1.4;--fps:7"></span>
-      </div>
-      <div class="dg-text">
-        <p class="dg-chap">第二章・地底</p>
-        <h3>亡骨墓穴</h3>
-        <p>霸王倒下之後，邊境墓地的封印鬆動了。亡骨巫妖王在墓穴深處喚醒死者——在牠完成儀式前終結牠。</p>
-        <ul class="dg-list">
-          <li><b>首領</b>喪鐘守墓人（2:30）→ 亡骨巫妖王（5:00）</li>
-          <li><b>看招</b>冷靜陰險的施法者，擅長預判與佈置戰場：紅圈會受傷、藍圈是安全區、綠霧帶來凋零</li>
-          <li><b>破綻</b>同樣的打法用久了，牠會記住並改變戰術；聽牠說的話，往往就是下一步的線索</li>
-        </ul>
-        <div class="diffs"><span class="diff d1">普通<small>亡骨長眠</small></span><span class="diff d2">困難<small>冥火之夜</small></span><span class="diff d3">地獄<small>永夜冥府</small></span></div>
-      </div>
-    </article>
+      <article class="chap-p" id="chap0" role="tabpanel" aria-labelledby="chapT0">
+        <figure class="chap-shot" data-zoom><img src="assets/shots/boss-goblin.webp" width="800" height="540" alt="終焉・哥布林霸王施放王者橫掃" loading="lazy" decoding="async"><figcaption>實機畫面・王者橫掃</figcaption></figure>
+        <div class="chap-t">
+          <span class="spr spr-goblin-king chap-boss" style="--s:1.5;--fps:7" aria-hidden="true"></span>
+          <h3>哥布林之夜</h3>
+          <p>哥布林王的大軍越過了奧蘭德的邊境。撐過長夜，討伐終焉・哥布林霸王。</p>
+          <dl><div><dt>首領</dt><dd>哥布林法師 → 終焉・哥布林霸王</dd></div><div><dt>特色</dt><dd>暴躁好戰，會觀察你的走位習慣再決定下一步</dd></div></dl>
+          <div class="diffs"><span class="diff d1">普通<small>邊境之夜</small></span><span class="diff d2">困難<small>血月之夜</small></span><span class="diff d3">地獄<small>煉獄深淵</small></span></div>
+        </div>
+      </article>
 
-    <article class="dg dg-castle reveal">
-      <div class="dg-scene" aria-hidden="true">
-        <span class="spr spr-k-banner" style="--s:1.2;left:6%;bottom:44%;--d:.3s"></span>
-        <span class="spr spr-k-footman" style="--s:1.4;left:14%;bottom:6%"></span>
-        <span class="spr spr-k-shield" style="--s:1.4;left:2%;bottom:14%;--d:.5s"></span>
-        <span class="spr spr-k-crossbow" style="--s:1.3;right:6%;bottom:48%;--d:.2s"></span>
-        <span class="spr spr-k-lancer" style="--s:1.3;right:4%;bottom:6%;--d:.7s"></span>
-        <span class="spr spr-fking dg-boss" style="--s:1.25;--fps:7"></span>
-      </div>
-      <div class="dg-text">
-        <p class="dg-chap">第三章・王城</p>
-        <h3>失落的王城</h3>
-        <p>巫妖王倒下後，冥火流進了一座被遺忘的王城。百年前戴上詛咒王冠的國王，和他的整支軍團，至今仍在城牆裡列隊。</p>
-        <ul class="dg-list">
-          <li><b>首領</b>王城處刑人（2:30）→ 墮落之王（5:00）</li>
-          <li><b>軍團</b>步兵、弩手、突擊槍兵、皇家盾衛與詛咒旗手會列隊、衝鋒、架盾、放箭；以二轉戰力設計的副本</li>
-          <li><b>破綻</b>王會宣告決鬥、召集近衛護駕——躲過他的三招，或打倒兩名近衛，王就會露出破綻</li>
-        </ul>
-        <div class="diffs"><span class="diff d1">普通<small>亡國之夜</small></span><span class="diff d2">困難<small>詛咒加冕</small></span><span class="diff d3">地獄<small>王權煉獄</small></span></div>
-        <p class="dg-more"><a href="updates/castle.html">閱讀〈失落的王城〉改版專題 →</a></p>
-      </div>
-    </article>
+      <article class="chap-p" id="chap1" role="tabpanel" aria-labelledby="chapT1" hidden>
+        <figure class="chap-shot" data-zoom><img src="assets/shots/boss-lich.webp" width="800" height="540" alt="亡骨巫妖王的死亡漩渦" loading="lazy" decoding="async"><figcaption>實機畫面・死亡漩渦</figcaption></figure>
+        <div class="chap-t">
+          <span class="spr spr-lich chap-boss" style="--s:.9;--fps:7" aria-hidden="true"></span>
+          <h3>亡骨墓穴</h3>
+          <p>霸王倒下之後，邊境墓地的封印鬆動了。在亡骨巫妖王完成儀式前終結牠。</p>
+          <dl><div><dt>首領</dt><dd>喪鐘守墓人 → 亡骨巫妖王</dd></div><div><dt>特色</dt><dd>紅圈受傷、藍圈安全、綠霧凋零；同一套打法用久了牠會記住</dd></div></dl>
+          <div class="diffs"><span class="diff d1">普通<small>亡骨長眠</small></span><span class="diff d2">困難<small>冥火之夜</small></span><span class="diff d3">地獄<small>永夜冥府</small></span></div>
+        </div>
+      </article>
 
-    <article class="dg dg-forge reveal">
-      <div class="dg-scene" aria-hidden="true">
-        <span class="spr spr-f-wolf" style="--s:1.4;left:12%;bottom:6%"></span>
-        <span class="spr spr-f-sham" style="--s:1.4;left:3%;bottom:44%;--d:.4s"></span>
-        <span class="spr spr-f-bomb" style="--s:1.3;right:6%;bottom:48%;--d:.2s"></span>
-        <span class="spr spr-f-troll" style="--s:1.2;right:3%;bottom:5%;--d:.6s"></span>
-        <span class="spr spr-fgiant dg-boss" style="--s:1.3;--fps:7"></span>
-      </div>
-      <div class="dg-text">
-        <p class="dg-chap">第四章・極北</p>
-        <h3>凜冬熔爐</h3>
-        <p>墮落之王的王冠碎片上，刻著北方的符文。討伐隊循著符文來到極北的冰原——冰層底下，一座遠古巨人的熔爐正在甦醒。</p>
-        <ul class="dg-list">
-          <li><b>首領</b>凜冬獵首者（2:30）→ 熔心巨人（5:00）</li>
-          <li><b>寒氣</b>冰湖與冰霜會累積寒氣，過半開始流失生命、滿了會凍傷；靠近火盆、噴氣孔取暖，暴風雪來襲時找火源</li>
-          <li><b>首領戰</b>巨大、有實體、會追擊；大範圍招式都留有看得見的安全區，走位與判斷決定勝負</li>
-        </ul>
-        <div class="diffs"><span class="diff d1">普通<small>凜冬之門</small></span><span class="diff d2">困難<small>極夜</small></span><span class="diff d3">地獄<small>霜火天災</small></span></div>
-        <p class="dg-more"><a href="updates/forge.html">閱讀〈凜冬熔爐・首領覺醒〉改版專題 →</a></p>
-      </div>
-    </article>
+      <article class="chap-p" id="chap2" role="tabpanel" aria-labelledby="chapT2" hidden>
+        <figure class="chap-shot" data-zoom><img src="assets/v2/castle.webp" width="1280" height="560" alt="失落的王城：詛咒軍團在紫色的王城大殿列隊" loading="lazy" decoding="async"><figcaption>實機畫面・王城軍團</figcaption></figure>
+        <div class="chap-t">
+          <span class="spr spr-fking chap-boss" style="--s:.9;--fps:7" aria-hidden="true"></span>
+          <h3>失落的王城</h3>
+          <p>百年前戴上詛咒王冠的國王，和他的整支軍團，至今仍在城牆裡列隊。</p>
+          <dl><div><dt>首領</dt><dd>王城處刑人 → 墮落之王</dd></div><div><dt>特色</dt><dd>軍團會列隊、衝鋒、架盾、放箭；以二轉戰力設計</dd></div></dl>
+          <div class="diffs"><span class="diff d1">普通<small>亡國之夜</small></span><span class="diff d2">困難<small>詛咒加冕</small></span><span class="diff d3">地獄<small>王權煉獄</small></span></div>
+          <p class="dg-more"><a href="updates/castle.html">〈失落的王城〉專題 →</a></p>
+        </div>
+      </article>
 
-    <article class="dg dg-raid reveal">
-      <div class="dg-scene" aria-hidden="true">
-        <span class="spr spr-knight" style="--s:1.8;left:8%;bottom:10%"></span>
-        <span class="spr spr-mage" style="--s:1.8;left:18%;bottom:46%;--d:.4s"></span>
-        <span class="spr spr-archer" style="--s:1.8;right:10%;bottom:48%;--d:.2s"></span>
-        <span class="spr spr-swordsman" style="--s:1.8;right:6%;bottom:8%;--d:.6s"></span>
-        <span class="spr spr-goblin-king dg-boss" style="--s:2.8;--fps:7"></span>
-      </div>
-      <div class="dg-text">
-        <p class="dg-chap">團隊討伐・2～4 人</p>
-        <h3>哥布林王・王座討伐戰</h3>
-        <p>一個人砍不倒的王，就找夥伴一起來。哥布林王會越打越巨大，有些攻擊只靠一個人扛不住，要和隊友互相配合才能破解。</p>
-        <ul class="dg-list">
-          <li><b>入場</b>曾經通關「哥布林之夜・地獄」即永久解鎖；找城鎮的討伐團長葛蕾塔組隊、加入公開招募或隨機配對</li>
-          <li><b>戰鬥</b>三個階段，途中可以選技能卡強化自己；全隊共用倒地次數，倒下的隊友可以靠近救起</li>
-          <li><b>獎勵</b>每位隊員各自獲得戰利品；每週 5 次免費討伐，只有成功才扣次數；次數用完也能和夥伴一起挑戰（無獎勵挑戰）</li>
-        </ul>
-      </div>
-    </article>
-
-    <div class="run reveal">
-      <div class="run-card">
-        <h3>技能隨機成長</h3>
-        <p>每次升級，從卡片中挑一種成長：傷害、範圍、冷卻、段數、燃燒或凍結。同一招技能，每一場都會長成不同的樣子。</p>
-        <ul class="qual"><li data-q="1">普通</li><li data-q="2">優良</li><li data-q="4">稀有</li><li data-q="5">史詩</li><li data-q="6">傳奇</li></ul>
-        <p class="fine">史詩卡有機會帶來技能質變，傳奇卡有機會出現專屬的傳奇變異。</p>
-      </div>
-      <div class="run-card">
-        <h3>戰地寶箱與討伐寶箱</h3>
-        <p>戰鬥中出現的寶箱免費開啟，從三張戰地祝福裡挑一張。打倒終局首領後轉動討伐寶箱，每一格都標出機率，停在哪格就拿哪格。</p>
-        <div class="icons"><img src="assets/items/chest.webp" alt="" width="48" height="48" loading="lazy"><img src="assets/items/coin.webp" alt="" width="48" height="48" loading="lazy"><img src="assets/items/scroll.webp" alt="" width="48" height="48" loading="lazy"><img src="assets/items/potion.webp" alt="" width="48" height="48" loading="lazy"></div>
-      </div>
-      <div class="run-card run-dk">
-        <span class="spr spr-deathknight" style="--s:2" aria-hidden="true"></span>
-        <h3>傳奇降臨・死亡騎士</h3>
-        <p>討伐途中，有機會受到傳奇力量的召喚，短暫化身為死亡騎士。傳奇降臨時全服廣播，所有人都能透過千里魔鏡見證。</p>
-        <p class="fine">傳奇變身是不定期的營運活動，並非可主動取得的常規能力。</p>
-      </div>
+      <article class="chap-p" id="chap3" role="tabpanel" aria-labelledby="chapT3" hidden>
+        <figure class="chap-shot" data-zoom><img src="assets/v2/forge.webp" width="1280" height="560" alt="凜冬熔爐：熔心巨人在雪原上放出放射狀的紅色攻擊範圍" loading="lazy" decoding="async"><figcaption>實機畫面・熔心巨人</figcaption></figure>
+        <div class="chap-t">
+          <span class="spr spr-fgiant chap-boss" style="--s:.9;--fps:7" aria-hidden="true"></span>
+          <h3>凜冬熔爐</h3>
+          <p>王冠碎片上刻著北方的符文。冰層底下，一座遠古巨人的熔爐正在甦醒。</p>
+          <dl><div><dt>首領</dt><dd>凜冬獵首者 → 熔心巨人</dd></div><div><dt>特色</dt><dd>寒氣會累積成凍傷，靠近火盆取暖；巨大首領的每一招都留有安全區</dd></div></dl>
+          <div class="diffs"><span class="diff d1">普通<small>凜冬之門</small></span><span class="diff d2">困難<small>極夜</small></span><span class="diff d3">地獄<small>霜火天災</small></span></div>
+          <p class="dg-more"><a href="updates/forge.html">〈凜冬熔爐・首領覺醒〉專題 →</a></p>
+        </div>
+      </article>
     </div>
+
+    <p class="hell reveal"><b>地獄難度是真的地獄</b>首領移動更快、出招更頻繁，靠近時會使出追身重擊。看準時機翻滾，比硬撐更重要。</p>
+  </div>
+</section>
+
+<!-- ───────────── 多人合作 ───────────── -->
+<section class="sec sec-coop" id="coop">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">CO-OP</p>
+      <h2>一個人砍不倒的王，就找夥伴</h2>
+      <p class="lead">2～4 人的團隊討伐。全隊共用 8 次倒地額度，戰利品每個人各自拿，不用搶。</p>
+    </header>
+
+    <div class="raids">
+      <article class="raid reveal">
+        <div class="raid-art raid-gob" aria-hidden="true">
+          <span class="spr spr-knight" style="--s:1.5;left:8%;bottom:10%"></span>
+          <span class="spr spr-mage" style="--s:1.5;left:22%;bottom:44%;--d:.4s"></span>
+          <span class="spr spr-archer" style="--s:1.5;right:12%;bottom:46%;--d:.2s"></span>
+          <span class="spr spr-swordsman" style="--s:1.5;right:6%;bottom:8%;--d:.6s"></span>
+          <span class="spr spr-goblin-king raid-boss" style="--s:2.4;--fps:7"></span>
+        </div>
+        <div class="raid-t">
+          <p class="dg-chap">第一章團本</p>
+          <h3>哥布林王・王座討伐戰</h3>
+          <p>牠會越打越巨大。被鎖鏈束縛的隊友要有人解鎖、有人站樁——有些招式一個人扛不住。</p>
+          <p class="raid-rec"><b>建議</b>JOB 50・紫武 +8・全身紫防 +7</p>
+        </div>
+      </article>
+
+      <article class="raid reveal">
+        <figure class="raid-art" data-zoom><img src="assets/v2/raid2-lamp.webp" width="960" height="540" alt="永夜聖所：隊友提著魂燈照亮巫妖王" loading="lazy" decoding="async"><figcaption>實機畫面・提燈照亮巫妖王</figcaption></figure>
+        <div class="raid-t">
+          <p class="dg-chap">第二章團本</p>
+          <h3>永夜聖所・巫妖王</h3>
+          <p>全隊只有一盞魂燈。燈光照到牠才打得痛，提燈的人會被灼傷——這一戰靠的是怎麼傳這盞燈。</p>
+          <p class="raid-rec"><b>建議</b>二轉 JOB 20・紫武 +9・全身紫防 +8</p>
+        </div>
+      </article>
+    </div>
+    <p class="fine center reveal">建議裝備只是建議，不是入場限制。入場資格：曾通關該章的地獄難度。兩個團本共用每週次數。</p>
+
+    <ul class="social-grid reveal">
+      <li><img src="assets/v2/btn-friend.webp" alt="" width="48" height="48" loading="lazy"><h3>戰友</h3><p>加為戰友，看得到誰在線上、正在打什麼，一鍵邀請進團本。</p></li>
+      <li><span class="prop prop-mirror" aria-hidden="true"></span><h3>千里魔鏡</h3><p>即時觀看其他勇者的王戰，邊看邊聊天。</p></li>
+      <li><span class="spr spr-npc-wen" style="--s:1.1;--fps:7" aria-hidden="true"></span><h3>冒險者酒館</h3><p>語音聊天室。打團本時直接開口喊。</p></li>
+      <li><span class="prop prop-board" aria-hidden="true"></span><h3>招募與聊天</h3><p>世界、隊伍、私訊頻道；在聊天室貼招募，點一下就入隊。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────── 玩家交易 ───────────── -->
+<section class="sec sec-trade" id="trade">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">PLAYER ECONOMY</p>
+      <h2>沒有商城，市場在玩家手上</h2>
+      <p class="lead">用不到的裝備，是別人正在找的寶。鑽石在玩家之間流動，不向任何人收現金。</p>
+    </header>
+
+    <div class="trade reveal">
+      <figure class="trade-shot" data-zoom>
+        <img src="assets/shots/market.webp" width="800" height="560" alt="中央村南邊草地上的玩家市集，攤位一字排開" loading="lazy" decoding="async">
+        <figcaption>實機畫面・中央村的玩家市集</figcaption>
+      </figure>
+      <ul class="trade-list">
+        <li><b>面對面交易</b><p>在村莊點選其他勇者開啟交易，物品與鑽石可以一起換。雙方都確認的那一刻才成交。</p></li>
+        <li><b>擺攤</b><p>在草地上擺出自己的攤位，用鑽石訂價。出征、自動狩獵、下線時照常營業，一次 48 小時。</p></li>
+        <li><b>贈送</b><p>把裝備或鑽石直接送給朋友，對方確認就收下。</p></li>
+      </ul>
+    </div>
+    <ul class="rules reveal" aria-label="交易規則">
+      <li><b>5%</b>鑽石轉移的手續費，由收款方負擔</li>
+      <li><b>0</b>純物品交換與贈送的手續費</li>
+      <li><b>500</b>金幣，擺攤一次的租金</li>
+      <li><b>✕</b>金幣不能在玩家之間交易</li>
+    </ul>
   </div>
 </section>
 
@@ -383,105 +410,121 @@
     <header class="sec-head reveal">
       <p class="eyebrow">PROGRESSION</p>
       <h2>每一場戰鬥，都讓角色永久變強</h2>
-      <p class="lead">倒下或撤退，已經打倒的部分照樣保留。JOB 經驗、裝備、金幣與強化石全部帶回村莊，成為下一次出征的底氣。</p>
+      <p class="lead">倒下或撤退，已經打到的照樣帶回村莊。</p>
     </header>
 
-    <div class="grow">
-      <article class="grow-card reveal">
-        <p class="grow-no">01</p>
-        <h3>JOB 等級與技能樹</h3>
-        <p>每個職業各自累積 JOB 等級（一轉上限 50，二轉上限 70）。升級獲得技能點，替技能學習精通、二選一的分歧與奧義，還有職業專屬被動。點數點不滿整棵樹——同一個職業也能走出不同流派。</p>
-        <ul class="tree" aria-label="技能樹的組成"><li><b>精通</b>強化已學會的技能</li><li><b>分歧</b>二選一，決定流派</li><li><b>奧義</b>技能的終極型態</li><li><b>被動</b>職業專屬的永久能力</li></ul>
-        <p class="fine">出征前從學會的技能中挑最多四招帶進副本。</p>
+    <div class="grow2">
+      <article class="g2 reveal">
+        <div class="g2-art"><span class="spr spr-npc-rayne" style="--s:2.4" aria-hidden="true"></span></div>
+        <h3>JOB 與技能樹</h3>
+        <p>一轉上限 50、二轉上限 70。精通、二選一的分歧、奧義——點數點不滿，同職業也能走出不同流派。</p>
       </article>
-
-      <article class="grow-card reveal">
-        <p class="grow-no">02</p>
+      <article class="g2 reveal">
+        <div class="g2-art g2-loot" aria-hidden="true"><span class="loot" style="--i:2" data-q="1"></span><span class="loot" style="--i:12" data-q="2"></span><span class="loot" style="--i:42" data-q="3"></span><span class="loot" style="--i:21" data-q="4"></span><span class="loot" style="--i:48" data-q="5"></span></div>
         <h3>裝備掉落</h3>
-        <p>武器、頭盔、衣服、手套、褲子、鞋子、腰帶、戒指與項鍊，各部位各有用途。每個副本都有自己的專屬裝備。</p>
-        <ul class="gear" aria-label="裝備範例">
-          <li data-q="1"><span class="loot" style="--i:2"></span>哥布林皮盔</li>
-          <li data-q="2"><span class="loot" style="--i:12"></span>狼牙項鍊</li>
-          <li data-q="3"><span class="loot" style="--i:42"></span>守衛長塔盔</li>
-          <li data-q="4"><span class="loot" style="--i:21"></span>哥布林王冠</li>
-          <li data-q="5"><span class="loot" style="--i:48"></span>巫妖王冠</li>
-          <li data-q="5"><span class="loot" style="--i:22"></span>霸王護手</li>
-        </ul>
-        <ul class="qual"><li data-q="1">白</li><li data-q="2">綠</li><li data-q="3">藍</li><li data-q="4">紫</li><li data-q="5">紅</li></ul>
+        <p>白、綠、藍、紫、紅五種品質，九個部位。每一章有專屬裝備，最好的在終局首領身上。</p>
       </article>
-
-      <article class="grow-card reveal">
-        <p class="grow-no">03</p>
+      <article class="g2 reveal">
+        <div class="g2-art"><span class="spr spr-npc-glen" style="--s:2.4" aria-hidden="true"></span><ol class="awk2" aria-hidden="true"><li>+10</li><li>+12</li><li>+15</li></ol></div>
         <h3>強化與覺醒</h3>
-        <p>鐵匠葛倫用金幣與強化石為你強化裝備，最高 +15。超過安全範圍後越往上越難，失敗時裝備會破碎——或改用祝福強化石，失敗也不碎、不降級。珍貴的裝備可以上鎖，避免誤強化或誤賣。</p>
-        <ol class="awk">
-          <li><b>+10</b><span>第一次覺醒<small>武器泛起微光</small></span></li>
-          <li><b>+12</b><span>第二次覺醒<small>刃上流動的符文</small></span></li>
-          <li><b>+15</b><span>傳奇覺醒<small>帶著職業能量的神兵</small></span></li>
-        </ol>
+        <p>最高 +15。越往上越難，失敗會碎——或用祝福強化石，失敗不碎也不降級。+10、+12、+15 各覺醒一次。</p>
       </article>
-
-      <article class="grow-card grow-soul reveal">
-        <p class="grow-no">04</p>
-        <h3>招魂祭壇</h3>
-        <p>向招魂師莫迪恩舉行招魂儀式，收服徘徊於世間的魂魄。出征時讓魂魄入體借用牠的力量，品質越高，戰鬥經驗與 JOB 經驗的加成也越高；紫色與紅色魂魄還會附在你身上，化為靈體用靈魂追擊、魂技與共鳴跟你一起戰鬥。完成收藏組合還能永久提升角色能力。</p>
-        <div class="souls" aria-hidden="true">
-          <span class="soul" style="--r:0" data-q="1"></span>
-          <span class="soul" style="--r:3" data-q="2"></span>
-          <span class="soul" style="--r:7" data-q="3"></span>
-          <span class="soul" style="--r:18" data-q="4"></span>
-          <span class="soul" style="--r:19" data-q="5"></span>
+      <article class="g2 g2-wide reveal">
+        <figure class="g2-shot" data-zoom><img src="assets/v2/soul-strike.webp" width="960" height="540" alt="魂魄附體：哥布林霸王的靈體站在騎士身後一起攻擊" loading="lazy" decoding="async"><figcaption>實機畫面・魂魄附體</figcaption></figure>
+        <div>
+          <h3>招魂祭壇</h3>
+          <p>收服徘徊世間的魂魄，出征時讓牠入體。紫色與紅色魂魄會化為靈體，在你身後一起出手。27 種魂魄，招魂與融合都有保底。</p>
+          <div class="souls" aria-hidden="true"><span class="soul" style="--r:0;--s:.7" data-q="1"></span><span class="soul" style="--r:3;--s:.7" data-q="2"></span><span class="soul" style="--r:7;--s:.7" data-q="3"></span><span class="soul" style="--r:18;--s:.7" data-q="4"></span><span class="soul" style="--r:19;--s:.7" data-q="5"></span></div>
+          <p class="dg-more"><a href="updates/soul.html">〈通靈覺醒〉專題 →</a></p>
         </div>
-        <p class="fine">從史萊姆到熔心巨人，共 27 種魂魄、五種品質。融合可以一次放入多組；招魂與綠色以上的融合都有固定次數的保底，機率與保底規則可在招魂師介面查閱。<a href="updates/soul.html">閱讀〈通靈覺醒〉改版專題 →</a></p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ───────────── 世界 ───────────── -->
+<!-- ───────────── 中央村 ───────────── -->
 <section class="sec" id="world">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="eyebrow">THE WORLD</p>
-      <h2>中央村——所有勇者的起點與歸處</h2>
-      <p class="lead">風車緩緩轉動，噴水池流淌不息。每二十分鐘一次日夜循環，黃昏時路燈亮起，入夜後螢火蟲在草地上飛舞。出征歸來，這裡永遠有人。</p>
+      <p class="eyebrow">THE VILLAGE</p>
+      <h2>中央村——出征歸來，這裡永遠有人</h2>
     </header>
 
-    <div class="world reveal">
-      <figure class="world-shot">
-        <img src="assets/shots/village.webp" width="800" height="470" alt="奧蘭德中央村全景：噴水池、風車、千里魔鏡與勇者榜" loading="lazy">
-      </figure>
-      <ul class="world-list">
-        <li><h3>玩家市集</h3><p>在草地上擺攤，自己訂價、取店名、挑布棚。下線或出征時攤位照常營業，成交的金幣會寄到信箱。</p></li>
-        <li><h3>千里魔鏡</h3><p>注視鏡面，即時觀看正在遠方奮戰的勇者。邊看邊聊天，送上一句讚賞或吐槽。</p></li>
-        <li><h3>勇者榜與王者稱號</h3><p>全職業與騎士、法師、弓手、武士四系五個榜，依轉職階段、JOB 等級與滿級時間排名，每小時更新。各榜第一名獲得專屬王者稱號，在城鎮裡掛在頭頂，被超越就易主。</p></li>
-        <li><h3>世界廣播</h3><p>打到稀有裝備、挑戰高階強化——成功或碎裂，全服都會如實看見。</p></li>
-      </ul>
+    <div class="village reveal">
+      <figure class="village-shot" data-zoom><img src="assets/shots/village.webp" width="800" height="470" alt="奧蘭德中央村全景：噴水池、風車、千里魔鏡與勇者榜" loading="lazy" decoding="async"><figcaption>實機畫面・中央村</figcaption></figure>
+      <figure class="village-shot" data-zoom><img src="assets/shots/night.webp" width="800" height="530" alt="夜晚的中央村廣場，路燈亮起" loading="lazy" decoding="async"><figcaption>實機畫面・入夜的廣場</figcaption></figure>
+    </div>
+    <ul class="vlist reveal">
+      <li><img class="px" src="assets/v2/vwheel.webp" alt="" width="72" height="84" loading="lazy"><div><h3>村莊小瑪莉</h3><p>一次 10,000 金幣，不限次數。鑽石、裝備、強化石、金幣，每一項的機率都能在遊戲裡看到。</p></div></li>
+      <li><span class="prop prop-board" aria-hidden="true"></span><div><h3>勇者榜與競速榜</h3><p>各職業的 JOB 排行與副本最快通關。榜首會得到掛在頭頂的王者稱號。</p></div></li>
+      <li><img class="px" src="assets/v2/stele.webp" alt="" width="56" height="72" loading="lazy"><div><h3>冒險紀念碑</h3><p>封測冒險者的足跡刻在這裡，正式開服後依然保留。</p></div></li>
+      <li><span class="spr spr-npc-lina" style="--s:2" aria-hidden="true"></span><div><h3>道具商人莉娜</h3><p>金幣買藥水；鑽石可以換背包擴充——1,000 鑽石永久加 12 格，最多 3 頁 144 格。鑽石只能在遊戲裡取得。</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────── 開放進度：已開放／即將開始／調整中／未來展望，四種狀態分開標示 ───────────── -->
+<section class="sec sec-road" id="roadmap">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">WHAT'S OPEN</p>
+      <h2>現在能玩什麼，之後還有什麼</h2>
+      <p class="lead">已經開放的和還在路上的，分開寫清楚。</p>
+    </header>
+
+    <div class="road">
+      <article class="road-c is-open reveal">
+        <h3><span class="tag tag-open"><span>已開放</span></span>正式開服內容</h3>
+        <ul>
+          <li>四大職業、九種二轉</li>
+          <li>四章副本 × 三種難度</li>
+          <li>四人團本：哥布林王、巫妖王</li>
+          <li>自動狩獵（不限時）</li>
+          <li>裝備強化與覺醒、招魂祭壇</li>
+          <li>面對面交易、鑽石擺攤、贈送</li>
+          <li>村莊小瑪莉</li>
+          <li>戰友、酒館語音、千里魔鏡</li>
+          <li>勇者榜、副本競速榜、角色染色</li>
+          <li>背包擴充（最多 144 格）、稱號管理</li>
+        </ul>
+      </article>
+
+      <article class="road-c is-soon reveal">
+        <h3><span class="tag tag-soon">1/4 開始</span>每週活躍任務</h3>
+        <div class="road-act">
+          <figure data-zoom><img src="assets/v2/act.webp" width="520" height="1017" alt="每週活躍任務視窗：每日簽到、四人團本通關、手動有效出征、手動通關副本、每週指定挑戰" loading="lazy" decoding="async"><figcaption>實機畫面</figcaption></figure>
+          <div>
+            <p>2027/1/4（一）開始第一週。任務自由選，不必全部做完。</p>
+            <p class="road-num"><b>2,000</b>鑽石／每週最多</p>
+            <p class="fine">開服到 1/3 先不計算進度。只簽到或只用自動狩獵，不能領鑽石獎勵。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="road-c is-hold reveal">
+        <h3><span class="tag tag-hold">尚未開放</span>重新調整中</h3>
+        <ul>
+          <li><b>世界首領「血月降臨」</b>難度重整並驗收後才開放</li>
+          <li><b>真人 PVP</b>改為真人配對的新版競技場，開發中；封測的 NPC 競技場不再開放</li>
+        </ul>
+        <p class="fine">兩者開服時都沒有開放，推出時間以正式公告為準。</p>
+      </article>
     </div>
 
-    <div class="npcs reveal">
-      <h3 class="npcs-h">村裡的居民</h3>
-      <ul>
-        <li><span class="spr spr-npc-barok" style="--s:1.6"></span><b>巴洛克</b><small>副本討伐官</small></li>
-        <li><span class="spr spr-npc-glen" style="--s:1.6"></span><b>葛倫</b><small>強化鐵匠</small></li>
-        <li><span class="spr spr-npc-rayne" style="--s:1.6"></span><b>雷恩</b><small>職業公會會長</small></li>
-        <li><span class="spr spr-npc-lina" style="--s:1.6"></span><b>莉娜</b><small>道具商人</small></li>
-        <li><span class="spr spr-npc-banlo" style="--s:1.15;--fps:7"></span><b>班洛</b><small>裝備商人</small></li>
-        <li><span class="spr spr-npc-tiger" style="--s:1.35;--fps:7"></span><b>酷酷虎</b><small>倉庫管理員</small></li>
-        <li><span class="spr spr-npc-wen" style="--s:1.5;--fps:7"></span><b>文老爸</b><small>強悍哥</small></li>
+    <div class="future reveal">
+      <h3 class="sub-h">未來展望<small>開發方向，尚未上線，不承諾日期</small></h3>
+      <ul class="future-grid">
+        <li><img class="px" src="assets/v2/pv1.webp" alt="" width="320" height="160" loading="lazy"><b>血盟</b><span>與夥伴締結血盟，擁有共同的名號與旗幟</span></li>
+        <li><img class="px" src="assets/v2/pv2.webp" alt="" width="320" height="160" loading="lazy"><b>血盟活動與攻城戰</b><span>血盟之間爭奪城池的大型戰役</span></li>
+        <li><img class="px" src="assets/v2/pv3.webp" alt="" width="320" height="160" loading="lazy"><b>主線劇情與章節 CG</b><span>每個章節的主線故事與專屬插畫</span></li>
+        <li><img class="px" src="assets/v2/pv4.webp" alt="" width="320" height="160" loading="lazy"><b>三轉職業</b><span>二轉不是終點</span></li>
+        <li><img class="px" src="assets/v2/pv5.webp" alt="" width="320" height="160" loading="lazy"><b>跨職業融合技能</b><span>兩種職業的力量交會</span></li>
+        <li><img class="px" src="assets/v2/pv6.webp" alt="" width="320" height="160" loading="lazy"><b>第五章</b><span>凜冬熔爐之後的新土地</span></li>
       </ul>
-    </div>
-
-    <div class="gallery reveal" id="gallery">
-      <h3 class="npcs-h">遊戲畫面</h3>
-      <div class="gallery-grid">
-        <button type="button" data-full="assets/shots/boss-goblin.webp"><img src="assets/shots/boss-goblin.webp" width="800" height="540" alt="終焉・哥布林霸王施放王者橫掃" loading="lazy"><span>哥布林霸王・王者橫掃</span></button>
-        <button type="button" data-full="assets/shots/boss-lich.webp"><img src="assets/shots/boss-lich.webp" width="800" height="540" alt="亡骨巫妖王的死亡漩渦" loading="lazy"><span>亡骨巫妖王・死亡漩渦</span></button>
-        <button type="button" data-full="assets/shots/market.webp"><img src="assets/shots/market.webp" width="800" height="560" alt="中央村南邊草地上的玩家市集" loading="lazy"><span>玩家市集</span></button>
-        <button type="button" data-full="assets/shots/mage.webp"><img src="assets/shots/mage.webp" width="800" height="540" alt="法師在哥布林之夜施放魔力過載" loading="lazy"><span>法師・魔力過載</span></button>
-        <button type="button" data-full="assets/shots/night.webp"><img src="assets/shots/night.webp" width="800" height="530" alt="夜晚的中央村廣場" loading="lazy"><span>入夜的廣場</span></button>
-        <button type="button" data-full="assets/shots/quest.webp"><img src="assets/shots/quest.webp" width="800" height="500" alt="討伐委託視窗：副本、難度與戰利品" loading="lazy"><span>討伐委託</span></button>
-      </div>
+      <ul class="future-plan">
+        <li><span class="tag tag-plan">規劃中</span><b>神兵榜</b><p>以武器的強化與覺醒為主題的排行榜：誰鍛出了最耀眼的神兵，讓全伺服器都看得到。上榜方式與獎勵還沒有定案。</p></li>
+        <li><span class="tag tag-plan">規劃中</span><b>夢魘副本</b><p>只能親手操作的高難度挑戰，不開放自動狩獵。內容還沒有定案。</p></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -492,55 +535,44 @@
     <header class="sec-head reveal">
       <p class="eyebrow">NEWS</p>
       <h2>最新消息</h2>
-      <p class="lead">奧蘭德持續更新中。所有調整——包含不利的調整——都會在公告裡如實說明。</p>
+      <p class="lead">所有調整——包含對玩家不利的調整——都會在公告裡如實說明。</p>
     </header>
     <div class="news-list reveal" id="newsList"><p class="fine">公告載入中…</p></div>
     <p class="center reveal"><a class="btn btn-ghost" href="news.html">查看全部公告</a></p>
   </div>
 </section>
 
-<!-- ───────────── 新手指南 ───────────── -->
-<section class="sec" id="guide">
+<!-- ───────────── 開始遊玩 ───────────── -->
+<section class="sec sec-start" id="guide">
   <div class="wrap">
     <header class="sec-head reveal">
       <p class="eyebrow">GETTING STARTED</p>
-      <h2>三步驟，踏上你的勇者之路</h2>
+      <h2>三步驟，踏出城門</h2>
     </header>
     <ol class="steps reveal">
-      <li><b>1</b><h3>打開遊戲</h3><p>不用下載、不用安裝。以訪客身分直接開始，或用 Google 帳號登入，進度都存在雲端。</p></li>
-      <li><b>2</b><h3>建立角色</h3><p>取一個全服唯一的名字，在訓練場看完每個職業的實際演出，再選擇你的初始職業。</p></li>
-      <li><b>3</b><h3>接下委託</h3><p>跟著村莊 NPC 的新手任務認識出征、裝備、技能與強化，然後找討伐官巴洛克踏出城門。</p></li>
+      <li><b>1</b><h3>打開遊戲</h3><p>不用下載。訪客直接開始，或用 Google 帳號登入。</p></li>
+      <li><b>2</b><h3>挑一把武器</h3><p>四種武器就是四個職業。選錯也沒關係，之後隨時能轉職。</p></li>
+      <li><b>3</b><h3>第一次出征</h3><p>討伐官巴洛克會帶你打第一場。打完回村，領新手禮包。</p></li>
     </ol>
-    <p class="guest-tip reveal"><i aria-hidden="true">⚠</i><span>訪客遊玩請避免使用<b>無痕模式</b>。關閉無痕視窗或清除瀏覽器資料，可能導致無法找回角色；建議綁定 Google 帳號以保留遊戲進度。</span></p>
 
-    <div class="guide-grid">
-      <div class="controls reveal">
-        <h3>操作方式</h3>
-        <table>
-          <tr><th>移動</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　方向鍵　或在畫面上拖曳</td></tr>
-          <tr><th>攻擊</th><td>全自動——專心走位就好</td></tr>
-          <tr><th>自動狩獵</th><td>出征之門的「自動狩獵」；戰鬥中按「接手」或直接移動就能自己操作</td></tr>
-          <tr><th>閃避</th><td><kbd>空白鍵</kbd>　或畫面上的閃避按鈕</td></tr>
-          <tr><th>村莊衝刺</th><td>移動時按<kbd>空白鍵</kbd>　手機快速甩動搖桿</td></tr>
-          <tr><th>互動</th><td><kbd>E</kbd>　或畫面上的互動按鈕</td></tr>
-          <tr><th>聊天</th><td><kbd>Enter</kbd></td></tr>
-        </table>
+    <div class="entry reveal">
+      <div class="entry-c">
+        <h3>電腦</h3>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>空白鍵</kbd> 翻滾　<kbd>E</kbd> 互動</p>
       </div>
-      <div class="faq reveal">
-        <h3>常見問題</h3>
-        <details><summary>有自動戰鬥（自動狩獵）嗎？</summary><p>有。v1.19.0 起開放自動狩獵：每天免費 60 分鐘（台灣時間 00:00 重置），可以自動狩獵你親手通關過的副本與難度，打完會自動結算並再次出征。v1.22.2 起有低耗能模式：電腦上切換分頁或縮小視窗會繼續狩獵；手機鎖屏或切到其他 App 時，系統可能會暫停網頁，建議把遊戲留在畫面上。關掉網頁就不會狩獵；不會自動購買補給、出售裝備或調整難度。</p></details>
-        <details><summary>需要下載或安裝嗎？</summary><p>不需要。《奧蘭德：倖存者》是網頁遊戲，用電腦或手機的瀏覽器打開就能玩。</p></details>
-        <details><summary>手機可以玩嗎？</summary><p>可以。在畫面上拖曳就能移動，攻擊全自動，介面也針對手機的直向與橫向做過調整。</p></details>
-        <details><summary>用無痕模式玩訪客，角色會不見嗎？</summary><p>有可能。訪客的登入資訊存在瀏覽器裡，無痕模式在關閉視窗後就會清除，清除瀏覽器資料也一樣，之後可能無法找回角色。請避免用無痕模式進行訪客遊玩，並建議在「設定」綁定 Google 帳號以保留遊戲進度。</p></details>
-        <details><summary>訪客和 Google 登入有什麼不同？</summary><p>兩者享有完全相同的遊戲功能與權益，進度都儲存在雲端。訪客可以在「設定」綁定 Google 帳號，原有進度完整保留，之後換手機或電腦也能接著玩。</p></details>
-        <details><summary>在 LINE 裡打開遊戲，可以綁定 Google 嗎？</summary><p>可以。在登入畫面或設定按「綁定 Google」，記下 4 位數驗證碼，按「用瀏覽器開啟」並在手機瀏覽器輸入驗證碼，原本的角色會跟過去，再完成 Google 綁定即可；之後請改用手機瀏覽器遊玩。</p></details>
-        <details><summary>打到的裝備會不見嗎？背包滿了怎麼辦？</summary><p>每一件裝備都由伺服器保管，只有賣出、強化失敗、擺攤、倉庫與回收這些正常操作會讓裝備離開背包。背包放不下的戰利品會寄到信箱保留 48 小時，記得在期限內領取。</p></details>
-        <details><summary>什麼時候正式開服？</summary><p>預計正式開服時間是 2026/12/31（四）中午 12:00（台灣時間）。刪檔封測在 12/27（日）22:00 結束後，伺服器進入維護，到正式開服前無法進入遊戲。開服時間如有調整，會在官網公告。</p></details>
-        <details><summary>公開刪檔封測的資料會保留嗎？</summary><p>本次為刪檔封測，測試期間仍可能調整怪物強度、掉落與經驗等數值。12/27 22:00 封測與聖誕節活動一起結束後，除了帳號與寵物獎勵資格，遊戲資料會全部重置；已取得的聖誕寵物與未開的寵物箱於正式開服後重新發放（需綁定 Google 帳號），詳見<a href="news.html#xmas-end">公告</a>。</p></details>
-        <details><summary>封測限定寵物要怎麼領？</summary><p>參與本次公開刪檔封測並完成 Google 帳號綁定，正式開服後用同一個帳號登入，即可獲贈藍色品質寵物一隻，每個帳號限領一次。請在 12/27 22:00 前完成綁定，沒有綁定的訪客不具備資格。刪檔不影響領取資格，和聖誕寵物的重新發放分開計算。詳見<a href="news.html#beta-pet">活動辦法</a>。</p></details>
-        <details><summary>遇到問題要怎麼回報？</summary><p>進入遊戲後，從信箱的「BUG 回報」就能把問題或建議直接告訴我們。</p></details>
+      <div class="entry-c">
+        <h3>手機</h3>
+        <p>拖曳畫面移動，甩動搖桿或按鈕翻滾。直向、橫向都能玩，還能加到主畫面。</p>
+      </div>
+      <div class="entry-go">
+        <a class="btn btn-play btn-xl" data-play href="https://play.oldland.tw/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
+        <a class="btn btn-ghost" href="guide.html">新手指南與常見問題</a>
       </div>
     </div>
+<!-- rating:entry -->
+<div class="rating-s" role="note" aria-label="遊戲分級"><img src="assets/rating/tw-rating-15.png" width="72" height="72" alt="遊戲軟體分級：輔15級"><p><b>輔15級</b>涉及暴力、恐怖、牌類及益智娛樂情節<br>請注意使用時間，避免沉迷</p></div>
+<!-- /rating -->
+    <p class="guest-tip reveal"><i aria-hidden="true">⚠</i><span>訪客遊玩請避免使用<b>無痕模式</b>，關閉視窗後可能無法找回角色。建議在「設定」綁定 Google 帳號。</span></p>
   </div>
 </section>
 
@@ -552,9 +584,9 @@
     <span class="spr spr-archer" style="--s:2.6;--d:.9s"></span>
     <span class="spr spr-swordsman" style="--s:2.6;--d:.3s"></span>
   </div>
-  <h2><span data-when="closed">城門即將打開</span><span data-when="open" hidden>城門已經打開</span></h2>
-  <p><span data-when="closed">預計正式開服：2026/12/31（四）中午 12:00。</span><span data-when="open" hidden>到中央村集結，與其他勇者一同出征。</span></p>
-  <a class="btn btn-play btn-xl" data-play href="#beta"><span>預計正式開服</span><small>12/31（四）12:00</small></a>
+  <h2><span>城門已經打開</span></h2>
+  <p><span>到中央村集結，與其他勇者一同出征。完全免費。</span></p>
+  <a class="btn btn-play btn-xl" data-play href="https://play.oldland.tw/" target="_blank" rel="noopener"><span>立即遊玩</span><small>免下載・瀏覽器直接開始</small></a>
 </section>
 
 </main>
@@ -566,9 +598,10 @@
       <span class="brand-t">OLDLAND<small>奧蘭德：倖存者</small></span>
     </div>
     <nav aria-label="頁尾選單">
-      <a data-play href="#beta">預計正式開服</a>
+      <a data-play href="https://play.oldland.tw/" target="_blank" rel="noopener">進入遊戲</a>
       <a href="news.html">遊戲公告</a>
-      <a href="#guide">新手指南</a>
+      <a href="guide.html">新手指南</a>
+      <a href="guide.html#faq">常見問題</a>
       <a href="#top">回到頂端</a>
       <a href="terms.html">服務條款</a>
       <a href="rules.html">玩家管理規章</a>
@@ -581,21 +614,36 @@
       <a href="https://www.youtube.com/@OldlandTW/shorts" target="_blank" rel="noopener" title="YouTube" aria-label="OLDLAND 官方 YouTube（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#youtube"></use></svg></a>
       <a href="https://www.threads.com/@oldlandtw" target="_blank" rel="noopener" title="Threads" aria-label="OLDLAND 官方 Threads（在新分頁開啟）"><svg aria-hidden="true" focusable="false"><use href="assets/icons/social.svg#threads"></use></svg></a>
     </div>
-    <p class="fine">預計正式開服：2026/12/31（四）中午 12:00。公開刪檔封測：2026/12/18 20:00～12/27 22:00（皆為台灣時間）。遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
+<!-- rating:foot -->
+<div class="rating" id="rating" role="note" aria-label="遊戲分級資訊">
+  <img src="assets/rating/tw-rating-15.png" width="72" height="72" alt="遊戲軟體分級：輔15級">
+  <div>
+    <p>本遊戲依遊戲軟體分級管理辦法列為輔15級。</p>
+    <p>本遊戲涉及暴力、恐怖、牌類及益智娛樂情節。</p>
+    <p>請注意使用時間，避免沉迷。遊戲虛擬情節請勿模仿。</p>
+    <p>不得利用本遊戲從事賭博或其他違法行為。</p>
+  </div>
+</div>
+<!-- /rating -->
+    <!-- terms-note -->
+    <p class="fine">本遊戲採免費制。未滿十八歲者，須經法定代理人閱讀、瞭解並同意<a href="terms.html">遊戲服務條款</a>的所有內容後，才能使用本遊戲。</p>
+    <p class="fine"><span>正式不刪檔營運中。</span>完全免費，沒有商城。遊戲內容與數值可能調整，以官方公告為準。<br>© <span id="year">2026</span> OLDLAND Survivors. All rights reserved.</p>
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="遊戲畫面"><button type="button" class="lb-x" aria-label="關閉">✕</button><img alt="" id="lbImg"><p id="lbCap"></p></dialog>
 
-<a class="mobile-play btn btn-play" data-play href="#beta">預計正式開服</a>
+<dialog class="lightbox" id="lightbox" aria-label="遊戲畫面"><button type="button" class="lb-x" aria-label="關閉">✕</button><img alt="" id="lbImg"><video id="lbVid" controls playsinline preload="none" hidden></video><p id="lbCap"></p></dialog>
 
-<script src="js/config.js?v=11"></script>
-<script src="js/beta.js?v=5"></script>
-<script src="data/news.js?v=33"></script>
-<script src="data/events.js?v=5"></script>
+<a class="mobile-play btn btn-play" data-play href="https://play.oldland.tw/" target="_blank" rel="noopener">立即遊玩</a>
+
+<script src="js/config.js?v=14"></script>
+<script src="js/beta.js?v=6"></script>
+<script src="data/news.js?v=34"></script>
+<script src="data/events.js?v=6"></script>
 <script src="js/data.js?v=1"></script>
-<script src="data/features.js?v=33"></script>
+<script src="data/features.js?v=34"></script>
 <script src="js/updates.js?v=3"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=13"></script>
+<script src="js/home.js?v=1"></script>
 </body>
 </html>

@@ -117,18 +117,24 @@
     const events = () => (Array.isArray(window.OL_EVENTS) ? window.OL_EVENTS : []).filter((e) => Date.parse(e.at) <= Date.now()).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
     const key = (n) => (n.ev ? n.ev.id : 'v' + n.v)
     const verTag = (n) => (n.ev ? '' : `<span class="news-v">v${esc(n.v)}</span>`)
+    // 開服開關（LAUNCH.OPENED）打開之前，不顯示開服當天（含）之後的遊戲公告：開服公告可以先同步進 data/news.js，不會提前露出
+    const LA = (CFG.LAUNCH && CFG.LAUNCH.at || '').slice(0, 10)
+    const launched = () => !LA || (CFG.LAUNCH.OPENED === true) || document.documentElement.dataset.phase === 'open'
+    const shown = (N) => (launched() ? N : N.filter((n) => n.date < LA))
     const merged = (N) => [...events().map((e) => ({ ev: e, date: e.at.slice(0, 10), title: e.title, items: e.items })), ...N].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
     const headline = (n) => (n.ev ? n.title : shortTitle(n.title))
 
     function renderNews() {
         const G = window.OL_NEWS; if (!Array.isArray(G) || !G.length) return
-        const N = merged(G)
+        const N = merged(shown(G))
+        if (!N.length) return
         // 主視覺的最新消息
         const ht = $('#heroNewsTitle'), hm = $('#heroNewsMeta'), hn = $('#heroNews')
         if (ht) { ht.textContent = headline(N[0]); hm.textContent = `${N[0].ev ? N[0].ev.tag : 'v' + N[0].v}　${N[0].date}`; hn.href = 'news.html#' + key(N[0]) }
         // 首頁：最新三則
         const list = $('#newsList')
-        if (list) list.innerHTML = N.slice(0, 3).map((n) =>
+        // 開服後首頁不再列出「預計正式開服」的舊公告（公告頁保留紀錄）
+        if (list) list.innerHTML = N.filter((n) => !(launched() && n.title.includes('預計正式開服'))).slice(0, 3).map((n) =>
             `<a class="news-card" href="news.html#${esc(key(n))}">` +
             `<div class="news-meta">${verTag(n)}${tierTag(n)}<time datetime="${esc(n.date)}">${esc(n.date)}</time>${fresh(n.date) ? '<span class="news-new">NEW</span>' : ''}</div>` +
             `<h3>${esc(headline(n))}</h3>` +
@@ -255,6 +261,8 @@
             if (CFG.PREVIEW && Array.isArray(window.OL_NEWS_DRAFT) && Array.isArray(window.OL_NEWS)) window.OL_NEWS = [...window.OL_NEWS_DRAFT, ...window.OL_NEWS]
             const N = window.OL_NEWS
             const ok = Array.isArray(N) && N.length && N.every((n) => n && typeof n.v === 'string' && typeof n.title === 'string' && Array.isArray(n.items))
+                // 遊戲站還沒更新到本站已同步的最新公告（開服切換時兩邊會差幾分鐘）：先維持本站版本，不讓新公告消失
+                && (CFG.PREVIEW || !snap || !snap.length || N.some((n) => n.v === snap[0].v))
             if (!ok) { window.OL_NEWS = snap; return }
             if (!snap || N[0].v !== snap[0].v || N.length !== snap.length || N[0].tier !== snap[0].tier) renderNews()
         }

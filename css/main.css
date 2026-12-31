@@ -623,3 +623,26 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 600 12px
     .hero-cd { gap: 6px; width: 100%; }
     .hero-cd div { min-width: 0; padding: 9px 4px 7px; } .hero-cd b { font-size: 26px; } .hero-cd span { margin-top: 5px; font-size: 12px; }
 }
+
+/* 遊戲分級標示（法定標示：標識不得小於 45×45，這裡一律 60 以上；內容由 tools/rating.mjs 寫入） */
+.rating { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #110f17; }
+.rating img { flex: none; width: 72px; height: 72px; }
+.rating p { font-size: 14px; line-height: 1.75; color: #d9d2c2; }
+.rating-s { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 0; text-align: left; }
+.rating-s img { flex: none; width: 60px; height: 60px; }
+.rating-s p { font-size: 13px; line-height: 1.6; color: #d9d2c2; }
+.rating-s b { margin-right: .6em; color: var(--gold-hi); }
+/* 電腦版主視覺：放在右側金框下方的那一條（框底約在 87.6%） */
+@media (min-width: 900px) {
+    .hero-stage .rating-s { position: absolute; z-index: 2; left: 67.4%; width: 29.3%; top: 88.2%; bottom: .3cqw; margin: 0; gap: 10px; background: #0b0a0fcc; border-radius: 6px; }
+    .hero-stage .rating-s img { width: max(60px, 4.4cqw); height: auto; }
+    .hero-stage .rating-s p { font-size: max(11.5px, .84cqw); line-height: 1.5; }
+}
+@media (max-width: 899px) {
+    .hero-stage .rating-s { margin: 16px 16px 0; padding: 10px 14px; justify-content: flex-start; border: 1px solid var(--line); border-radius: 6px; background: #110f17; }
+    .rating { align-items: flex-start; gap: 14px; padding: 14px; }
+}
+
+/* 條款頁尚待確認的欄位；發布前必須清空（node tools/legal-check.mjs） */
+.tbc { padding: 0 4px; color: #1a1206; background: #ffd76a; border-radius: 3px; }
+.tbl.wrap2 table { min-width: 0; } .tbl.wrap2 td, .tbl.wrap2 th { white-space: normal; overflow-wrap: anywhere; } .tbl.wrap2 td:first-child { width: 34%; }

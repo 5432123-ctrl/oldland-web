@@ -14,6 +14,7 @@ window.OL_EVENTS = [
         id: 'launch',
         at: '2026-12-27T09:30:00+08:00',
         until: '2026-12-31T12:00:00+08:00',
+        carousel: false, // 已正式開服：不再進首頁輪播，公告頁保留紀錄
         tag: '開服公告',
         title: '12/31（四）中午 12:00 預計正式開服',
         en: 'GRAND OPENING',
